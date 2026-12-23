@@ -1,161 +1,653 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Manognya Lokesh Reddy | AI Engineer</title>
-  <meta name="description" content="AI Engineer in LSTM, Finance & Healthcare AI" />
-
-  <!-- Meta for Social Sharing -->
-  <meta property="og:title" content="Manognya Lokesh Reddy | AI Engineer" />
-  <meta property="og:description" content="AI for Finance & Health | LSTM Specialist | Developer & Researcher" />
-  <meta property="og:image" content="./assets/headshot.jpg" />
-  <meta property="og:url" content="https://manognya.github.io" />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-
-  <!-- External Styles & Fonts -->
-  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" />
-  <link rel="stylesheet" href="./styles.css" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./assets/favicon.png" />
-
-  <!-- Lottie Animations -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.7.6/lottie.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manognya Lokesh Reddy, perception and machine learning engineer</title>
+<meta name="description" content="Perception and machine learning engineer in Dearborn, Michigan. Sensor fusion for vehicles, battery identification and data center cooling, medical imaging, bank documents and AI security, with the code and papers behind them.">
+<link rel="canonical" href="https://manognya86.github.io/Portfolio/">
+<meta name="author" content="Manognya Lokesh Reddy">
+<meta name="theme-color" content="#14171d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manognya Lokesh Reddy">
+<meta property="og:description" content="I build machine learning for vehicles, energy, health care, finance and security.">
+<meta property="og:url" content="https://manognya86.github.io/Portfolio/">
+<meta property="og:image" content="https://manognya86.github.io/Portfolio/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dark workbench from above with a radar module, a license plate that reads MANOGNYA, batteries, an X-ray, a stethoscope, a loan form and a tablet.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css?v=92607b39">
+<script>
+// Decide before the first paint whether this visit starts with the build: once per
+// session, never with reduced motion, never when the link points at a section. If the
+// main script takes too long to arrive, the finished page is shown instead.
+(function (d) {
+  d.classList.add('js');
+  // Checked properly by the main script; assumed here so the page does not jump later.
+  if (window.WebGL2RenderingContext && !/[?&]gl=0/.test(location.search)) d.classList.add('gl');
+  try {
+    var ask = new URLSearchParams(location.search).get('build'), pref = localStorage.getItem('motion');
+    var still = pref ? pref === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (ask !== '0' && !still && !location.hash && (ask === '1' || !sessionStorage.getItem('built'))) {
+      d.classList.add('will-build');
+      window.introTimer = setTimeout(function () { d.classList.remove('will-build'); }, 2500);
+    }
+  } catch (e) { /* storage is blocked: no intro */ }
+  if (/^http/.test(location.protocol)) ['schibsted'].forEach(function (n) {
+    var l = document.createElement('link');
+    l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = ''; l.href = 'assets/fonts/' + n + '.woff2';
+    document.head.appendChild(l);
+  });
+})(document.documentElement);
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Manognya Lokesh Reddy",
+  "url": "https://manognya86.github.io/Portfolio/",
+  "email": "mailto:manognya.l2003@gmail.com",
+  "jobTitle": "Perception and machine learning engineer",
+  "knowsAbout": ["Sensor fusion", "Computer vision", "Machine learning for energy", "Medical imaging", "Document understanding", "AI security"],
+  "address": { "@type": "PostalAddress", "addressLocality": "Dearborn", "addressRegion": "MI", "addressCountry": "US" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "University of Michigan-Dearborn" },
+    { "@type": "CollegeOrUniversity", "name": "Bangalore Institute of Technology" }
+  ],
+  "sameAs": ["https://github.com/Manognya86", "https://www.linkedin.com/in/manognya-lokesh-reddy-/", "https://scholar.google.com/citations?user=wA3lfJ0AAAAJ&hl=en"]
+}
+</script>
 </head>
 <body>
-  <!-- Matrix Code Overlay -->
-  <!-- <canvas id="matrix-overlay"></canvas> -->
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="gl" aria-hidden="true"></canvas>
 
-  <!-- Scroll Progress Indicator -->
-  <div id="scroll-indicator"></div>
+<header class="nav is-first">
+  <a class="nav-name" href="#top">Manognya Lokesh Reddy</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <nav id="nav-links" class="nav-links" aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#skills">Skills</a>
+    <a href="#papers">Papers</a>
+    <a href="#contact">Contact</a>
+    <a class="nav-resume" href="assets/Manognya-Lokesh-Reddy-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </nav>
+</header>
 
-  <!-- Loader -->
-  <div class="loader" id="loader">
-    <div class="neural-loader"></div>
-    <p>Initializing Portfolio System...</p>
+<main id="main">
+
+<!-- Effect 1 (liquid cursor reveal) and the opening of effect 6 (agentic build). -->
+<section class="hero" id="top" aria-labelledby="hero-name">
+  <div class="hero-stage">
+    <picture class="hero-photo">
+      <source media="(max-aspect-ratio: 11/10)" srcset="assets/bench/bench-tall-s.webp 900w, assets/bench/bench-tall.webp 1440w" sizes="max(100vw, 45vh)" width="1440" height="3200">
+      <img src="assets/bench/bench-wide-s.webp" srcset="assets/bench/bench-wide-s.webp 1600w, assets/bench/bench-wide.webp 2880w" sizes="max(100vw, min(193vh, 124vw))" width="2880" height="1568" alt="A dark workbench seen from above. On it lie a computer module under a cold plate with a blue and a red coolant hose, batteries, a radar module, a camera, a license plate that reads MANOGNYA with a caliper on it, a photograph of a utility pole, a light panel with an X-ray of a hand, a stethoscope, a tablet and a loan form." fetchpriority="high">
+    </picture>
+    <div class="hero-copy">
+      <h1 class="hero-name" id="hero-name">Manognya <span class="nowrap">Lokesh Reddy</span></h1>
+      <p class="hero-line" id="hero-title">I build machine learning for <a class="ink-1" href="#vehicles">vehicles</a>, <a class="ink-2" href="#energy">energy</a>, <a class="ink-3" href="#health">health care</a>, <a class="ink-4" href="#finance">finance</a> and <a class="ink-5" href="#security">security</a>.</p>
+      <p class="hero-who">Perception and machine learning engineer. Master&rsquo;s in artificial intelligence, <span class="whole">University of <span class="nowrap">Michigan-Dearborn</span></span>, December 2026.</p>
+      <ul class="actions">
+        <li><a class="btn btn-solid" href="assets/Manognya-Lokesh-Reddy-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a class="btn" href="mailto:manognya.l2003@gmail.com">Email</a></li>
+        <li><a class="btn" href="https://github.com/Manognya86" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a class="btn" href="https://www.linkedin.com/in/manognya-lokesh-reddy-/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li class="roomy"><a class="btn" href="https://scholar.google.com/citations?user=wA3lfJ0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+      </ul>
+    </div>
+    <ol class="fields">
+      <li class="field" id="vehicles">
+        <img class="field-photo" src="assets/bench/vehicles-wide.webp" width="2400" height="1350" loading="lazy" decoding="async" alt="A radar module, a camera, two ultrasonic sensors and a caliper in front of a license plate that reads MANOGNYA">
+        <h2>Vehicles</h2>
+        <p>At MAGNA Electronics I fused radar, camera and ultrasonic data into one view from above. In the lab I measure distance from the lettering on a license plate.</p>
+        <ul class="go"><li><a href="#magna">Internship at MAGNA</a></li><li><a href="#ranging">License plate research</a></li></ul>
+      </li>
+      <li class="field" id="energy">
+        <img class="field-photo" src="assets/bench/energy-wide.webp" width="2400" height="1350" loading="lazy" decoding="async" alt="A computer module under a copper cold plate with a blue and a red hose, and batteries of three sizes in front of it">
+        <h2>Energy</h2>
+        <p>I identify batteries from a photo, and I model liquid cooling for a 200&nbsp;kW AI data center. GridWatch AI scores utility poles by how likely they are to fail in a storm.</p>
+        <ul class="go"><li><a href="#batteries">Batteries</a></li><li><a href="#cooling">Liquid cooling</a></li><li><a href="#gridwatch">GridWatch AI</a></li></ul>
+      </li>
+      <li class="field" id="health">
+        <img class="field-photo" src="assets/bench/health-wide.webp" width="2400" height="1350" loading="lazy" decoding="async" alt="A microscope with a blood smear on its stage, and an X-ray of a hand on a light panel">
+        <h2>Health care</h2>
+        <p>TrustFlux trains one model across hospitals while the patient records stay where they are. I have also worked on fractures in <span class="nowrap">X-rays</span> and on classifying white blood cells.</p>
+        <ul class="go"><li><a href="#trustflux">TrustFlux</a></li><li><a href="#bone-fractures">Bone fracture detection</a></li><li><a href="#paper-cells">Paper on white blood cells</a></li></ul>
+      </li>
+      <li class="field" id="finance">
+        <img class="field-photo" src="assets/bench/finance-wide.webp" width="2400" height="1350" loading="lazy" decoding="async" alt="A loan form on a clipboard, read through a magnifying glass, with a pen beside it">
+        <h2>Finance and documents</h2>
+        <p>At Donyati I digitized a bank&rsquo;s documents at 97% accuracy and forecast financial data with 15% less error. Docu Detective.AI answers questions about long PDFs.</p>
+        <ul class="go"><li><a href="#donyati">Work at Donyati</a></li><li><a href="#docu-detective">Docu Detective.AI</a></li></ul>
+      </li>
+      <li class="field" id="security">
+        <img class="field-photo" src="assets/bench/security-wide.webp" width="2400" height="1350" loading="lazy" decoding="async" alt="A tablet running SentraAI, a table of survey records with the names blacked out, and a newspaper">
+        <h2>Security and trust</h2>
+        <p>SentraAI checks prompts for injection attacks before they reach a language model. I have also worked on differential privacy and fake news detection, and published a paper on bias in AI.</p>
+        <ul class="go"><li><a href="#sentra">SentraAI</a></li><li><a href="#privacy">Differential privacy</a></li><li><a href="#fake-news">Fake news detection</a></li><li><a href="#paper-bias">Paper on bias in AI</a></li></ul>
+      </li>
+    </ol>
+    <div class="field-nav gl-only" role="group" aria-label="Fields">
+      <button type="button">Vehicles</button>
+      <button type="button">Energy</button>
+      <button type="button">Health<span> care</span></button>
+      <button type="button">Finance</button>
+      <button type="button">Security</button>
+    </div>
   </div>
+</section>
 
-  <!-- Theme Toggle with Animated Icon -->
-  <button id="theme-toggle" class="btn theme-btn" aria-label="Toggle theme">
-    <div id="theme-icon"></div>
-  </button>
+<!-- Effect 3 (particle disintegration). -->
+<section class="research" id="research" aria-labelledby="research-title">
+  <div class="research-head section-head">
+    <h2 id="research-title">Research</h2>
+    <p>I have been a graduate research assistant with Dr.&nbsp;Zheng Liu at the University of <span class="nowrap">Michigan-Dearborn</span> since February 2026. These are the three projects.</p>
+  </div>
+  <div class="track"><div class="research-stage">
+    <div class="stops">
+      <article class="stop is-on" id="batteries" data-brief="ml:2 research:2 llm:4 data:4">
+        <img class="stop-photo" src="assets/studio/still-cells.webp" width="1200" height="804" loading="lazy" decoding="async" alt="Five batteries on the bench: a green 18650, a yellow 26650, a blue 21700 and two coin cells">
+        <h3>Batteries, identified from a photo</h3>
+        <p data-line>A photo goes in; the battery&rsquo;s model, chemistry and composition come out, with hazards flagged from its Safety Data Sheet. Matching runs on SigLIP and DINOv2 embeddings, trained on 18,000 images.</p>
+        <dl class="figures">
+          <div><dt>battery models recognized</dt><dd>6,500+</dd></div>
+          <div><dt>chemistry accuracy on unseen brands</dt><dd>99.7%</dd></div>
+        </dl>
+      </article>
+      <article class="stop" id="ranging" data-brief="perception:2 research:1 data:5">
+        <img class="stop-photo" src="assets/studio/still-car.webp" width="1200" height="611" loading="lazy" decoding="async" alt="A dark blue sports car on the bench">
+        <h3>Distance from a license plate</h3>
+        <p data-line>A low-cost way for driver assistance to measure distance with one camera, using the plate on the car ahead as the ruler. The Python and OpenCV pipeline finds the plate, reads it, classifies it with MobileNetV3 and steadies the estimate with a Kalman filter.</p>
+        <dl class="figures">
+          <div><dt>of plates detected</dt><dd>99%</dd></div>
+          <div><dt>lower variance</dt><dd>36%</dd></div>
+          <div><dt>field measurements</dt><dd>2,265</dd></div>
+        </dl>
+        <p class="aside">We tested it in overcast light, dusk, night, rain and glare. <a href="#papers">Read the papers</a></p>
+      </article>
+      <article class="stop" id="cooling" data-brief="research:3">
+        <img class="stop-photo" src="assets/studio/still-tray.webp" width="1200" height="833" loading="lazy" decoding="async" alt="An open server tray with four processors under cold plates, joined by blue and red coolant hoses">
+        <h3>Liquid cooling for AI data centers</h3>
+        <p data-line>A model of direct liquid cooling for an AI data center, in Modelica and Dymola. I replicated published designs, including NERSC, LRZ and RIKEN&rsquo;s Fugaku, to compare yearly energy overhead (PUE) and water use across climates.</p>
+        <dl class="figures">
+          <div><dt>facility modeled</dt><dd>200 <span>kW</span></dd></div>
+          <div><dt>published designs replicated</dt><dd>20</dd></div>
+        </dl>
+      </article>
+    </div>
+    <div class="stop-nav gl-only" role="group" aria-label="Research projects">
+      <button type="button">Batteries</button>
+      <button type="button">License plates</button>
+      <button type="button">Cooling</button>
+    </div>
+  </div></div>
+</section>
 
-  <!-- Neural Network Background -->
-  <div id="neural-network" aria-hidden="true"></div>
-  <div id="particles-js" aria-hidden="true"></div>
+<!-- Effect 5 (hyperspace tunnel). -->
+<section class="experience" id="experience" aria-labelledby="experience-title">
+  <div class="exp-head section-head"><h2 id="experience-title">Experience</h2></div>
+  <div class="track"><div class="exp-stage">
+    <p class="exp-year gl-only" aria-hidden="true">2026</p>
+    <ol class="exp-stops">
+      <li class="exp is-on" id="magna" data-year="2026">
+        <p class="when">June to December 2026</p>
+        <h3>ADAS Perception Engineer Intern</h3>
+        <p class="where">MAGNA Electronics, Michigan</p>
+        <ul>
+          <li data-brief="perception:1 ml:1">Built a PyTorch radar backbone with sparse 4D CNNs that gives a <span class="nowrap">camera-only</span> <span class="nowrap">bird&rsquo;s-eye-view</span> system range and velocity.</li>
+          <li data-brief="perception:3">It detects objects in 3D from radar point clouds, across five sensors and three vehicle platforms.</li>
+          <li data-brief="perception:4 ml:5">Designed camera, radar and ultrasonic fusion with attention-based and gated stages, so new sensors can be added without full retraining.</li>
+          <li data-brief="perception:5">Applied transfer learning on production radar, and built a CARLA simulation pipeline for calibration, coordinate transforms and time sync.</li>
+        </ul>
+      </li>
+      <li class="exp" id="dearborn" data-year="2025">
+        <p class="when">January 2025 to December 2026</p>
+        <h3>Master of Science, Artificial Intelligence</h3>
+        <p class="where">University of <span class="nowrap">Michigan-Dearborn</span>, <span class="nowrap">GPA 3.9/4</span></p>
+        <ul>
+          <li>Graduate Research Assistant since February 2026, advised by Dr.&nbsp;Zheng Liu. That work is in <a href="#research">Research</a>.</li>
+          <li data-brief="research:6">Teaching Assistant for CIS&nbsp;435 Web Technology since August 2026, with Prof.&nbsp;John Baugh: labs, office hours and grading for HTML, CSS, JavaScript and server-side work.</li>
+        </ul>
+      </li>
+      <li class="exp" id="donyati" data-year="2023">
+        <p class="when">March 2023 to December 2024</p>
+        <h3>Software Engineer Intern</h3>
+        <p class="where">Donyati India, Bengaluru</p>
+        <ul>
+          <li data-brief="llm:5 data:2">Digitized a banking client&rsquo;s documents with OCR and NLP at 97% accuracy. Error analysis and tuning raised recognition by 20%.</li>
+          <li data-brief="data:1">Forecast financial time series with ARIMA, LSTM and XGBoost, cutting forecast error by 15%.</li>
+          <li data-brief="ml:3 data:3">Automated ETL and document processing with Airflow, Spark and SQL: 40% less preprocessing time, 30% less document processing time.</li>
+        </ul>
+      </li>
+      <li class="exp" id="bit" data-year="2020">
+        <p class="when">November 2020 to May 2024</p>
+        <h3>Bachelor of Engineering, AI and Machine Learning</h3>
+        <p class="where">Bangalore Institute of Technology (VTU), Bengaluru, <span class="nowrap">GPA 3.6/4</span></p>
+        <ul>
+          <li data-brief="health:3">Machine learning intern at Prinston Smart Engineer, Bengaluru, in September 2023: cancer cell prediction with <span class="nowrap">scikit-learn</span> and XGBoost, explained with SHAP and LIME.</li>
+          <li>Built <a href="#docu-detective">Docu Detective.AI</a>, a chatbot that answers from long PDFs, between October 2023 and March 2024. The paper on it came out in IRJIET in April 2024.</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="year-nav gl-only" role="group" aria-label="Jump to a year">
+      <button type="button">2026</button>
+      <button type="button">2025</button>
+      <button type="button">2023</button>
+      <button type="button">2020</button>
+    </div>
+  </div></div>
+</section>
 
-  <!-- Main Content -->
-  <main id="main">
-    <!-- Hero Section -->
-    <section class="hero" data-aos="fade-up" id="hero">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1 class="glitch">Manognya Lokesh Reddy</h1>
-          <p class="tagline">MS AI @ University of Michigan</p>
-
-          <!-- About Me -->
-          <div class="about-me glass-card">
-            <h2>Building Scalable AI for Finance and Healthcare</h2>
-            <p>I specialize in applying LSTM and neural networks to solve time-series problems in finance. With hands-on experience in forecasting, diagnostics, and intelligent automation, I aim to develop AI that’s ethical, accurate, and impactful.</p>
-          </div>
-
-          <!-- Quick Stats -->
-          <div class="hero-stats">
-            <div class="glass-card"><i class="fas fa-brain"></i><h3>15+</h3><p>ML Projects</p></div>
-            <div class="glass-card"><i class="fas fa-chart-line"></i><h3>3</h3><p>Finance Models</p></div>
-            <div class="glass-card"><i class="fas fa-heartbeat"></i><h3>3000+</h3><p>Lives Impacted</p></div>
-          </div>
-
-          <!-- Actions -->
-          <div class="hero-buttons">
-            <a href="./resume.pdf" download class="btn resume-btn"><i class="fas fa-download"></i> Resume</a>
-            <!--<a href="https://dev.to/manognya_l_4c9cee046e761" download class="btn blog-btn"><i class="fas fa-edit" ></i> Blog</a>-->
-            <a href="https://dev.to/manognya_l_4c9cee046e761" download class="btn blog-btn" target="_blank" rel="noopener noreferrer"><i class="fas fa-edit"></i> Blog</a>
-
-          </div>
-
-          <!-- Social Icons -->
-          <div class="social-buttons">
-            <a href="https://github.com/Manognya86" class="social-btn" target="_blank"><i class="fab fa-github"></i></a>
-            <!--<a href="manognya.l2003@gmail.com" class="social-btn"><i class="fas fa-envelope"></i></a>-->
-            <a href="mailto:manognya.l2003@gmail.com" class="social-btn" aria-label="Email"> <i class="fas fa-envelope"></i></a>
-            <a href="https://linkedin.com/in/manognya-lokesh-reddy-/" class="social-btn" target="_blank"><i class="fab fa-linkedin"></i></a>
+<!-- Effect 4 (3D product flip). -->
+<section class="projects" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <h2 id="projects-title">Projects</h2>
+    <div class="table">
+      <article class="project" id="sentra" data-thing="sentra" data-brief="llm:1 ml:6">
+        <div class="project-text">
+          <div class="project-name"><h3>SentraAI</h3> <p class="when">Fall 2026</p></div>
+          <p data-line>A gateway that scores each prompt for injection attacks before it reaches a language model.</p>
+          <p class="project-links"><a href="https://github.com/Manognya86/ece5831-2026-final-project" target="_blank" rel="noopener" aria-label="Code for SentraAI">Code</a></p>
+        </div>
+        <div class="turn-stage">
+          <div class="turn-box" style="--w:254;--h:168">
+            <div class="turn-shadow"></div>
+            <div class="turn-body">
+              <div class="turn-front"><img src="assets/things/sentra.webp" width="1524" height="1008" loading="lazy" decoding="async" alt="SentraAI on a tablet. An email with a hidden instruction is scored 0.989 and blocked in 5.5 milliseconds."></div>
+              <div class="turn-back"><div class="turn-label">
+                <ul>
+                  <li>Compares a small neural network on <span class="nowrap">TF-IDF</span> features with logistic regression and DeBERTa.</li>
+                  <li>Tested on BIPIA for attacks and NotInject for harmless prompts blocked by mistake.</li>
+                  <li>Team project for ECE&nbsp;5831, Pattern Recognition and Neural Networks.</li>
+                </ul>
+                <p class="stack">FastAPI, Streamlit, Docker</p>
+              </div></div>
+            </div>
           </div>
         </div>
-        <!-- Profile Picture with Circuit Ring -->
-        <div class="profile-frame">
-          <div class="tech-ring"></div>
-            <img src="./assets/headshot.jpg" alt="Manognya Lokesh Reddy" class="profile-img" loading="lazy" />
+      </article>
+
+      <article class="project" id="trustflux" data-thing="chest" data-brief="ml:4 research:5 health:1">
+        <div class="project-text">
+          <div class="project-name"><h3>TrustFlux</h3> <p class="when">Since January 2026</p></div>
+          <p data-line>Federated learning for health care that holds up when some participants send bad updates.</p>
+          <p class="project-links"><a href="https://github.com/Manognya86/TRUSTFLUX-FEDERATED-LEARNING-WITH-ADVERSARIAL-RESILIENCE" target="_blank" rel="noopener" aria-label="Code for TrustFlux">Code</a></p>
+        </div>
+        <div class="turn-stage">
+          <div class="turn-box" style="--w:430;--h:350">
+            <div class="turn-shadow"></div>
+            <div class="turn-body">
+              <div class="turn-front"><img src="assets/things/chest.webp" width="1200" height="977" loading="lazy" decoding="async" alt="A chest X-ray on film"></div>
+              <div class="turn-back"><div class="turn-label">
+                <ul>
+                  <li>Hospitals train one model together without pooling patient records, in line with HIPAA and GDPR.</li>
+                  <li>Simulates data and model poisoning. Each client&rsquo;s trust score moves with its behavior.</li>
+                  <li>Logs rounds in a Merkle tree, with a live dashboard. Team project.</li>
+                </ul>
+                <p class="stack">PySyft, FastAPI, Docker, blockchain</p>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="fake-news" data-thing="news" data-brief="llm:3 research:7">
+        <div class="project-text">
+          <div class="project-name"><h3>Multimodal fake news detection</h3> <p class="when">August 2025 to March 2026</p></div>
+          <p data-line>Judges a post by its words, its images, who shared it and how it spread.</p>
+          <p class="project-links"><a href="https://github.com/Manognya86/Multi-Model-Fake-News-Detection" target="_blank" rel="noopener" aria-label="Code for Multimodal fake news detection">Code</a> <a href="https://www.youtube.com/watch?v=gaqDzbCy_nU" target="_blank" rel="noopener" aria-label="Video of Multimodal fake news detection">Video</a></p>
+        </div>
+        <div class="turn-stage">
+          <div class="turn-box" style="--w:410;--h:288.1">
+            <div class="turn-shadow"></div>
+            <div class="turn-body">
+              <div class="turn-front"><img src="assets/things/news.webp" width="1480" height="1040" loading="lazy" decoding="async" alt="The front page of an invented newspaper with an invented story: City votes to abolish Mondays"></div>
+              <div class="turn-back"><div class="turn-label">
+                <ul>
+                  <li>Language models read the text and a vision transformer checks the images.</li>
+                  <li>A graph neural network follows how the post is shared; user metadata adds who shared it.</li>
+                  <li>All of it is fused, then compared with single-input baselines.</li>
+                </ul>
+                <p class="stack">PyTorch, Hugging Face</p>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="gridwatch" data-thing="pole" data-brief="data:4">
+        <div class="project-text">
+          <div class="project-name"><h3>GridWatch AI</h3> <p class="when">May 2026</p></div>
+          <p data-line>Scores utility poles by how likely they are to fail, on a normal day and in a storm.</p>
+          <p class="project-links"><a href="https://github.com/Manognya86/Hack-Michigan" target="_blank" rel="noopener" aria-label="Code for GridWatch AI">Code</a> <a href="https://www.youtube.com/watch?v=NfiZTIL97n4" target="_blank" rel="noopener" aria-label="Video of GridWatch AI">Video</a></p>
+        </div>
+        <div class="turn-stage">
+          <div class="turn-box" style="--w:152;--h:102">
+            <div class="turn-shadow"></div>
+            <div class="turn-body">
+              <div class="turn-front"><img src="assets/things/pole.webp" width="1240" height="832" loading="lazy" decoding="async" alt="A photograph of a wooden utility pole at sunset"></div>
+              <div class="turn-back"><div class="turn-label">
+                <ul>
+                  <li>Takes real poles from OpenStreetMap and adds weather, flood zones, air quality and soil moisture.</li>
+                  <li>Three XGBoost models on 29 features give risk, failure and storm failure.</li>
+                  <li>Built at HackMI 2026 for the DTE Energy AI Challenge.</li>
+                </ul>
+                <p class="stack">XGBoost, FastAPI, watsonx.ai</p>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="docu-detective" data-thing="booklet" data-brief="llm:2">
+        <div class="project-text">
+          <div class="project-name"><h3>Docu Detective.AI</h3> <p class="when">October 2023 to March 2024</p></div>
+          <p data-line>Ask a long PDF a question, and get the answer in the language you read.</p>
+          <p class="project-links"><a href="https://github.com/Manognya86/MultiPDF" target="_blank" rel="noopener" aria-label="Code for Docu Detective.AI">Code</a></p>
+        </div>
+        <div class="turn-stage">
+          <div class="turn-box" style="--w:420;--h:296.8">
+            <div class="turn-shadow"></div>
+            <div class="turn-body">
+              <div class="turn-front"><img src="assets/things/booklet.webp" width="1480" height="1046" loading="lazy" decoding="async" alt="An open booklet with an equipment lease. One sentence is highlighted, and a note asks: How much notice do we have to give?"></div>
+              <div class="turn-back"><div class="turn-label">
+                <ul>
+                  <li>Chroma DB finds the passages; an OpenAI model answers from them.</li>
+                  <li>40% more accurate extraction, 35% more user engagement.</li>
+                  <li>Published in IRJIET, April 2024.</li>
+                </ul>
+                <p class="stack">LangChain, Chroma DB, OpenAI</p>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="hi-res" data-thing="monastery" data-brief="perception:6">
+        <div class="project-text">
+          <div class="project-name"><h3>AEGAN + SRGAN image synthesis</h3> <p class="when">January to May 2025</p></div>
+          <p><span data-line>Colorizes and upscales historical and low-resolution images.</span> <span class="about-picture">This print shows the idea; the model did not make it.</span></p>
+          <p class="project-links"><a href="https://github.com/Manognya86/Manognya86-AE-GAN-SRGAN-for-Hi-Res-Image-Synthesis-PyTorch" target="_blank" rel="noopener" aria-label="Code for AEGAN + SRGAN image synthesis">Code</a></p>
+        </div>
+        <div class="turn-stage">
+          <div class="turn-box" style="--w:178;--h:121.5">
+            <div class="turn-shadow"></div>
+            <div class="turn-body">
+              <div class="turn-front"><img src="assets/things/photo.webp" width="1280" height="874" loading="lazy" decoding="async" alt="An old photograph of a monastery by the water. The left half is faded and scratched, the right half is sharp and in color."></div>
+              <div class="turn-back"><div class="turn-label">
+                <ul>
+                  <li>37% better FID score and 60% faster inference than traditional GANs.</li>
+                  <li>Gradient penalty and mixed precision keep training stable, at 89% GPU utilization.</li>
+                  <li>Served through JWT-secured REST APIs. Docker halved the setup time.</li>
+                </ul>
+                <p class="stack">PyTorch, Docker</p>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="bone-fractures" data-thing="hand" data-brief="health:2">
+        <div class="project-text">
+          <div class="project-name"><h3>Bone fracture detection</h3> <p class="when">September to November 2023</p></div>
+          <p data-line>Finds fractures in <span class="nowrap">X-ray</span> and MRI images with convolutional networks and support vector machines.</p>
+          <p class="project-links"><a href="https://github.com/Manognya86/bone-fracture-detection-" target="_blank" rel="noopener" aria-label="Code for Bone fracture detection">Code</a></p>
+        </div>
+        <div class="turn-stage">
+          <div class="turn-box" style="--w:240;--h:165.7">
+            <div class="turn-shadow"></div>
+            <div class="turn-body">
+              <div class="turn-front"><img src="assets/things/hand.webp" width="1240" height="856" loading="lazy" decoding="async" alt="An X-ray film of a hand with broken bones behind three fingers"></div>
+              <div class="turn-back"><div class="turn-label">
+                <ul>
+                  <li>Noise reduction, contrast enhancement and feature extraction prepare each image.</li>
+                  <li>Trained on a public data set from Kaggle.</li>
+                  <li>Medical professionals helped line it up with clinical standards.</li>
+                </ul>
+                <p class="stack">TensorFlow, Keras, OpenCV</p>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="privacy" data-thing="table" data-brief="research:4 data:6">
+        <div class="project-text">
+          <div class="project-name"><h3>Differential privacy</h3> <p class="when">Since August 2025</p></div>
+          <p data-line>Measures how much accuracy a model gives up to keep its training data private.</p>
+          <p class="project-links"><a href="https://www.youtube.com/watch?v=cYLn8A8qjrU" target="_blank" rel="noopener" aria-label="Video of Differential privacy">Video</a></p>
+        </div>
+        <div class="turn-stage">
+          <div class="turn-box" style="--w:297;--h:210">
+            <div class="turn-shadow"></div>
+            <div class="turn-body">
+              <div class="turn-front"><img src="assets/things/table.webp" width="1400" height="990" loading="lazy" decoding="async" alt="A printed table of invented survey records. Names and ID numbers are blacked out, and one total has noise added."></div>
+              <div class="turn-back"><div class="turn-label">
+                <ul>
+                  <li><span class="nowrap">DP-SGD</span> and the Laplace and exponential mechanisms, implemented in Python.</li>
+                  <li>Covers re-identification, data leakage and membership inference.</li>
+                  <li>Results are set beside deployments at Google, Apple and the U.S. Census.</li>
+                </ul>
+                <p class="stack">Python</p>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="also">Also on GitHub: <a href="https://github.com/Manognya86/HackDearborn5" target="_blank" rel="noopener">LIFELOG Home</a> from HackDearborn 5, which works out how long a medicine stays safe once it has been warm, and <a href="https://github.com/Manognya86/Spacetime-chat-application" target="_blank" rel="noopener">Spacetime Chat</a>, where time runs at a different speed for each person.</p>
+  </div>
+</section>
+
+<!-- The certificate and the badges are the real ones. -->
+<section class="certs" id="certifications" aria-labelledby="certs-title">
+  <div class="wrap">
+    <h2 id="certs-title">Certifications</h2>
+    <div class="cert-wall">
+      <figure class="framed">
+        <div class="framed-picture"><img src="assets/certificates/vector-search-s.webp" srcset="assets/certificates/vector-search-s.webp 1000w, assets/certificates/vector-search.webp 1840w" sizes="(max-width: 900px) 122vw, min(62vw, 900px)" width="1840" height="1470" loading="lazy" decoding="async" alt="A framed certificate from Oracle University. It says: Oracle Certified Professional, Certificate of Recognition, Manognya Lokesh Reddy, Oracle AI Vector Search Certified Professional, August 19, 2025."></div>
+        <figcaption><b>Oracle AI Vector Search Certified Professional</b> <span>Oracle University, August 2025<span>. <a href="assets/certificates/Oracle%20AI%20Vector%20Search%20Certified%20Professional%20Certificate.pdf" target="_blank" rel="noopener">Open the certificate</a></span></span></figcaption>
+      </figure>
+      <ul class="badges">
+        <li><img src="assets/certificates/data-science-2025.webp" width="264" height="276" loading="lazy" decoding="async" alt=""><b>Data Science Professional</b> <span>Oracle Cloud Infrastructure, March 2025</span></li>
+        <li><img src="assets/certificates/ai-foundations-2025.webp" width="264" height="276" loading="lazy" decoding="async" alt=""><b>AI Foundations Associate</b> <span>Oracle Cloud Infrastructure, March 2025</span></li>
+        <li><img src="assets/certificates/generative-ai-2024.webp" width="264" height="276" loading="lazy" decoding="async" alt=""><b>Generative AI Professional</b> <span>Oracle Cloud Infrastructure, July 2024</span></li>
+        <li><img src="assets/certificates/ai-foundations-2023.webp" width="264" height="276" loading="lazy" decoding="async" alt=""><b>AI Foundations Associate</b> <span>Oracle Cloud Infrastructure, October 2023</span></li>
+      </ul>
+    </div>
+    <ul class="more-certs">
+      <li><b>AWS Certified AI and ML Associate</b> <span>Amazon Web Services, June 2025</span></li>
+      <li><b>Oracle Certified Fusion Cloud Associate</b> <span>Oracle, March 2025: SCM, CX, ERP, HCM</span></li>
+      <li><b>Google Cloud skill badges</b> <span>Google, October 2022</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Effect 2 (object click momentum). -->
+<section class="skills" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="skills-title">Skills</h2>
+    </div>
+    <div class="skill-groups">
+      <div data-skin="#f59a1c" data-ink="#1a1205" style="--skin:#f59a1c">
+        <h3>Languages</h3>
+        <ul><li>Python</li><li>C++</li><li>SQL</li><li>HTML</li><li>CSS</li></ul>
+      </div>
+      <div data-skin="#e0201b" data-ink="#ffffff" style="--skin:#e0201b">
+        <h3>Machine learning</h3>
+        <ul><li>PyTorch</li><li>TensorFlow</li><li>OpenCV</li><li>Transformers</li><li>scikit-learn</li><li>XGBoost</li><li>Keras</li><li>LightGBM</li><li>NumPy</li><li>Pandas</li></ul>
+      </div>
+      <div data-skin="#1157de" data-ink="#ffffff" style="--skin:#1157de">
+        <h3>Data and cloud</h3>
+        <ul><li>AWS</li><li>Docker</li><li>FastAPI</li><li>Spark</li><li>Airflow</li><li>MLflow</li><li>GCP</li><li>Azure</li><li>Databricks</li><li>Kubeflow</li><li>Flask</li><li>Hadoop</li><li>CI/CD</li></ul>
+      </div>
+      <div data-skin="#0c9a6c" data-ink="#ffffff" style="--skin:#0c9a6c">
+        <h3>Robotics and simulation</h3>
+        <ul><li>ROS</li><li>CARLA</li><li>Gazebo</li><li>Modelica</li><li>RViz</li><li>Linux</li></ul>
+      </div>
+      <div data-skin="#f4f5f2" data-ink="#101426" style="--skin:#f4f5f2">
+        <h3>Methods</h3>
+        <ul><li>Sensor fusion</li><li>CNNs</li><li>LLMs</li><li>NLP</li><li>Kalman filters</li><li>Time series</li><li>Hypothesis testing</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="tank gl-only" aria-hidden="true"></div>
+  <div class="tank-bar gl-only">
+    <button class="shake" type="button">Shake the tray</button>
+  </div>
+</section>
+
+<!-- Plain, quiet sections. -->
+<section class="papers" id="papers" aria-labelledby="papers-title">
+  <div class="wrap">
+    <h2 id="papers-title">Papers</h2>
+    <div class="pile" aria-hidden="true"></div>
+    <ol class="entries">
+      <li data-paper="perception research data" data-page="ranging">
+        <span class="when">July 2026</span>
+        <div><a href="https://arxiv.org/abs/2607.00319" target="_blank" rel="noopener">Calibrated Multichannel Monocular Ranging From Standardized License Plates With <span class="nowrap">Metrology-Exact</span> Validation</a>
+        <p>arXiv:2607.00319, first posted as <cite>Typography-Based Monocular Distance Estimation for Advanced Driver-Assistance Systems</cite></p></div>
+      </li>
+      <li data-paper="perception research ml" data-page="physics">
+        <span class="when">June 2026</span>
+        <div><a href="https://arxiv.org/abs/2604.12239" target="_blank" rel="noopener">Physics-Grounded Monocular Vehicle Distance Estimation Using Standardized License Plate Typography</a>
+        <p>ASME DRIVN2026-191429, arXiv:2604.12239</p></div>
+      </li>
+      <li data-paper="perception research" data-page="typography">
+        <span class="when">March 2026</span>
+        <div><a href="https://arxiv.org/abs/2603.22781" target="_blank" rel="noopener">Typography-Based Monocular Distance Estimation Framework for Vehicle Safety Systems</a>
+        <p>ASME IDETC/CIE2026-195012, arXiv:2603.22781</p></div>
+      </li>
+      <li id="paper-cells" data-paper="health ml data" data-page="cells">
+        <span class="when">May 2025</span>
+        <div><a href="https://www.ijaresm.com/automated-white-blood-cell-subtype-classification-a-robust-deep-learning-approach-for-precision-diagnostics" target="_blank" rel="noopener">Automated White Blood Cell Subtype Classification: A Robust Deep Learning Approach for Precision Diagnostics</a>
+        <p>IJARESM, volume 13, issue 5</p></div>
+      </li>
+      <li id="paper-bias" data-paper="llm health" data-page="bias">
+        <span class="when">September 2024</span>
+        <div><a href="https://www.ijisrt.com/bias-and-fairness-in-ai-models-how-can-bias-in-ai-models-be-identified-mitigated-and-prevented-in-data-science-practices" target="_blank" rel="noopener">Bias and Fairness in AI Models: How Can Bias in AI Models Be Identified, Mitigated, and Prevented in Data Science Practices?</a>
+        <p>IJISRT, volume 9, issue 9</p></div>
+      </li>
+      <li data-paper="llm" data-page="docu">
+        <span class="when">April 2024</span>
+        <div><a href="https://irjiet.com/Volume-8/Issue-4-April-2024/Docu-Detective-AI-A-Pdf-Referencing-Chatbot/2226" target="_blank" rel="noopener">Docu Detective.AI: A PDF Referencing Chatbot</a>
+        <p>IRJIET, volume 8, issue 4</p></div>
+      </li>
+    </ol>
+    <p class="also">See also my <a href="https://scholar.google.com/citations?user=wA3lfJ0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a>.</p>
+  </div>
+</section>
+
+<section class="more" id="more" aria-labelledby="more-title">
+  <div class="wrap">
+    <h2 id="more-title">Leadership</h2>
+    <!-- What hangs on the wall above each text is drawn by src/fx/wall.js; the words on the badges come from here. -->
+    <ol class="hung">
+      <li><span class="hang" data-hang="badge" data-ink="#1157de" aria-hidden="true"></span>
+        <div><span class="when">August 2025 to December 2026</span>
+        <b>Treasurer, Student Activities Board</b>
+        <p>University of <span class="nowrap">Michigan-Dearborn</span>. Event budgets, records and sponsorship.</p></div></li>
+      <li><span class="hang" data-hang="badge" data-ink="#0a7a55" aria-hidden="true"></span>
+        <div><span class="when">July 2025 to December 2026</span>
+        <b>Mentor, Wolverine Mentor Collective</b>
+        <p>University of <span class="nowrap">Michigan-Dearborn</span>. Guidance for students on academic and professional challenges.</p></div></li>
+      <li><span class="hang" data-hang="badge" data-ink="#d91a15" aria-hidden="true"></span>
+        <div><span class="when">June 2023 to June 2024</span>
+        <b>Treasurer, Google Developer Student Club</b>
+        <p>Bengaluru. Budgets for 10+ events and 5+ corporate sponsorships. Social campaigns raised participation by 20%.</p></div></li>
+      <li><span class="hang" data-hang="badge" data-ink="#6a49e6" aria-hidden="true"></span>
+        <div><span class="when">June 2022 to June 2023</span>
+        <b>Secretary, Rotaract Club</b>
+        <p>Bangalore Institute of Technology. A team of 30 with 100+ volunteers, and 25+ service events. Outreach raised engagement by 30%.</p></div></li>
+    </ol>
+    <h3>Away from the desk</h3>
+    <ul class="hung hung-away">
+      <li><span class="hang" data-hang="medals" aria-hidden="true"></span>
+        <div><b>Swimming</b>
+        <p>I swam for Karnataka at the national level, mostly backstroke, and came home with several medals.</p></div></li>
+      <li><span class="hang" data-hang="ball" aria-hidden="true"></span>
+        <div><b>Football</b>
+        <p>I also played at the state level.</p></div></li>
+      <li><span class="hang" data-hang="drum" aria-hidden="true"></span>
+        <div><b>Mridangam</b>
+        <p>I studied this South Indian drum for ten years under Vidwan Shri Dr.&nbsp;Rajgopal.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Effect 6 (agentic build), the interactive half. -->
+<section class="brief js-only" id="brief" aria-labelledby="brief-title">
+  <div class="wrap">
+    <div class="brief-head">
+      <h2 id="brief-title">A brief for your role</h2>
+      <p>Pick a role. Three agents read this page, set the relevant work on one sheet and link each claim to its source. They are scripts in your browser: no model is called and nothing leaves this page.</p>
+      <div class="roles" role="group" aria-label="Role">
+        <button type="button" data-role="perception">Perception and ADAS</button>
+        <button type="button" data-role="ml">Machine learning engineer</button>
+        <button type="button" data-role="llm">LLM and retrieval</button>
+        <button type="button" data-role="health">Health care AI</button>
+        <button type="button" data-role="research">Research</button>
+        <button type="button" data-role="data">Data science</button>
+      </div>
+      <p class="unseen" role="status"></p><!-- for screen readers: says when the brief is ready -->
+      <div class="brief-tools" hidden>
+        <button type="button" class="btn btn-solid" data-act="print">Print or save as PDF</button>
+        <button type="button" class="btn" data-act="copy">Copy as text</button>
+      </div>
+    </div>
+    <div class="desk"><article class="sheet" aria-label="One-page brief"></article></div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-text">
+      <h2 id="contact-title">Contact</h2>
+      <a class="mail" href="mailto:manognya.l2003@gmail.com">manognya.l2003@gmail.com</a>
+      <ul class="actions">
+        <li><a class="btn" href="assets/Manognya-Lokesh-Reddy-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a class="btn" href="https://github.com/Manognya86" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a class="btn" href="https://www.linkedin.com/in/manognya-lokesh-reddy-/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a class="btn" href="https://scholar.google.com/citations?user=wA3lfJ0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+      </ul>
+      <p>Dearborn, Michigan. My phone number is on the resume.</p>
+    </div>
+    <div class="calling" data-thing="card">
+      <div class="evening"></div>
+      <div class="turn-box gl-only" style="--w:88.9;--h:50.8">
+        <div class="turn-shadow"></div>
+        <div class="turn-body">
+          <div class="turn-front"></div>
+          <div class="turn-back"><div class="turn-label">
+            <p>manognya.l2003@gmail.com</p>
+            <button type="button" class="copy-mail">Copy the address</button>
+          </div></div>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
+</main>
 
-    <!-- Education Section -->
-    <section class="section" id="education" data-aos="fade-right">
-      <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Academic Credentials</h2>
-      <div class="timeline" id="education-timeline"></div>
-    </section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-tools js-only">
+      <button type="button" class="replay">Replay the opening</button>
+      <button type="button" class="motion" aria-pressed="false">Pause motion</button>
+    </div>
+    <!-- The licenses of two pictures ask for a credit: keep this link. -->
+    <a class="to-credits" href="credits.html">Credits</a>
+  </div>
+</footer>
 
-    <!-- Skills Section -->
-    <section class="section" id="skills" data-aos="fade-right">
-      <h2 class="section-title"><i class="fas fa-code"></i> Technical Expertise</h2>
-      <div class="skills-grid">
-        <!-- Skills will be populated via JS -->
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section class="section" id="experience" data-aos="fade-left">
-      <h2 class="section-title"><i class="fas fa-briefcase"></i> Professional Journey</h2>
-      <div class="timeline"></div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="section" id="projects" data-aos="fade-up">
-      <h2 class="section-title"><i class="fas fa-code-branch"></i> Impactful Projects</h2>
-      <div class="project-grid"></div>
-    </section>
-
-    <!-- Certifications -->
-    <section class="section" id="certifications" data-aos="fade-right">
-      <h2 class="section-title"><i class="fas fa-certificate"></i> Certifications</h2>
-      <div class="cert-grid"></div>
-    </section>
-
-    <!-- Publications -->
-    <section class="section" id="publications" data-aos="fade-up">
-      <h2 class="section-title"><i class="fas fa-book-open"></i> Research Publications</h2>
-      <div class="publication-grid"></div>
-    </section>
-  </main>
-
-    <!-- Leadership Section -->
-    <section class="section" id="leadership" data-aos="fade-left">
-      <h2 class="section-title"><i class="fas fa-users-cog"></i> Leadership & Initiatives</h2>
-      <div class="leadership-grid"></div>
-      <h3 class="sub-section-title"><i class="fas fa-calendar-star"></i> Notable Events</h2>
-      <div class="event-grid"></div>
-    </section>
-
-    <!-- Community Engagement -->
-    <section class="section" id="extracurricular" data-aos="fade-left">
-      <h2 class="section-title"><i class="fas fa-hands-helping"></i> Community Impact</h2>
-      <div class="extracurricular-grid"></div>
-    </section>
-
-
-  <!-- Back to Top Button -->
-  <button id="back-to-top" class="btn" aria-label="Back to top">
-    <i class="fas fa-arrow-up"></i>
-  </button>
-
-  <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-  <script src="main.js" type="module"></script>
+<p id="new-tab" hidden>Opens in a new tab</p>
+<div id="crew" aria-hidden="true"></div>
+<script src="js/site.js?v=1d239dc7" onerror="document.documentElement.classList.remove('js', 'gl', 'will-build')"></script>
 </body>
 </html>
