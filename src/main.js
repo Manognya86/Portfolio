@@ -128,6 +128,84 @@ function inPageLinks() {
   enter();
 }
 
+/**
+ * Turning a phone changes how long every section is. Whoever turns it stays at what they were reading.
+ * Returns a function that does something to the whole page and stays there as well.
+ */
+function keepPlace() {
+  const pins = $$('.hero, .research .track, .experience .track');
+  const parts = $$('main :is(.hero-copy, .field, .stop, .exp, h2, .project, .also, .framed, .badges li, .more-certs li, .skill-groups > div, .tank, .pile, .entries li, .hung li, .roles, .sheet, .contact-text, .calling)');
+  const EYE = 0.4;                             // where somebody looks, from the top of the screen
+  let mark = null, wide = root.clientWidth, until = 0, timer = 0;
+  const note = () => {
+    const h = innerHeight, y = h * EYE, pinned = root.classList.contains('gl');
+    if (pinned) for (const el of pins) {
+      const r = el.getBoundingClientRect(), way = r.height - h;
+      if (r.top > y || r.bottom < y) continue;
+      // How much of the way has been scrolled; or how much of a screen is still missing before it, or has gone by after it.
+      mark = { el, before: Math.max(0, r.top) / h, way: clamp(-r.top / way), after: Math.max(0, h - r.bottom) / h };
+      return;
+    }
+    let near = Infinity;
+    for (const el of parts) {
+      if (pinned && el.closest('.hero, .track')) continue;
+      const r = el.getBoundingClientRect(), far = Math.max(r.top - y, y - r.bottom, 0);
+      if (!r.height || far >= near) continue;
+      near = far;
+      const share = clamp((y - r.top) / r.height);
+      mark = { el, share, gap: y - r.top - share * r.height };
+    }
+  };
+  const back = () => {
+    if (!mark || building) return;
+    const h = innerHeight, r = mark.el.getBoundingClientRect();
+    const by = 'way' in mark ? r.top + mark.way * (r.height - h) + (mark.after - mark.before) * h : r.top + mark.share * r.height + mark.gap - h * EYE;
+    if (Math.abs(by) > 1) scrollTo({ top: scrollY + by, behavior: 'instant' });
+  };
+  addEventListener('scroll', () => {
+    if (performance.now() < until) return;     // the browser itself, while the screen turns
+    clearTimeout(timer);
+    timer = setTimeout(note, 140);
+  }, { passive: true });
+  addEventListener('resize', () => {
+    const w = root.clientWidth, turned = w !== wide;
+    if (!turned && performance.now() > until) return;      // only the bars of the browser come and go
+    wide = w;
+    if (turned) until = performance.now() + 700;
+    clearTimeout(timer);
+    back();
+    timer = setTimeout(() => { if (until) back(); }, 200); // some browsers move the page once more when they have finished turning
+  });
+  for (const n of ['touchstart', 'pointerdown', 'wheel', 'keydown']) addEventListener(n, () => { until = 0; }, { capture: true, passive: true });
+  note();
+  return (change) => {
+    const el = mark && ($('.field.is-on, .stop.is-on, .exp.is-on', mark.el) || mark.el);
+    change();
+    if (el) scrollTo({ top: scrollY + el.getBoundingClientRect().top - 84, behavior: 'instant' });
+    note();
+  };
+}
+
+/** What has to be made to fit again when the window has got another size. */
+const refit = [];
+/**
+ * A pinned text has the room between the top (or the year) and the switch at the bottom. Where it needs more, because somebody
+ * has set larger letters in the browser or the window is very low, it moves a little, and if that is not enough, it gets smaller.
+ */
+function fitPinned(texts, bar, roof) {
+  for (const el of texts) for (const v of ['--up', '--fit']) el.style.removeProperty(v);
+  for (const el of texts) {
+    const css = getComputedStyle(el), pad = parseFloat(css.paddingTop), low = parseFloat(css.paddingBottom);
+    const hangs = css.getPropertyValue('--hangs').trim() === '1';              // it stands on the switch, not around the middle
+    const top = roof(hangs), floor = hangs ? el.offsetTop + el.offsetHeight - low : bar.offsetTop - 5, tall = () => el.offsetHeight - pad - low;
+    const row = $('.figures', el), wide = () => row && row.scrollWidth > row.clientWidth + 1;      // numbers do not break
+    for (let k = 0.96; (tall() > floor - top || wide()) && k > 0.55; k -= 0.04) el.style.setProperty('--fit', k.toFixed(2));
+    if (hangs) continue;
+    const half = tall() / 2, up = Math.max(top + half, Math.min(floor - half, el.offsetTop)) - el.offsetTop;
+    if (Math.abs(up) > 0.5) el.style.setProperty('--up', `${up.toFixed(1)}px`);
+  }
+}
+
 /** Over how many pixels a pinned scene sinks into the ground: none as long as it fills the screen, more the further it has left. */
 const sink = (h, left) => Math.min(h * 0.55, left * 2.4);
 
@@ -195,6 +273,8 @@ function wireHero() {
   const fit = () => { if (!hero) return; hero.fit(foot()); text = null; measure(); };
   stage.onResize = fit;
   document.fonts.ready.then(fit);
+  // On a tall screen a fifth of it stays with the picture.
+  refit.push(() => { fitPinned(panels, bar, (hangs) => (hangs ? box.clientHeight * 0.2 : 8)); text = null; });
 
   const update = (s, dt) => {
     const { p } = s;
@@ -209,21 +289,23 @@ function wireHero() {
       return;
     }
     // Which picture is up. A wave that is left standing half way runs on to the nearer shore.
-    const raw = clamp(p * SPAN - LEAD, 0, N), i = Math.min(Math.floor(raw), N - 1), f = raw - i;
+    // Whether it is left standing is seen by how far the page has been scrolled, which the picture follows a little later.
+    const far = (v) => clamp(v * SPAN - LEAD, 0, N), raw = far(s.raw), i = Math.min(Math.floor(raw), N - 1), f = raw - i;
     quiet = Math.abs(raw - was) > 1e-4 ? 0 : quiet + dt;
     was = raw;
     if (halt && (i !== halt.i || f <= 0 || f >= WAVE || (halt.to > halt.from ? raw < halt.from - 0.04 : raw > halt.from + 0.04))) halt = null;
     if (halt) halt.from = halt.to > halt.from ? Math.max(halt.from, raw) : Math.min(halt.from, raw);
-    else if (f > 0 && f < WAVE && quiet > (motion.still ? 0 : 0.28)) halt = { i, from: raw, to: i + (f < WAVE / 2 ? 0 : WAVE) };
-    const want = halt ? halt.to : raw;
-    at += (want - at) * (1 - Math.exp(-dt * (halt ? 4.2 : 18)));
+    else if (f > 0 && f < WAVE && quiet > (motion.still ? 0 : 0.2)) halt = { i, from: raw, to: i + (f < WAVE / 2 ? 0 : WAVE) };
+    const want = halt ? halt.to : far(p);
+    at += (want - at) * (1 - Math.exp(-dt * (halt ? 5.2 : 18)));
     if (Math.abs(want - at) < 0.002) at = want;
     const k = Math.min(Math.floor(at + 1e-6), N - 1), q = clamp((at - k) / WAVE), stop = q >= 0.999 ? k + 1 : k, wave = q >= 0.999 ? 0 : q;
 
     const out = smooth(0.04, 0.24, at / WAVE);
     copy.style.opacity = String(1 - out);
     copy.style.transform = out ? `translateY(${(-24 * out).toFixed(1)}px)` : '';
-    show(wave > 0.8 ? stop + 1 : wave < (stop ? 0.12 : 0.24) ? stop : -1);
+    // While somebody scrolls, a text waits until most of the wave has passed. A wave that runs on by itself brings its text along.
+    show(wave > (halt ? 0.58 : 0.8) ? stop + 1 : wave < (halt ? 0.4 : stop ? 0.12 : 0.24) ? stop : -1);
     bar.classList.toggle('is-on', at > WAVE * 0.5 && el.getBoundingClientRect().bottom > innerHeight * 0.86);
     if (!hero) return;
     hero.stop = stop;
@@ -306,11 +388,13 @@ function wireResearch() {
   let dis = null, aim = [0, 0];
   const track = $('.research .track'), stops = $$('.stop'), nav = $$('.stop-nav button'), room = $('.research-stage');
   /** Each picture gets whatever room its text leaves: beside it on wide screens, above it on tall ones. */
+  const lid = () => (innerHeight < 560 ? 24 : 64);         // the room of the menu, which a very low screen does not have
+  refit.push(() => fitPinned(stops, $('.stop-nav'), (hangs) => (hangs ? lid() + 100 : 8)));
   const place = () => {
     const w = stage.w, h = innerHeight;
     stops.forEach((t, i) => {
       const r = t.getBoundingClientRect();
-      if (r.width > w * 0.62) dis.stand(i, 16, 64, w - 16, t.offsetTop - 12);
+      if (r.width > w * 0.62) dis.stand(i, 16, lid(), w - 16, t.offsetTop - 12);
       else if (h < 480) dis.stand(i, r.right + 16, 50, w - 16, h - 46);         // a phone on its side
       else dis.stand(i, r.right + 40, 72, w - Math.max(24, w * 0.045), h - 72, h * 0.62);
     });
@@ -406,8 +490,12 @@ function wireExperience() {
     beside = mid > 0.5;
     for (const c of cards) c.style.transformOrigin = `${Math.round(room.clientWidth * mid - c.offsetLeft)}px 50%`;
     if (tunnel) tunnel.aim = mid * 2 - 1;
+    fitPinned(cards, $('.year-nav'), () => {
+      const css = getComputedStyle(year);
+      return beside || css.display === 'none' ? 8 : year.offsetTop + year.offsetHeight / 2 + parseFloat(css.fontSize) * 0.36 + 10;     // where its digits end
+    });
   };
-  addEventListener('resize', fit);
+  refit.push(fit);
 
   let at = 0, v = 0, rush = 0, drawn = '', shown = -1;
   const show = () => {
@@ -616,11 +704,11 @@ function wireBrief() {
   roles.forEach((b) => { b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => choose(b.dataset.role, innerWidth < 900)); });
   const asked = query.get('for');
   const first = roles.some((b) => b.dataset.role === asked) ? asked : 'perception';
+  // The sheet has its full height from the start. The agents come as soon as it reaches the middle of the screen, from below or from above.
+  desk.lay(first);
   new IntersectionObserver((l, io) => {
     if (l.some((i) => i.isIntersecting)) { io.disconnect(); if (!started) choose(first, false); }
-  }, { threshold: 0.35 }).observe($('.desk'));
-  // The sheet starts with something on it even if nobody waits for the agents.
-  sheet.innerHTML = '<p class="empty">Pick a role and the brief is set here.</p>';
+  }, { rootMargin: '-20% 0px -35%' }).observe(sheet);
 
   tools.addEventListener('click', async (e) => {
     const act = e.target.closest('button')?.dataset.act;
@@ -799,6 +887,7 @@ async function start() {
   if (query.get('gl') === '0' || tooLow() || !hasWebGL(query.get('gl') === '1')) {
     plain();
     footer();
+    keepPlace();
     return;
   }
   root.classList.add('gl');
@@ -812,10 +901,11 @@ async function start() {
   await loadFonts();
   stage = new Stage($('#gl'), { lite });
   stage.resize();
-  stage.onLost = plain;
+  let hold = (change) => change();
+  stage.onLost = () => hold(plain);
   const turned = () => {
     if (building) setTimeout(turned, 400);
-    else if (stage.running && tooLow()) { stage.running = false; plain(); }
+    else if (stage.running && tooLow()) { stage.running = false; hold(plain); }
   };
   addEventListener('resize', turned);
   motion.watchers.push((still) => { stage.paused = still; });
@@ -824,6 +914,11 @@ async function start() {
   const hero = new Promise((r) => { put = r; });
   const heroIn = wireHero();
   const attach = { hero: (scene) => { heroIn(scene); put(scene); }, research: wireResearch(), experience: wireExperience() };
+  const fitAll = () => { if (root.classList.contains('gl')) for (const f of refit) f(); };
+  fitAll();
+  addEventListener('resize', fitAll);
+  document.fonts.ready.then(fitAll);
+  hold = keepPlace();
   inPageLinks();
   footer(hero);
   stage.start();

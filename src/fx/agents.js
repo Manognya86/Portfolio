@@ -426,6 +426,12 @@ export class BriefDesk {
     this.crew = null;
   }
 
+  /** Puts a brief on the sheet that cannot be seen yet: it only keeps the room. */
+  lay(role) {
+    this.sheet.innerHTML = sheetHTML(gather(role));
+    this.sheet.classList.add('is-laid');
+  }
+
   async build(role) {
     this.crew?.finish();
     await this.running?.catch(() => {});
@@ -440,6 +446,7 @@ export class BriefDesk {
     status.textContent = '';
     tools.hidden = true;
     sheet.innerHTML = sheetHTML(b);
+    sheet.classList.remove('is-laid');
     const claims = [...sheet.querySelectorAll('li')];
     if (this.reduced()) { done(); return; }
 
