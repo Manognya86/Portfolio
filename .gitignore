@@ -1,0 +1,18 @@
+# Needed only to rebuild js/site.js
+node_modules/
+
+# Editor and assistant settings
+.claude/
+.vscode/
+
+# The version before this one, to go back to
+old-version/
+
+# Working documents. The published resume is the copy in assets/.
+*.docx
+/Manognya Lokesh Reddy Resume.pdf
+
+# Operating system
+Thumbs.db
+desktop.ini
+.DS_Store

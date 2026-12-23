@@ -1,0 +1,16 @@
+{
+  "name": "manognya-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Manognya Lokesh Reddy. Static site, no framework.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "serve": "python -m http.server 5173"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
