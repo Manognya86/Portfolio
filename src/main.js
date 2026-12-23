@@ -136,7 +136,8 @@ function keepPlace() {
   const pins = $$('.hero, .research .track, .experience .track');
   const parts = $$('main :is(.hero-copy, .field, .stop, .exp, h2, .project, .also, .framed, .badges li, .more-certs li, .skill-groups > div, .tank, .pile, .entries li, .hung li, .roles, .sheet, .contact-text, .calling)');
   const EYE = 0.4;                             // where somebody looks, from the top of the screen
-  let mark = null, wide = root.clientWidth, until = 0, timer = 0;
+  const free = parts.filter((el) => !el.closest('.hero, .track'));      // what no pinned scene holds
+  let mark = null, wide = root.clientWidth, until = 0, timer = 0, noted = 0, last = 0, gliding = false;
   const note = () => {
     const h = innerHeight, y = h * EYE, pinned = root.classList.contains('gl');
     if (pinned) for (const el of pins) {
@@ -147,8 +148,7 @@ function keepPlace() {
       return;
     }
     let near = Infinity;
-    for (const el of parts) {
-      if (pinned && el.closest('.hero, .track')) continue;
+    for (const el of pinned ? free : parts) {
       const r = el.getBoundingClientRect(), far = Math.max(r.top - y, y - r.bottom, 0);
       if (!r.height || far >= near) continue;
       near = far;
@@ -163,18 +163,26 @@ function keepPlace() {
     if (Math.abs(by) > 1) scrollTo({ top: scrollY + by, behavior: 'instant' });
   };
   addEventListener('scroll', () => {
-    if (performance.now() < until) return;     // the browser itself, while the screen turns
+    const now = performance.now();
+    if (now < until || root.clientWidth !== wide) return;  // the browser itself, while the screen turns
     clearTimeout(timer);
     timer = setTimeout(note, 140);
+    if (now - noted > 60) { noted = now; note(); }         // the phone may be turned while the page still glides
+    last = now;
   }, { passive: true });
   addEventListener('resize', () => {
-    const w = root.clientWidth, turned = w !== wide;
-    if (!turned && performance.now() > until) return;      // only the bars of the browser come and go
+    const now = performance.now(), w = root.clientWidth, turned = w !== wide;
+    if (!turned && now > until) return;                    // only the bars of the browser come and go
+    if (now > until) gliding = now - last < 100;           // then it goes on by itself, from the same place
     wide = w;
-    if (turned) until = performance.now() + 700;
+    if (turned) until = now + 700;
     clearTimeout(timer);
-    back();
-    timer = setTimeout(() => { if (until) back(); }, 200); // some browsers move the page once more when they have finished turning
+    if (turned || !gliding) back();
+    let y = scrollY;
+    timer = setTimeout(() => {
+      if (until && !gliding) { back(); y = scrollY; }      // some browsers move the page once more when they have finished turning
+      timer = setTimeout(() => { if (Math.abs(scrollY - y) > 2) note(); }, 520);
+    }, 200);
   });
   for (const n of ['touchstart', 'pointerdown', 'wheel', 'keydown']) addEventListener(n, () => { until = 0; }, { capture: true, passive: true });
   note();
