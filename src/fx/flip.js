@@ -341,10 +341,10 @@ class Thing {
     const { size, thick = 0, round } = this.spec;
     this.w = this.box.clientWidth;
     this.h = this.box.clientHeight;
-    // The notes on the back must fit at any width.
-    const l = this.back.querySelector('.turn-label');
+    // The notes on the back must fit at any width. What is too long for the two pages of the booklet would run into a third column.
+    const l = this.back.querySelector('.turn-label'), full = () => l.scrollHeight > l.clientHeight + 1 || l.scrollWidth > l.clientWidth + 40;
     l.style.fontSize = '';
-    for (let s = parseFloat(getComputedStyle(l).fontSize) - 0.5; s >= 10 && l.scrollHeight > l.clientHeight + 1; s -= 0.5) l.style.fontSize = `${s}px`;
+    for (let s = parseFloat(getComputedStyle(l).fontSize) - 0.5; s >= 10 && full(); s -= 0.5) l.style.fontSize = `${s}px`;
     const w = Math.max(2, Math.min(1400, Math.round(this.w * pr))), h = Math.max(2, Math.round((w * size[1]) / size[0]));
     if (this.canvas[0].width !== w || this.canvas[0].height !== h) for (const c of this.canvas) { c.width = w; c.height = h; }
     // What is thick gets its sides from a stack of outlines, one behind the other.
