@@ -192,8 +192,11 @@ main, .foot { position: relative; z-index: 1; }
 .gl .hero-stage { background: none; touch-action: pan-y; position: sticky; top: 0; height: 100vh; height: 100svh; grid-template: 100% / minmax(0, 1fr); }
 .gl .hero-copy.is-off { visibility: hidden; pointer-events: none; }
 .gl .fields { position: absolute; inset: 0; pointer-events: none; }
-.gl .field { position: absolute; left: var(--side); top: 50%; width: min(31vw, 31rem); transform: translateY(calc(-50% + 20px)); opacity: 0; visibility: hidden; transition: opacity .15s, transform 0s .15s, visibility 0s .15s; pointer-events: auto; }
-.gl .field.is-on { opacity: 1; visibility: visible; transform: translateY(-50%); transition: opacity .32s .17s, transform .5s cubic-bezier(.2,.7,.2,1) .15s, visibility 0s .17s; }
+.gl .field { position: absolute; left: var(--side); top: 50%; width: min(31vw, 31rem); transform: translateY(calc(-50% + 20px)); opacity: 0; visibility: hidden; transition: opacity .12s, transform 0s .12s, visibility 0s .12s; pointer-events: auto; }
+.gl .field.is-on { opacity: 1; visibility: visible; transform: translateY(-50%); transition: opacity .28s .13s, transform .5s cubic-bezier(.2,.7,.2,1) .12s, visibility 0s .13s; }
+/* A script moves or shrinks a text that needs more room than there is, for instance with larger letters set in the browser. */
+.gl :is(.field, .stop, .exp) { translate: 0 var(--up, 0px); }
+.gl :is(.field, .stop, .exp) > * { zoom: var(--fit, 1); }
 /* The switches of the bench, of Research and of Experience. Their first word stands on the left edge. */
 .field-nav, .stop-nav, .year-nav { --in: 13px; --pad: 4px; gap: 2px; padding: var(--pad); border-radius: 12px; background: var(--bar); }
 .gl .field-nav, .gl .stop-nav, .gl .year-nav { position: absolute; display: flex; left: calc(var(--side) - var(--in) - var(--pad)); bottom: var(--low); }
@@ -233,12 +236,13 @@ main, .foot { position: relative; z-index: 1; }
 .stops { max-width: 96rem; margin: 0 auto; padding: 0 var(--gutter) 90px; display: grid; gap: 56px; }
 .stop { max-width: 31em; }
 .stop h3 { margin-bottom: 14px; }
-.figures { display: flex; flex-wrap: wrap; gap: 14px clamp(22px, 2.6vw, 40px); margin-top: 24px; }
-.figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; max-width: 10.5em; }
-.figures dd { font: 700 clamp(2.2rem, 1.65rem + 1.5vw, 3.2rem)/1 var(--body); letter-spacing: -0.035em; }
-
+/* Three columns, also where there are only two figures: so the second one stands at the same place in every project. */
+.figures { display: grid; grid-template-columns: minmax(min-content, 1.16fr) repeat(2, minmax(min-content, 1fr)); gap: 12px clamp(12px, 2vw, 26px); margin-top: 24px; overflow-wrap: normal; }
+.figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.figures div:nth-child(2):last-child { grid-column: 2 / -1; }
+.figures dd { font: 700 clamp(2rem, 1.02rem + 1.92vw, 2.75rem)/1 var(--body); letter-spacing: -0.035em; white-space: nowrap; }
 .figures dd span { font-size: 0.6em; letter-spacing: 0; }
-.figures dt { font-size: 0.9375rem; line-height: 1.3; margin-top: 6px; }
+.figures dt { max-width: 11.2em; font-size: 0.9375rem; line-height: 1.3; margin-top: 6px; }
 .aside { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
 
 /* Where the scene cannot run, the three photographs stand beside the text. */
@@ -338,7 +342,7 @@ html:not(.gl) .experience::before { background: linear-gradient(var(--room), #14
 .turn-label { font-size: 1rem; line-height: 1.42; }
 .is-live .turn-label {
   position: absolute; inset: 8.5% 7.5% 8%; display: flex; flex-direction: column; justify-content: space-between; color: #1b1a18;
-  font-size: clamp(12.5px, 3cqw, 18.5px);
+  font-size: clamp(14px, 3cqw, 18.5px);
 }
 /* The back can be read and selected once it is in front. Between the lines it can still be taken hold of. */
 /* The space beside a line belongs to it, so that selecting may start a little too far left. */
@@ -358,12 +362,18 @@ html:not(.gl) .experience::before { background: linear-gradient(var(--room), #14
   .is-live .turn-label { inset: 6% 6%; }
   .is-live [data-thing="chest"] .turn-label, .is-live [data-thing="hand"] .turn-label { inset: 7% 6%; padding: 9px 12px; }
 }
+@container (max-width: 341px) {
+  .is-live .turn-label { font-size: 13px; }
+}
 @container (max-width: 325px) {
-  .is-live .turn-label { inset: 4.5% 5%; line-height: 1.34; }
+  .is-live .turn-label { inset: 4.5% 5%; line-height: 1.34; font-size: 12.5px; }
   .is-live [data-thing="chest"] .turn-label, .is-live [data-thing="hand"] .turn-label { inset: 4.5% 4%; padding: 7px 10px; }
   .is-live [data-thing="booklet"] .turn-label { inset: 6.5% 5%; column-gap: 9cqw; }
   .is-live [data-thing="booklet"] .turn-label li { margin-bottom: 0.6em; }
   .turn-label ul { gap: 0.35em; }
+}
+@container (max-width: 290px) {
+  .is-live .turn-label { font-size: 12px; }
 }
 .stack { font-weight: 600; margin-top: 0.6em; }
 /* Without WebGL a project is a picture with its notes underneath. */
@@ -395,7 +405,7 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
 .skills { position: relative; z-index: 0; padding: var(--top) 0 clamp(40px, 7vh, 80px); }
 html:not(.gl) .skills { padding-bottom: clamp(230px, 27vw, 420px); }
 html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(--shade) 60% 84%, var(--room)), url("../assets/studio/rain.webp") 50% 100% / cover no-repeat; }
-.skill-groups { display: grid; grid-template-columns: 0.62fr 1.05fr 1.15fr 1.14fr 1fr; gap: 30px clamp(18px, 2.4vw, 38px); margin-top: var(--after); }
+.skill-groups { display: grid; grid-template-columns: minmax(8em, 0.62fr) minmax(0, 1.05fr) minmax(0, 1.15fr) minmax(14.8em, 1.14fr) minmax(0, 1fr); gap: 30px clamp(18px, 2.4vw, 38px); margin-top: var(--after); }
 .skill-groups h3 { font: 600 var(--lead)/1.35 var(--body); letter-spacing: 0; display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .skill-groups h3::before { content: ""; width: 26px; height: 12px; border-radius: 3px; background: var(--skin, currentColor); box-shadow: 3px 0 0 -1px #cfd6d8; flex: none; }
 .skill-groups ul { display: flex; flex-wrap: wrap; gap: 0 2px; margin-left: -8px; }
@@ -473,7 +483,12 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
 .more h3 { margin-top: clamp(56px, 10vh, 104px); }
 .hung { --high: clamp(340px, 50vh, 450px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px clamp(20px, 3vw, 44px); margin-top: var(--after); }
 .hung-away { grid-template-columns: minmax(0, 1.08fr) minmax(0, .8fr) minmax(0, 1.3fr); margin-top: 26px; }
-.hung .when, .hung b { display: block; }
+.hung .when, .hung b, .hung b span { display: block; }
+/* Where one of the dates needs a second line, all four take one. */
+.hung li > div { container-type: inline-size; }
+@container (max-width: 14em) {
+  .hung .when span { display: block; }
+}
 .hung b { margin-top: 2px; text-wrap: balance; }
 .hung p { max-width: 24em; margin-top: 4px; }
 /* The room that something needs to hang in. It begins as far left of the text as the thing may swing. */
@@ -516,7 +531,8 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
 .sheet li b { display: block; }
 .sheet .src { white-space: nowrap; font-size: 0.875rem; font-weight: 600; color: #0a6a4a; margin-left: 4px; }
 .sheet p { line-height: 1.5; }
-.sheet .empty { color: var(--s); }
+/* The text is there from the start, but unseen: so the page below does not move when the agents set it. */
+.sheet.is-laid > * { visibility: hidden; }
 .sheet .block { position: relative; }
 .sheet .w { opacity: 0; }
 .sheet .w.is-set { opacity: 1; }
@@ -534,7 +550,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
 :is(html:not(.gl), .is-plain) .evening { background-image: url("../assets/studio/evening-card.webp"); }
 .calling .turn-box { position: absolute; inset: 0; aspect-ratio: auto; }
 .contact-text { position: relative; padding: var(--top) calc(var(--card-w) * var(--shift) + 20px) var(--end) 0; }
-.contact .mail { display: inline-block; margin: 18px 0 24px; font-size: var(--name); line-height: 1.3; letter-spacing: -0.01em; }
+.contact .mail { display: inline-block; margin: 8px 0 14px; padding: 10px 0; font-size: min(var(--name), (100vw - 2 * var(--gutter)) / 13); line-height: 1.3; letter-spacing: -0.01em; }
 .contact-text > p { margin-top: 24px; color: var(--s); }
 /* Four buttons: in one row, or two and two. */
 @media (max-width: 539px), (min-width: 901px) and (max-width: 1240px), (max-width: 979px) and (max-height: 480px) {
@@ -597,7 +613,16 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .js .nav.is-open .nav-links { display: flex; }
   html:not(.js) .nav { position: relative; flex-wrap: wrap; height: auto; background: var(--room); }
   html:not(.js) .nav-links { flex-wrap: wrap; }
-  .skill-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1240px) {
+  .skill-groups { grid-template-columns: minmax(14.8em, 1.2fr) minmax(0, 1fr) minmax(0, 1.05fr); }
+}
+/* On a low screen the menu has two columns, so that every section can be reached. */
+@media (max-width: 1080px) and (max-height: 560px) {
+  .js .nav-links { grid-template: repeat(4, auto) / repeat(2, minmax(0, 1fr)); grid-auto-flow: column; gap: 0 clamp(20px, 6vw, 64px); padding-bottom: 14px; font-size: 1.0625rem; max-height: calc(100vh - 100%); max-height: calc(100dvh - 100%); overflow-y: auto; }
+  .js .nav.is-open .nav-links { display: grid; }
+  .js .nav-links a { padding: 9.5px 0; }
+  .js .nav-links .nav-resume { margin: 5px 0 0; padding: 6px 16px; }
 }
 @media (max-width: 1100px) {
   /* The words reach a little further into the desk here. */
@@ -612,9 +637,10 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .hero-photo img { object-position: 50% 100%; }
   .hero-photo::after { background: linear-gradient(#0000004d, #0000002b 7%, #0000 16%); }
   .gl .field { left: 0; right: 0; top: auto; bottom: 0; width: auto; padding: 90px var(--gutter) calc(var(--low) + 54px); background: linear-gradient(var(--shade), #14171de6 72px, #14171dfa 130px); transform: none; }
-  .gl .field > * { translate: 0 14px; transition: translate 0s .15s; }
+  .gl .field { --hangs: 1; }
+  .gl .field > * { translate: 0 14px; transition: translate 0s .12s; }
   .gl .field.is-on { transform: none; }
-  .gl .field.is-on > * { translate: 0 0; transition: translate .5s cubic-bezier(.2,.7,.2,1) .15s; }
+  .gl .field.is-on > * { translate: 0 0; transition: translate .5s cubic-bezier(.2,.7,.2,1) .12s; }
   .field p { max-width: 36em; }
   .go { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 10px; }
 }
@@ -633,16 +659,17 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
 }
 @media (max-width: 760px) and (min-height: 481px), (max-aspect-ratio: 21/20) {
   /* The object stands above the text instead of beside it. */
-  .gl .stop { left: var(--gutter); right: var(--gutter); width: auto; max-width: none; top: auto; bottom: calc(var(--low) + 72px); transform: translateY(22px); }
+  .gl .stop { --hangs: 1; left: var(--gutter); right: var(--gutter); width: auto; max-width: none; top: auto; bottom: calc(var(--low) + 72px); transform: translateY(22px); }
   .gl .stop.is-on { transform: none; }
-  .figures { display: grid; grid-auto-flow: column; grid-auto-columns: auto; justify-content: start; gap: 12px 20px; margin-top: 16px; }
+  .figures { max-width: 27rem; margin-top: 16px; }
   .figures dd { font-size: 2rem; }
   .aside { margin-top: 14px; padding-top: 12px; }
 }
 @media (max-width: 760px) {
   body { font-size: 1rem; }
   .nav { height: 60px; }
-  .nav-name { font-size: 1.0625rem; }
+  .nav-name { font-size: min(1.0625rem, 5vw); }
+  .js .nav-toggle { font-size: min(1rem, 5vw); }
   .hero-who { margin: 12px 0 14px; font-size: 1rem; }
   .actions { gap: 8px; }
   .field h2 { font-size: 1.875rem; }
@@ -652,6 +679,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .go a { padding: 10px 0; }
   :root { --low: 12px; }
   .field-nav button span { display: none; }
+  .field-nav button, .stop-nav button, .year-nav button { font-size: min(1rem, 3.3vw); }
   .stop h3 { margin-bottom: 8px; }
   .gl .exp-year { top: 64px; font-size: clamp(2.6rem, 7.6vh, 4rem); }
   .gl .exp::before { inset: -70px -60px; --fx: 50px; --fy: 78px; }
@@ -672,6 +700,11 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
 @media (max-width: 760px) and (max-aspect-ratio: 11/10) {
   .gl .field { padding-top: 72px; }
 }
+/* On a phone the five groups stand one below the other. */
+@media (max-width: 560px) {
+  .skill-groups { grid-template-columns: minmax(0, 1fr); }
+  .skill-groups div:nth-child(n) { grid-column: auto; grid-row: auto; }
+}
 /* A small window that is wider than tall */
 @media (max-width: 760px) and (min-height: 481px) and (min-aspect-ratio: 11/10) {
   .hero-line { font-size: clamp(1.15rem, 2.9vw, 1.4rem); margin-top: 10px; }
@@ -685,7 +718,8 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .gl .hung:not(.hung-away) .hang { --high: 204px; width: 112px; margin-left: -14px; }
   .field-nav, .stop-nav, .year-nav { --in: 9px; }
   .field-nav { gap: 0; }
-  .field-nav button, .stop-nav button, .year-nav button { font-size: 0.9063rem; }
+  .field-nav button { font-size: min(0.9063rem, 4.03vw); }
+  .stop-nav button, .year-nav button { font-size: min(0.9063rem, 4.6vw); }
   .hero .btn { min-height: 44px; padding: 2px 12px; font-size: 0.9688rem; }
 }
 /* Phones with the browser's own bars showing */
@@ -712,22 +746,33 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .field h2 { font-size: 1.625rem; }
   .field p { font-size: 0.9375rem; }
 }
+@media (max-width: 760px) and (max-height: 520px) and (max-aspect-ratio: 11/10) {
+  .gl .exp-year { display: none; }
+  .gl .exp-stops { --drop: -26px; }
+}
 @media (max-width: 385px) {
   .field-nav, .stop-nav, .year-nav { --in: 7px; }
   .hero .actions { gap: 6px; }
   .hero .btn { padding-left: 9px; padding-right: 9px; font-size: 0.9375rem; }
 }
+@media (max-width: 374px) {
+  .figures dd { font-size: 1.85rem; }
+  .figures dt { font-size: 0.875rem; }
+}
 @media (max-width: 345px) {
+  .figures { grid-template-columns: minmax(min-content, 1.05fr) repeat(2, minmax(min-content, 1fr)); gap: 12px 10px; }
+  .figures dt { font-size: 0.8125rem; }
+  .stops .figures dd { font-size: 1.55rem; }
   .exp h3 { font-size: 1.125rem; }
   .exp ul li { font-size: 0.8125rem; line-height: 1.33; }
   .stop p { font-size: 0.9063rem; line-height: 1.38; }
-  .nav-name { font-size: .9375rem; }
+  .nav-name { font-size: min(0.9375rem, 5vw); }
   .hero .actions { gap: 5px; max-width: none; }
   .hero .roomy { display: none; }
   .hero .btn { padding-left: 7px; padding-right: 7px; font-size: 0.875rem; }
   .field-nav, .stop-nav, .year-nav { --in: 6px; }
   .gl .field-nav { left: 6px; right: 6px; justify-content: space-between; }
-  .field-nav button { font-size: 0.8125rem; }
+  .field-nav button { font-size: min(0.8125rem, 4.07vw); }
 }
 @media (max-height: 700px) and (min-width: 761px) and (max-width: 999px) {
   .gl .exp-year { font-size: 3.4rem; top: 64px; }
@@ -772,6 +817,8 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .hero .actions { flex-wrap: nowrap; gap: 7px; width: max-content; }
   .hero .btn { min-height: 44px; padding: 2px 10px; font-size: 0.9375rem; }
   .gl .field { top: calc(50% - 4px); width: 36vw; }
+  /* White paper lies close to the text here, so the text brings its own shade. */
+  .gl .field::before { content: ""; position: absolute; z-index: -1; inset: -36px -34px -36px -60px; background: #14171dd4; mask: linear-gradient(90deg, #000 calc(100% - 50px), #0008 calc(100% - 22px), #0000), linear-gradient(#0000, #0008 18px, #000 44px calc(100% - 44px), #0008 calc(100% - 18px), #0000); mask-composite: intersect; pointer-events: none; }
   .field h2 { font-size: 1.5rem; }
   .field p { margin-top: 6px; font-size: 0.9063rem; line-height: 1.38; }
   .go { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 4px; }
@@ -780,7 +827,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .field-nav, .stop-nav, .year-nav { --pad: 2px; }
   .stop h3 { font-size: 1.25rem; margin-bottom: 5px; }
   .stop p { font-size: 0.875rem; line-height: 1.36; }
-  .figures { display: flex; gap: 6px 18px; margin-top: 9px; }
+  .figures { gap: 6px 18px; margin-top: 9px; }
   .figures dd { font-size: 1.5rem; }
   .figures dt { font-size: 0.8125rem; margin-top: 2px; }
   .gl .stop { width: min(29em, 47vw); top: calc(50% - 22px); }
@@ -796,8 +843,13 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .contact .wrap { display: grid; min-height: calc(var(--card-w) * 1.75); padding-bottom: 0; }
   .calling { right: calc(var(--card-w) * var(--shift)); width: auto; margin: calc(var(--card-w) * .62) 0 0; }
   .contact-text { padding: 72px calc(var(--card-w) * var(--shift) + 14px) 40px 0; }
-  .contact .mail { margin: 8px 0 12px; }
+  .contact .mail { margin: -2px 0 2px; }
   .contact-text > p { margin-top: 12px; }
+}
+@media (max-height: 480px) and (min-width: 560px) and (max-width: 900px) {
+  .framed { --wide: min(56vw, (100vh - 48px) * 314 / 228); --wide: min(56vw, (100svh - 48px) * 314 / 228); display: grid; grid-template-columns: var(--wide) minmax(0, 1fr); gap: 0 clamp(24px, 4.5vw, 44px); align-items: center; }
+  .framed figcaption { margin: 0; }
+  .framed a::after { width: var(--wide); top: 50%; translate: 0 -50%; }
 }
 @media (max-height: 480px) and (min-width: 560px) and (max-width: 599px) {
   .hero .actions { gap: 4px; }
@@ -813,6 +865,8 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .hero-who { font-size: 0.875rem; }
   .gl .field { width: 40vw; }
   .field p { font-size: 0.8438rem; }
+  .go { gap: 0 16px; }
+  .go a { font-size: 0.875rem; }
   .gl .stop { width: 57vw; }
   .stop h3 { font-size: 1.125rem; margin-bottom: 3px; }
   .stop p { font-size: 0.8125rem; line-height: 1.32; }
@@ -855,6 +909,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   :root .hero-copy, :root .fields, :root .field, :root .field > *, :root .stops, :root .stop, :root .exp-stops, :root .exp {
     position: static; width: auto; max-width: none; height: auto; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; transform: none !important; translate: none; background: none;
   }
+  :root :is(.field, .stop, .exp) > * { zoom: 1; }
   .gl .exp::before { display: none; }
   .wrap, .research-head, .exp-head { max-width: none; padding: 0 !important; text-align: left; }
   :root .hero-name { width: auto; margin: 0 0 6pt; font-size: 24pt; line-height: 1.1; letter-spacing: -.03em; opacity: 1 !important; visibility: visible !important; transform: none !important; transition: none !important; }
@@ -869,7 +924,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .field p { font-size: 11pt; margin: 0; }
   :root .field { break-inside: avoid; }
   .stop h3, .exp h3, .project h3, .more h3 { font-size: 14pt; margin: 0; letter-spacing: -.01em; }
-  .figures { margin-top: 4pt; gap: 4pt 24pt; }
+  .figures { display: flex; margin-top: 4pt; gap: 4pt 24pt; }
   .figures dd { font-size: 16pt; }
   .figures dt { margin: 0; }
   :root .field { break-inside: avoid; margin: 0 0 6pt; }
@@ -900,6 +955,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .cert-wall, .badges, .more-certs, .hung { display: block; margin: 0; }
   :root .hung li, :root .hung:not(.hung-away) li { display: block; padding: 5pt 0; break-inside: avoid; }
   .hung b, .hung p { max-width: none; margin: 0; }
+  .hung b span { display: inline; }
   .framed figcaption, .badges li, .more-certs li { margin: 0; padding: 4pt 0; border: 0; line-height: 1.35; break-inside: avoid; }
   .framed b, .badges b, .more-certs b { font-size: 11pt; }
   .framed figcaption span, .badges span, .more-certs span { margin: 0; }
@@ -907,7 +963,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .also { margin: 0; }
   .contact .wrap { display: block; min-height: 0; }
   .contact-text { padding: 0; }
-  .contact .mail { margin: 0; font-size: 13pt; }
+  .contact .mail { margin: 0; padding: 0; font-size: 13pt; }
   .contact-text > p { margin: 4pt 0 0; }
   .turn-stage, .turn-box, .turn-body, .turn-back, .table .turn-stage, .table .turn-box, .is-live .turn-body, .is-live .turn-back, .is-live .project .turn-label { position: static !important; width: auto; aspect-ratio: auto; container-type: normal; display: block; columns: auto; transform: none !important; perspective: none; margin: 0 !important; padding: 0; background: none; box-shadow: none; color: #000; font-size: 10pt !important; }
   .turn-label li, :root .turn-label li { list-style: disc; margin: 0 0 0 14pt !important; padding: 0 !important; }
