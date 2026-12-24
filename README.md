@@ -30,7 +30,7 @@ Two more sections have a scene of their own:
 2. In the repository, open Settings, then Pages. Under "Build and deployment" choose "Deploy from a branch", then `main` and `/ (root)`.
 3. The page is live a minute or two later.
 
-If the repository gets another name, change `https://manognya86.github.io/Portfolio/` where it appears in the head of `index.html`. Link previews and the copied brief use that address.
+If the repository gets another name, change `https://manognya86.github.io/Portfolio/` where it appears in the heads of `index.html` and `about.html`, and in `sitemap.xml`. Link previews and the copied brief use that address.
 
 ## Editing
 
