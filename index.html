@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="A dark workbench from above with a radar module, a license plate that reads MANOGNYA, batteries, an X-ray, a stethoscope, a loan form and a tablet.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=a737ea66">
+<link rel="stylesheet" href="css/site.css?v=af298567">
 <script>
 // Decide before the first paint whether this visit starts with the build: once per
 // session, never with reduced motion, never when the link points at a section. If the
@@ -75,6 +75,7 @@
     <a href="#research">Research</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
+    <a href="#open-source">Open source</a>
     <a href="#certifications">Certifications</a>
     <a href="#skills">Skills</a>
     <a href="#papers">Papers</a>
@@ -424,7 +425,7 @@
         <div class="project-text">
           <div class="project-name"><h3>Differential privacy</h3> <p class="when">Since August 2025</p></div>
           <p data-line>Measures how much accuracy a model gives up to keep its training data private.</p>
-          <p class="project-links"><a href="https://www.youtube.com/watch?v=cYLn8A8qjrU" target="_blank" rel="noopener" aria-label="Video of Differential privacy">Video</a></p>
+          <p class="project-links"><a href="https://github.com/Manognya86/Portfolio/tree/main/code/differential-privacy" target="_blank" rel="noopener" aria-label="Code for Differential privacy">Code</a> <a href="https://www.youtube.com/watch?v=cYLn8A8qjrU" target="_blank" rel="noopener" aria-label="Video of Differential privacy">Video</a></p>
         </div>
         <div class="turn-stage">
           <div class="turn-box">
@@ -434,10 +435,11 @@
               <div class="turn-back"><div class="turn-label">
                 <ul>
                   <li><span class="nowrap">DP-SGD</span> and the Laplace and exponential mechanisms, implemented in Python.</li>
+                  <li>With strict privacy, a model reads 97.6% of handwritten digits correctly instead of 98.6%.</li>
                   <li>Covers re-identification, data leakage and membership inference.</li>
                   <li>Results are set beside deployments at Google, Apple and the U.S. Census.</li>
                 </ul>
-                <p class="stack">Python</p>
+                <p class="stack">Python, NumPy</p>
               </div></div>
             </div>
           </div>
@@ -445,6 +447,95 @@
       </article>
     </div>
     <p class="also">Also on GitHub: <a href="https://github.com/Manognya86/HackDearborn5" target="_blank" rel="noopener">LIFELOG Home</a> (<a href="watch/lifelog-home/" target="_blank" rel="noopener" aria-label="Video of LIFELOG Home">video</a>) from HackDearborn 5, which works out how long a medicine stays safe once it has been warm, and <a href="https://github.com/Manognya86/Spacetime-chat-application" target="_blank" rel="noopener">Spacetime Chat</a> (<a href="watch/spacetime-chat/" target="_blank" rel="noopener" aria-label="Video of Spacetime Chat">video</a>), where time runs at a different speed for each person.</p>
+  </div>
+</section>
+
+<!-- Merged pull requests to other people's projects. The laptop shows the change of the one being read. -->
+<section class="source" id="open-source" aria-labelledby="source-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="source-title">Open source</h2><p>Fixes to machine learning packages that other people use, merged by their maintainers.</p></div>
+    <!-- One .change for each entry below, in the same order. After the +++ and @@ lines stand real lines of the pull request's diff. -->
+    <div class="laptop" aria-hidden="true"><div class="laptop-room">
+      <img class="laptop-case" src="assets/laptop/laptop-s.webp" srcset="assets/laptop/laptop-s.webp 1050w, assets/laptop/laptop.webp 2100w" sizes="(max-width: 1100px) min(132vw, 925px), min(72vw, 153vh - 153px, 1300px)" width="2100" height="1658" loading="lazy" decoding="async" alt="">
+      <img class="laptop-light" src="assets/laptop/light.webp" width="1400" height="1105" loading="lazy" decoding="async" alt="">
+      <img class="laptop-tint" src="assets/laptop/light.webp" width="1400" height="1105" loading="lazy" decoding="async" alt="">
+      <div class="laptop-screen">
+        <div class="change is-on">
+          <p class="change-head"><b>uber/causalml</b> #1171 <span class="state">Merged</span></p>
+<pre>
++++ causalml/inference/tree/_uplift/uplifttree.py
+@@ -758 +744 @@
+-fi = np.abs(super().feature_importances_)
+-total = fi.sum()
+-return fi / total if total &gt; 0 else fi
++++ causalml/inference/tree/_uplift/_tree.py
+@@ -88 +110 @@
++    is_split = tree.children_left != -1
++    importances = np.bincount(
++        tree.feature[is_split],
++        weights=(tree.weighted_n_node_samples * np.maximum(gains, 0.0))[
++            is_split
++        ],
++        minlength=tree.n_features,
++    )
++total = importances.sum()
++return importances / total if total &gt; 0 else importances
+</pre>
+        </div>
+        <div class="change">
+          <p class="change-head"><b>csinva/imodels</b> #349 <span class="state">Merged</span></p>
+<pre>
++++ imodels/algebraic/slim.py
+@@ -83 +83 @@
+ residuals = X @ w - y
+ if sample_weight is not None:
+-    residuals = cp.multiply(sample_weight, residuals)
++    # sqrt because the residuals are squared below
++    residuals = cp.multiply(np.sqrt(sample_weight), residuals)
+@@ -94 +95 @@
+ prob.solve()
+-self.model_.coef_ = w.value.astype(int)
++# solvers return values like 2.9999999, which astype would truncate
++self.model_.coef_ = np.round(w.value).astype(int)
+ self.model_.intercept_ = 0
+</pre>
+        </div>
+        <div class="change">
+          <p class="change-head"><b>csinva/imodels</b> #350 <span class="state">Merged</span></p>
+<pre>
++++ imodels/tree/tao.py
+@@ -237 +237 @@
+-value[node_id] = np.mean(y_node)
++if np.sum(sample_weight_node) &gt; 0:
++    value[node_id] = np.average(
++        y_node, weights=sample_weight_node)
+@@ -303 +305 @@
+ if self.weight_errors:
+-    sample_weight_node *= np.abs(
++    # not in place: at the root this is the caller's array
++    sample_weight_node = sample_weight_node * np.abs(
+         y_node_absolute_errors[:, 1] - y_node_absolute_errors[:, 0])
+</pre>
+        </div>
+      </div>
+    </div></div>
+    <ol class="entries">
+      <li id="causalml" data-brief="ml:4 data:3">
+        <span class="when">uber/causalml, December 2026</span>
+        <div><a href="https://github.com/uber/causalml/pull/1171" target="_blank" rel="noopener">Compute uplift tree feature importances from the split gains</a>
+        <p data-line>Uber&rsquo;s library for uplift modeling and causal inference. Every split of an uplift tree now counts by its gain. In version 0.18.0, forests could give a feature negative importance.</p></div>
+      </li>
+      <li id="imodels-slim">
+        <span class="when">csinva/imodels, December 2026</span>
+        <div><a href="https://github.com/csinva/imodels/pull/349" target="_blank" rel="noopener">Fix truncated coefficients and squared weights in SLIM</a>
+        <p>A Python package for interpretable models. Solver results such as 2.9999999 are now rounded to 3 instead of cut to 2, and sample weights are no longer squared.</p></div>
+      </li>
+      <li id="imodels-tao">
+        <span class="when">csinva/imodels, December 2026</span>
+        <div><a href="https://github.com/csinva/imodels/pull/350" target="_blank" rel="noopener">Fix sample_weight handling in TaoTree</a>
+        <p>Each leaf of a weighted regression tree now predicts the weighted mean, and the caller&rsquo;s sample weights stay as they are.</p></div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -653,6 +744,6 @@
 
 <p id="new-tab" hidden>Opens in a new tab</p>
 <div id="crew" aria-hidden="true"></div>
-<script src="js/site.js?v=144fb4b4" onerror="document.documentElement.classList.remove('js', 'gl', 'will-build')"></script>
+<script src="js/site.js?v=23b61bbe" onerror="document.documentElement.classList.remove('js', 'gl', 'will-build')"></script>
 </body>
 </html>

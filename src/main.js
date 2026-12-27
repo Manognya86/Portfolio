@@ -3,6 +3,7 @@ import { Stage, hasWebGL } from './core/stage.js';
 import { BriefDesk, briefText, home, openingBuild } from './fx/agents.js';
 import { Disintegrate } from './fx/disintegrate.js';
 import { Painter, Tabletop } from './fx/flip.js';
+import { Laptop } from './fx/laptop.js';
 import { Momentum } from './fx/momentum.js';
 import { Pile } from './fx/pile.js';
 import { Tunnel } from './fx/tunnel.js';
@@ -134,7 +135,7 @@ function inPageLinks() {
  */
 function keepPlace() {
   const pins = $$('.hero, .research .track, .experience .track');
-  const parts = $$('main :is(.hero-copy, .field, .stop, .exp, h2, .project, .also, .framed, .badges li, .more-certs li, .skill-groups > div, .tank, .pile, .entries li, .hung li, .roles, .sheet, .contact-text, .calling)');
+  const parts = $$('main :is(.hero-copy, .field, .stop, .exp, h2, .project, .also, .framed, .badges li, .more-certs li, .skill-groups > div, .tank, .pile, .laptop, .entries li, .hung li, .roles, .sheet, .contact-text, .calling)');
   const EYE = 0.4;                             // where somebody looks, from the top of the screen
   const free = parts.filter((el) => !el.closest('.hero, .track'));      // what no pinned scene holds
   let mark = null, wide = root.clientWidth, until = 0, timer = 0, noted = 0, last = 0, gliding = false;
@@ -561,6 +562,32 @@ function wireExperience() {
   return (scene) => { tunnel = scene; fit(); stage.attach(section, scene); };
 }
 
+/* Open source: the laptop ------------------------------------------------------------- */
+function wireLaptop() {
+  const box = $('.source'), list = $('.entries', box), rows = $$('li', list), screen = $('.laptop-screen', box), link = document.createElement('a');
+  Object.assign(link, { tabIndex: -1, target: '_blank', rel: 'noopener', draggable: false });      // the screen opens the pull request, like its entry
+  const laptop = new Laptop($('.laptop', box), {
+    still: motion.still,
+    onShow: (i) => { link.href = $('a', rows[i]).href; rows.forEach((li, k) => li.classList.toggle('is-top', k === i)); },
+  });
+  screen.append(link);
+  motion.watchers.push((still) => { laptop.still = still; });
+  // An entry that comes to lie under a resting pointer while the page is scrolled is not being pointed at.
+  let hand = '';
+  box.addEventListener('pointermove', (e) => {
+    const place = `${e.clientX} ${e.clientY}`;
+    if (e.pointerType === 'mouse' && hand && place !== hand) laptop.hold(screen.contains(e.target) ? laptop.on : rows.indexOf(e.target.closest('.source li')));
+    hand = place;
+  });
+  box.addEventListener('pointerleave', () => laptop.hold(-1));
+  addEventListener('scroll', () => laptop.hold(-1), { passive: true });
+  rows.forEach((li, i) => { li.addEventListener('focusin', () => laptop.hold(i)); li.addEventListener('focusout', () => laptop.hold(-1)); });
+  // A link to one of the entries brings its change up.
+  const asked = () => { const i = rows.findIndex((li) => `#${li.id}` === location.hash); if (i >= 0) laptop.show(i); };
+  addEventListener('hashchange', asked);
+  asked();
+}
+
 /* Skills: momentum -------------------------------------------------------------------- */
 function readCells() {
   // Take turns between the groups, so a small tray still holds a fair mix.
@@ -888,6 +915,7 @@ async function start() {
   navigation();
   for (const a of $$('a[target]')) a.setAttribute('aria-describedby', 'new-tab');
   photograph();
+  try { wireLaptop(); } catch (e) { console.error(e); $('.laptop').classList.add('is-awake'); }       // then the diffs are read as they stand
   wireBrief();
   $('.copy-mail')?.addEventListener('click', async (e) => { const b = e.currentTarget; say(b, await copyText('manognya.l2003@gmail.com') ? 'Copied' : 'Please copy it by hand'); });
 

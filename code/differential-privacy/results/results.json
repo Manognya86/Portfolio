@@ -1,0 +1,216 @@
+{
+ "answers": {
+  "patients": 442,
+  "alone with age and sex": 13,
+  "alone with age, sex and body mass index": 432,
+  "patients over 60": 86,
+  "patients by decade of age": [
+   0,
+   3,
+   41,
+   73,
+   97,
+   125,
+   90,
+   13
+  ],
+  "by epsilon": {
+   "0.1": {
+    "Laplace: mean error of a count": 9.969143592460373,
+    "exponential: chance of the largest decade": 0.6589736987574668,
+    "randomized response: mean error of a count, 60,000 people": 5690.748345667683
+   },
+   "0.5": {
+    "Laplace: mean error of a count": 1.98857503524527,
+    "exponential: chance of the largest decade": 0.9989285448683579,
+    "randomized response: mean error of a count, 60,000 people": 943.2820101806922
+   },
+   "1": {
+    "Laplace: mean error of a count": 0.9953094694463979,
+    "exponential: chance of the largest decade": 0.999999143356914,
+    "randomized response: mean error of a count, 60,000 people": 390.55982747786504
+   },
+   "2": {
+    "Laplace: mean error of a count": 0.49895329511604175,
+    "exponential: chance of the largest decade": 0.9999999999993079,
+    "randomized response: mean error of a count, 60,000 people": 137.6918761711424
+   }
+  }
+ },
+ "accuracy": {
+  "edges": {
+   "0.25": {
+    "mean": 0.96258,
+    "deviation": 0.0015786069808536574,
+    "runs": 5,
+    "noise": 11.990234375,
+    "steps": 600
+   },
+   "0.5": {
+    "mean": 0.97004,
+    "deviation": 0.002074367373441863,
+    "runs": 5,
+    "noise": 6.376953125,
+    "steps": 600
+   },
+   "1": {
+    "mean": 0.9757,
+    "deviation": 0.001124722187920184,
+    "runs": 5,
+    "noise": 3.45458984375,
+    "steps": 600
+   },
+   "2": {
+    "mean": 0.9790599999999999,
+    "deviation": 0.001390323703315192,
+    "runs": 5,
+    "noise": 1.9620361328125,
+    "steps": 600
+   },
+   "4": {
+    "mean": 0.98092,
+    "deviation": 0.0011322543883774605,
+    "runs": 5,
+    "noise": 1.23193359375,
+    "steps": 600
+   },
+   "8": {
+    "mean": 0.9824399999999999,
+    "deviation": 0.0006188699378706123,
+    "runs": 5,
+    "noise": 0.8709472656249999,
+    "steps": 600
+   },
+   "none": {
+    "mean": 0.9864,
+    "deviation": 0.0003807886552932045,
+    "runs": 5,
+    "noise": 0.0,
+    "steps": 12000
+   }
+  },
+  "pixels": {
+   "0.25": {
+    "mean": 0.9038,
+    "deviation": 0.0005787918451395003,
+    "runs": 5,
+    "noise": 11.990234375,
+    "steps": 600
+   },
+   "0.5": {
+    "mean": 0.91738,
+    "deviation": 0.0010473776778220836,
+    "runs": 5,
+    "noise": 6.376953125,
+    "steps": 600
+   },
+   "1": {
+    "mean": 0.9312400000000001,
+    "deviation": 0.0006913754406977444,
+    "runs": 5,
+    "noise": 3.45458984375,
+    "steps": 600
+   },
+   "2": {
+    "mean": 0.9442599999999999,
+    "deviation": 0.0015533834040570684,
+    "runs": 5,
+    "noise": 1.9620361328125,
+    "steps": 600
+   },
+   "4": {
+    "mean": 0.9526999999999999,
+    "deviation": 0.0005830951894845562,
+    "runs": 5,
+    "noise": 1.23193359375,
+    "steps": 600
+   },
+   "8": {
+    "mean": 0.95482,
+    "deviation": 0.0012637246535539444,
+    "runs": 5,
+    "noise": 0.8709472656249999,
+    "steps": 600
+   },
+   "none": {
+    "mean": 0.97966,
+    "deviation": 0.0005683308895353236,
+    "runs": 5,
+    "noise": 0.0,
+    "steps": 24000
+   }
+  }
+ },
+ "membership": {
+  "0.25": {
+   "right guesses, usual pictures": 0.5072738003036632,
+   "right guesses, unusual pictures": 0.5044038507182643,
+   "most that is possible": 0.5621808791207892,
+   "accuracy": {
+    "mean": 0.677279,
+    "deviation": 0.034158446298614836,
+    "runs": 100
+   }
+  },
+  "0.5": {
+   "right guesses, usual pictures": 0.5083834202555326,
+   "right guesses, unusual pictures": 0.516323860102208,
+   "most that is possible": 0.6224631066085425,
+   "accuracy": {
+    "mean": 0.8348680000000002,
+    "deviation": 0.015391004062783107,
+    "runs": 100
+   }
+  },
+  "1": {
+   "right guesses, usual pictures": 0.5094154319190594,
+   "right guesses, unusual pictures": 0.5154750033701663,
+   "most that is possible": 0.7310612680442186,
+   "accuracy": {
+    "mean": 0.901331,
+    "deviation": 0.007647362983804327,
+    "runs": 100
+   }
+  },
+  "2": {
+   "right guesses, usual pictures": 0.5112554169283722,
+   "right guesses, unusual pictures": 0.5198560945237236,
+   "most that is possible": 0.8807982700071026,
+   "accuracy": {
+    "mean": 0.9299099999999999,
+    "deviation": 0.0043359316219588875,
+    "runs": 100
+   }
+  },
+  "4": {
+   "right guesses, usual pictures": 0.5129868698675333,
+   "right guesses, unusual pictures": 0.5295845579104619,
+   "most that is possible": 0.9820139699000081,
+   "accuracy": {
+    "mean": 0.9442250000000001,
+    "deviation": 0.0029613460971441197,
+    "runs": 100
+   }
+  },
+  "8": {
+   "right guesses, usual pictures": 0.5142846199738187,
+   "right guesses, unusual pictures": 0.5472619868499737,
+   "most that is possible": 0.999664653223035,
+   "accuracy": {
+    "mean": 0.95174,
+    "deviation": 0.0025236257386321895,
+    "runs": 100
+   }
+  },
+  "none": {
+   "right guesses, usual pictures": 0.5250778809247445,
+   "right guesses, unusual pictures": 0.766227507109863,
+   "most that is possible": 1.0,
+   "accuracy": {
+    "mean": 0.9662900000000001,
+    "deviation": 0.002025219778571,
+    "runs": 100
+   }
+  }
+ }
+}

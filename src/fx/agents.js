@@ -231,6 +231,9 @@ export async function openingBuild({ layer, scene, onScene }) {
   skip.addEventListener('click', hurry);
   const events = ['keydown', 'wheel', 'touchmove'];
   for (const n of events) addEventListener(n, hurry, { passive: true });
+  // The agents belong to this place. Whoever follows a link in the headline leaves them behind.
+  const left = () => { if (scrollY > 40) hurry(); };
+  addEventListener('scroll', left, { passive: true });
 
   const W = innerWidth, H = innerHeight, tall = W / H <= 1.1;
   const type = crew.agent('Copy', '#101426').put(-90, H * (tall ? 0.3 : 0.6));
@@ -332,6 +335,7 @@ export async function openingBuild({ layer, scene, onScene }) {
     copy.classList.remove('is-lit');
     skip.remove();
     for (const n of events) removeEventListener(n, hurry);
+    removeEventListener('scroll', left);
     crew.clear();
   }
 }
@@ -355,9 +359,9 @@ export function gather(role) {
   for (const el of document.querySelectorAll('[data-brief]')) {
     const m = el.dataset.brief.split(' ').map((s) => s.split(':')).find(([r]) => r === role);
     if (!m) continue;
-    const item = el.closest('.exp, .stop, .project');
-    const h = item.querySelector('h3');
-    const place = item.querySelector('.where');
+    const item = el.closest('.exp, .stop, .project, .source li'), ours = item.matches('.source li');
+    const h = item.querySelector(ours ? 'a' : 'h3');
+    const place = item.querySelector(ours ? '.when' : '.where');               // a fix says whose project it is in, before the date
     found.push({
       rank: +m[1],
       title: clean(h.textContent),
@@ -365,17 +369,17 @@ export function gather(role) {
       text: clean((el === item ? el.querySelector('[data-line]') : el).textContent),
       figures: el === item ? [...item.querySelectorAll('.figures div')].map((d) => `${clean(d.querySelector('dd').textContent)} ${clean(d.querySelector('dt').textContent)}`) : [],
       id: item.id,
-      source: item.classList.contains('exp') ? 'Experience' : item.classList.contains('stop') ? 'Research' : 'Projects',
+      source: item.classList.contains('exp') ? 'Experience' : item.classList.contains('stop') ? 'Research' : ours ? 'Open source' : 'Projects',
     });
   }
-  // Best first, then one entry per place, with everything it has to say.
+  // Best first, then one entry per place, with everything it has to say. Open source comes on top of the six lines.
   found.sort((a, b) => a.rank - b.rank);
   const work = [];
   let used = 0;
   for (const f of found) {
-    const same = work.find((w) => w.id === f.id);
-    if (used === 6 || same?.lines.length === 3) continue;
-    used++;
+    const same = work.find((w) => w.id === f.id), extra = f.source === 'Open source';
+    if ((used === 6 && !extra) || same?.lines.length === 3) continue;
+    if (!extra) used++;
     if (same) same.lines.push(f.text); else work.push({ ...f, lines: [f.text] });
   }
   const papers = [...document.querySelectorAll('[data-paper]')].filter((p) => p.dataset.paper.split(' ').includes(role)).slice(0, 3)

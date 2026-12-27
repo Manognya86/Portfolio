@@ -2,7 +2,7 @@
 
 The website of Manognya Lokesh Reddy: <https://manognya86.github.io/Portfolio/>
 
-It opens on a workbench with things from five fields: vehicles, energy, health care, finance and security. Research, experience, projects, certifications, skills, papers, leadership, a brief for the reader's role and contact follow.
+It opens on a workbench with things from five fields: vehicles, energy, health care, finance and security. Research, experience, projects, open source, certifications, skills, papers, leadership, a brief for the reader's role and contact follow.
 
 It is a static page. There is no framework, no server and no tracking, and the built files are in the repository, so GitHub Pages needs no build step.
 
@@ -19,8 +19,9 @@ It is a static page. There is no framework, no server and no tracking, and the b
 
 The agents are scripts that run in the browser. No model is called.
 
-Two more sections have a scene of their own:
+Three more sections have a scene of their own:
 
+- **Open source:** a laptop that shows the change of the pull request being read or pointed at. The old lines turn red, the new ones are typed in, and it is merged (`src/fx/laptop.js`). It needs no WebGL.
 - **Papers:** a pile of the papers. The one being read or pointed at comes to the top, a marker runs over the author's name, and a click opens it (`src/fx/pile.js`).
 - **Leadership:** a badge for each role, and medals, a football and a mridangam on the wall. They sway, swing when the pointer brushes past, spin on a click and can be pulled (`src/fx/wall.js`).
 
@@ -38,8 +39,10 @@ If the repository gets another name, change `https://manognya86.github.io/Portfo
 - **Resume:** replace `assets/Manognya-Lokesh-Reddy-Resume.pdf`, keep the file name, and copy the same file over `resume.pdf`. That was its address on the site before this one, and links to it are still in use. A rebuild makes this copy too.
 - **Certificates:** the pictures and the PDF are in `assets/certificates/`. The PDF keeps the name it had on the site before this one, for the same reason. For another badge, copy an `<li>` in the Certifications section.
 - **Videos:** the films that are not on YouTube are in `watch/`, one folder each: the film (1920 by 1080, at most 100 MB, because GitHub takes no larger files), its captions, two pictures (`poster.jpg` stands there before the film starts, `preview.jpg` goes with a shared link) and the page. The Video links in Projects open these pages. For another film, copy a folder and change the texts in its `index.html`.
+- **Code:** the program for Differential privacy is in `code/differential-privacy/`, with a README of its own. All other projects have their own repository.
 - **Skills:** add or remove an `<li>` in the Skills section and it becomes a battery cell. As many go in the tray as fit; the rest drop in when their name is picked.
 - **Projects:** copy an `<article class="project">`, put its picture in `assets/things/` (1500 by 1000 pixels, like the others, so that all of them have the same size on the page), add a line for it in `src/gl/things.js`, and rebuild.
+- **Open source:** when a pull request has been merged, copy an `<li>` in the Open source section and a `<div class="change">` on the laptop above it. Both are in the same order. In the `<pre>`, `+++` names a file and `@@ -758 +744 @@` says which line comes next in the old and in the new file. Below it stand lines from the diff on GitHub, without the indentation they all share.
 - **Papers:** copy an `<li>` in the Papers section. To put its page in the pile, save a picture of the first page as `assets/papers/<name>.webp` (800 by 1035 pixels) and write `data-page="<name>"` on the `<li>`. For the marker, add the place of the name on that page to `PAGES` in `src/fx/pile.js`. Rebuild.
 - **Leadership:** copy an `<li>`. The badge takes its words from the entry ("Treasurer, Student Activities Board" is a role and a group) and its color from `data-ink`.
 - **The brief:** `data-brief="ml:2 research:1"` on an entry means it is second for the machine learning brief and first for the research one. Papers use `data-paper`.
@@ -79,6 +82,7 @@ The bench and its close-ups, the objects in Research, the data hall and the even
 - The data hall is one unrolled picture of its walls. Every pixel on screen looks up the spot that it sees.
 - The objects in Projects are flat pictures, lit live as glass, film, paper or metal.
 - In Papers, the pages from arXiv are the real first pages, without the mail addresses. The three from journals are title sheets, set from the title, authors and abstract of each paper.
+- The laptop in Open source was modeled for this page and is of no particular make. The light of its screen is a second picture on top of the first. What stands on the screen is text, and the lines are the real ones from the pull requests.
 - The things in Leadership were modeled for this page. The medals are a design of their own and do not copy real ones. The ribbons and cords are simulated, so everything swings by its own weight.
 
 The screen on the tablet is a real one, from the SentraAI repository. The certificate and the badges are the originals from Oracle; only the frame was made for this page.
