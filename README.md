@@ -30,13 +30,14 @@ Two more sections have a scene of their own:
 2. In the repository, open Settings, then Pages. Under "Build and deployment" choose "Deploy from a branch", then `main` and `/ (root)`.
 3. The page is live a minute or two later.
 
-If the repository gets another name, change `https://manognya86.github.io/Portfolio/` where it appears in the heads of `index.html` and `about.html`, and in `sitemap.xml`. Link previews and the copied brief use that address.
+If the repository gets another name, change `https://manognya86.github.io/Portfolio/` where it appears in the heads of `index.html`, `about.html` and the pages in `watch/`, and in `sitemap.xml`. Link previews and the copied brief use that address.
 
 ## Editing
 
 - **Text:** all of it is in `index.html`, in plain HTML. The scenes read it from there.
 - **Resume:** replace `assets/Manognya-Lokesh-Reddy-Resume.pdf`, keep the file name, and copy the same file over `resume.pdf`. That was its address on the site before this one, and links to it are still in use. A rebuild makes this copy too.
 - **Certificates:** the pictures and the PDF are in `assets/certificates/`. The PDF keeps the name it had on the site before this one, for the same reason. For another badge, copy an `<li>` in the Certifications section.
+- **Videos:** the films that are not on YouTube are in `watch/`, one folder each: the film (1920 by 1080, at most 100 MB, because GitHub takes no larger files), its captions, two pictures (`poster.jpg` stands there before the film starts, `preview.jpg` goes with a shared link) and the page. The Video links in Projects open these pages. For another film, copy a folder and change the texts in its `index.html`.
 - **Skills:** add or remove an `<li>` in the Skills section and it becomes a battery cell. As many go in the tray as fit; the rest drop in when their name is picked.
 - **Projects:** copy an `<article class="project">`, put its picture in `assets/things/` (1500 by 1000 pixels, like the others, so that all of them have the same size on the page), add a line for it in `src/gl/things.js`, and rebuild.
 - **Papers:** copy an `<li>` in the Papers section. To put its page in the pile, save a picture of the first page as `assets/papers/<name>.webp` (800 by 1035 pixels) and write `data-page="<name>"` on the `<li>`. For the marker, add the place of the name on that page to `PAGES` in `src/fx/pile.js`. Rebuild.

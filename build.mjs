@@ -33,9 +33,10 @@ function shelf() {
 /** Marks the script and the style sheet with a version in the pages, so that no browser puts an old one with a new page. */
 function stamp() {
   const mark = (f) => createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 8);
-  for (const page of ['index.html', 'about.html', 'credits.html']) {
+  const films = readdirSync('watch', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `watch/${d.name}/index.html`);
+  for (const page of ['index.html', 'about.html', 'credits.html', ...films]) {
     const text = readFileSync(page, 'utf8');
-    writeFileSync(page, text.replace(/"(js\/site\.js|css\/site\.css)(\?v=\w+)?"/g, (_, f) => `"${f}?v=${mark(f)}"`));
+    writeFileSync(page, text.replace(/"((?:\.\.\/)*)(js\/site\.js|css\/site\.css)(\?v=\w+)?"/g, (_, up, f) => `"${up}${f}?v=${mark(f)}"`));
   }
 }
 

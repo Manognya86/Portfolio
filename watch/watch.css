@@ -1,0 +1,27 @@
+/* The pages of the project videos: one film on the ground of the portfolio. */
+.watch { padding-top: clamp(80px, 10vh, 112px); }
+.watch .film { margin-top: 10px; font-size: var(--lead); }
+/* As large as the window allows, so that the heading and the whole film are in view together. */
+.watch .screen { --film: calc((100vh - 21rem) * 16 / 9); margin-top: 24px; }
+.watch video { display: block; width: min(100%, max(20rem, var(--film))); height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; }
+.watch .links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 12px; }
+.watch .links a { display: inline-flex; align-items: center; min-height: 44px; }
+.watch .entries { margin-top: 28px; }
+/* Up to this width the name stands above the heading and not on the same ground. */
+@media (max-width: 1080px) {
+  .watch { padding-top: 16px; }
+}
+@media (max-width: 600px), (min-width: 1000px) and (min-height: 481px) {
+  .watch .entries li { grid-template-columns: minmax(0, 1fr); }
+}
+/* Wide windows: the film on the left, who and what made it on the right. */
+@media (min-width: 1000px) and (min-height: 481px) {
+  .watch .wrap { display: grid; grid-template-columns: minmax(0, calc((100vh - 21rem) * 16 / 9)) minmax(18rem, 1fr); column-gap: clamp(32px, 3.5vw, 64px); align-items: start; }
+  .watch h1, .watch .film { grid-column: 1 / -1; }
+  .watch video { width: 100%; }
+  .watch .entries { margin-top: 24px; }
+}
+/* A phone held sideways: the film takes the height of the screen. */
+@media (max-height: 480px) {
+  .watch .screen { --film: calc((100vh - 24px) * 16 / 9); }
+}

@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:01.107 --> 00:00:03.629
+Near a black hole, time runs slower.
+
+2
+00:00:03.669 --> 00:00:06.307
+So how do you chat with
+somebody who lives there?
+
+3
+00:00:08.238 --> 00:00:12.423
+In this chat, everybody picks a place,
+and every place has its own time.
+
+4
+00:00:12.463 --> 00:00:15.861
+At the event horizon, it
+runs twenty times slower.
+
+5
+00:00:15.901 --> 00:00:19.213
+In the fastest place, five times faster.
+
+6
+00:00:19.357 --> 00:00:21.767
+Here are three pages of the real program.
+
+7
+00:00:21.807 --> 00:00:23.882
+The one in the middle says hello.
+
+8
+00:00:24.469 --> 00:00:26.204
+The fast one has it at once.
+
+9
+00:00:26.244 --> 00:00:29.129
+But by its own clock, the
+message is already old,
+
+10
+00:00:29.169 --> 00:00:31.091
+and some letters are worn away.
+
+11
+00:00:31.131 --> 00:00:32.529
+Then it answers.
+
+12
+00:00:32.569 --> 00:00:35.554
+And on the slow page,
+nothing has arrived yet.
+
+13
+00:00:35.594 --> 00:00:38.619
+Its clock has moved by only one second.
+
+14
+00:00:38.750 --> 00:00:43.085
+The trick is simple. The server sends
+every message to everybody at the same
+
+15
+00:00:43.125 --> 00:00:45.160
+moment, with a time stamp.
+
+16
+00:00:45.200 --> 00:00:47.535
+But every page keeps its own clock.
+
+17
+00:00:47.575 --> 00:00:51.400
+And it shows a message only when
+that clock has reached the stamp.
+
+18
+00:00:51.512 --> 00:00:55.022
+The whole program is one
+Python file and one web page.
+
+19
+00:00:55.062 --> 00:00:57.012
+The code is on GitHub.

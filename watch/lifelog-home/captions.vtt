@@ -1,0 +1,92 @@
+WEBVTT
+
+1
+00:00:01.113 --> 00:00:03.835
+Two emergency pens with the same medicine.
+
+2
+00:00:03.875 --> 00:00:06.473
+Right now, both are at twenty-two degrees.
+
+3
+00:00:06.513 --> 00:00:08.736
+And still, they are not the same.
+
+4
+00:00:08.776 --> 00:00:11.679
+One of them spent this
+afternoon in a hot car.
+
+5
+00:00:11.719 --> 00:00:14.054
+A thermometer only shows the present.
+
+6
+00:00:14.094 --> 00:00:16.404
+LIFELOG Home remembers the past.
+
+7
+00:00:16.444 --> 00:00:19.894
+It shows how much safe
+life a medicine has left.
+
+8
+00:00:20.029 --> 00:00:22.801
+The rules come from the
+label of each medicine.
+
+9
+00:00:22.841 --> 00:00:25.402
+How warm it may get, and for how long.
+
+10
+00:00:25.442 --> 00:00:29.164
+Outside of that range, every
+hour costs a part of the budget.
+
+11
+00:00:29.204 --> 00:00:32.104
+And the hotter it is, the faster it goes.
+
+12
+00:00:32.352 --> 00:00:36.802
+This is the app. It says how much
+is left, why, and what to do now.
+
+13
+00:00:36.875 --> 00:00:40.585
+When the power fails, it shows
+whose medicine runs out first,
+
+14
+00:00:40.625 --> 00:00:42.925
+and where the next cool place is.
+
+15
+00:00:43.066 --> 00:00:46.526
+In a power cut, the sensors
+often go silent too.
+
+16
+00:00:46.566 --> 00:00:49.538
+Hours later, all their
+readings arrive at once.
+
+17
+00:00:49.578 --> 00:00:53.966
+Then the app goes back, and
+calculates exactly those hours again.
+
+18
+00:00:54.141 --> 00:00:59.026
+It was built at the hackathon
+HackDearborn 5, in October 2026.
+
+19
+00:00:59.066 --> 00:01:02.676
+It helps to decide, and it
+does not replace a pharmacist.
+
+20
+00:01:02.716 --> 00:01:04.941
+The code is on GitHub.

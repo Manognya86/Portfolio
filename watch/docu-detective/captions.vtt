@@ -1,0 +1,174 @@
+WEBVTT
+
+1
+00:00:01.077 --> 00:00:03.675
+You have a long document,
+and one question.
+
+2
+00:00:03.715 --> 00:00:07.352
+A chatbot gives you an answer,
+and you have to believe it.
+
+3
+00:00:07.686 --> 00:00:10.936
+Docu Detective gives you
+the answer, and the proof.
+
+4
+00:00:13.289 --> 00:00:18.236
+The first version, from 2024, cut the text
+into large blocks and sent them to an
+
+5
+00:00:18.276 --> 00:00:22.724
+online service. It never said
+on which page the answer stood.
+
+6
+00:00:22.764 --> 00:00:25.937
+And since then, the service
+has been switched off.
+
+7
+00:00:25.977 --> 00:00:28.918
+So the first version no
+longer works at all.
+
+8
+00:00:28.958 --> 00:00:31.156
+The new version needs no service.
+
+9
+00:00:31.196 --> 00:00:35.509
+Everything runs on your own computer,
+and no page ever leaves it.
+
+10
+00:00:35.549 --> 00:00:39.959
+First, it reads the file, sentence by
+sentence, and remembers where each one
+
+11
+00:00:39.999 --> 00:00:41.458
+stands on the page.
+
+12
+00:00:41.498 --> 00:00:46.383
+Then it searches twice. Once for the words,
+which is good for names and numbers.
+
+13
+00:00:46.423 --> 00:00:49.557
+And once for the meaning,
+which works across languages.
+
+14
+00:00:49.597 --> 00:00:51.682
+Now the same question in Hindi.
+
+15
+00:00:51.722 --> 00:00:55.357
+No word matches. So the
+question is translated first,
+
+16
+00:00:55.397 --> 00:00:57.872
+and the search uses both versions.
+
+17
+00:00:58.303 --> 00:01:02.238
+A second model reads the best twenty
+passages together with the question,
+
+18
+00:01:02.278 --> 00:01:06.484
+and keeps four. Then a small
+language model writes the answer.
+
+19
+00:01:06.524 --> 00:01:09.133
+And then comes the step that matters most.
+
+20
+00:01:09.173 --> 00:01:11.633
+It looks for the sentence
+that proves the answer,
+
+21
+00:01:11.673 --> 00:01:13.573
+and marks it on the page.
+
+22
+00:01:13.853 --> 00:01:15.476
+Here is an English document.
+
+23
+00:01:15.516 --> 00:01:17.303
+Let's ask in English.
+
+24
+00:01:18.727 --> 00:01:20.327
+Now in Spanish.
+
+25
+00:01:21.628 --> 00:01:23.403
+And now in Hindi.
+
+26
+00:01:24.490 --> 00:01:26.950
+The answer comes in the
+language of the question,
+
+27
+00:01:26.990 --> 00:01:29.608
+and the proof is always the same line.
+
+28
+00:01:29.648 --> 00:01:32.021
+And if the answer is not in the document?
+
+29
+00:01:32.061 --> 00:01:35.048
+Then it says so, instead of making one up.
+
+30
+00:01:35.166 --> 00:01:39.326
+It was tested with 720
+questions in twelve languages,
+
+31
+00:01:39.366 --> 00:01:42.288
+on 47 pages of English text.
+
+32
+00:01:42.328 --> 00:01:47.026
+In 74 percent of the cases, the marked
+sentence held the right answer.
+
+33
+00:01:47.066 --> 00:01:52.016
+When the answer was taken out of the
+document, it admitted that in 90 percent.
+
+34
+00:01:52.105 --> 00:01:56.765
+It is not perfect. Scanned pages
+without text are not supported yet,
+
+35
+00:01:56.805 --> 00:02:00.640
+and a small model can get an
+answer or a translation wrong.
+
+36
+00:02:00.680 --> 00:02:03.290
+That is why the sentence is always marked.
+
+37
+00:02:03.330 --> 00:02:05.411
+You can check it in a second.
+
+38
+00:02:05.451 --> 00:02:08.201
+The code and all results are on GitHub.

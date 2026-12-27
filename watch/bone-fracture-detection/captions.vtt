@@ -1,0 +1,179 @@
+WEBVTT
+
+1
+00:00:01.119 --> 00:00:03.041
+Some fractures are easy to see.
+
+2
+00:00:03.081 --> 00:00:06.639
+Others are a thin gray line,
+only a few pixels wide.
+
+3
+00:00:06.679 --> 00:00:10.054
+This project teaches a computer
+to point at the place.
+
+4
+00:00:10.708 --> 00:00:14.918
+The first version, from 2023,
+followed one simple rule.
+
+5
+00:00:14.958 --> 00:00:19.106
+Go down the X-ray row by row, and
+measure the widest bright stretch.
+
+6
+00:00:19.146 --> 00:00:22.143
+That is the bone. When its
+width suddenly changes,
+
+7
+00:00:22.183 --> 00:00:23.532
+draw a box.
+
+8
+00:00:23.572 --> 00:00:26.107
+But healthy bones change their width too.
+
+9
+00:00:26.147 --> 00:00:28.591
+At every joint, and at every finger.
+
+10
+00:00:28.631 --> 00:00:34.291
+So the old rule was tested on
+563 X-rays it had never seen.
+
+11
+00:00:34.331 --> 00:00:38.466
+It raised the alarm on 100 percent
+of the X-rays with a fracture.
+
+12
+00:00:38.506 --> 00:00:41.378
+And on 99 percent of the healthy ones.
+
+13
+00:00:41.418 --> 00:00:44.606
+An alarm that is always
+on tells you nothing.
+
+14
+00:00:44.751 --> 00:00:46.636
+The new version has no such rule.
+
+15
+00:00:46.676 --> 00:00:48.381
+It learns from examples.
+
+16
+00:00:48.421 --> 00:00:52.856
+They come from FracAtlas, a public
+collection of four thousand X-rays from
+
+17
+00:00:52.896 --> 00:00:56.207
+Bangladesh. Doctors marked
+the fractures in it.
+
+18
+00:00:56.247 --> 00:00:58.595
+First, the collection had to be cleaned.
+
+19
+00:00:58.635 --> 00:01:04.032
+59 files were damaged. And 39 training
+pictures were copies of pictures kept for
+
+20
+00:01:04.072 --> 00:01:09.120
+testing. A model can simply remember those,
+and then it looks better than it is.
+
+21
+00:01:09.160 --> 00:01:10.945
+So they were taken out.
+
+22
+00:01:10.985 --> 00:01:13.670
+The model was published in 2025.
+
+23
+00:01:13.710 --> 00:01:17.420
+It had already learned to see
+from millions of everyday photos.
+
+24
+00:01:17.460 --> 00:01:19.095
+Here it learned one more thing:
+
+25
+00:01:19.135 --> 00:01:20.807
+what a fracture looks like.
+
+26
+00:01:20.847 --> 00:01:23.610
+That took about 50 minutes on a laptop.
+
+27
+00:01:23.834 --> 00:01:27.444
+And this is what it finds,
+on X-rays it has never seen.
+
+28
+00:01:27.484 --> 00:01:29.744
+The white frame is the doctor's mark.
+
+29
+00:01:29.784 --> 00:01:32.209
+The yellow one is the computer's.
+
+30
+00:01:36.546 --> 00:01:39.868
+On your own computer, it
+runs as a small web page.
+
+31
+00:01:39.908 --> 00:01:42.418
+Drop an X-ray, and the marks appear.
+
+32
+00:01:42.458 --> 00:01:47.121
+Each one says how sure the model is, and
+you choose how careful it should be.
+
+33
+00:01:47.331 --> 00:01:50.891
+Here is the result. Out of a
+hundred X-rays with a fracture,
+
+34
+00:01:50.931 --> 00:01:55.716
+it flags 89. Out of a hundred
+healthy ones, it leaves 81 alone.
+
+35
+00:01:55.756 --> 00:01:57.781
+The old rule left one.
+
+36
+00:01:57.852 --> 00:02:01.437
+It is not perfect. It still
+misses about one in nine.
+
+37
+00:02:01.477 --> 00:02:04.787
+It knows only hands,
+legs, hips and shoulders.
+
+38
+00:02:04.827 --> 00:02:08.027
+And it is a study project,
+not a medical device.
+
+39
+00:02:08.076 --> 00:02:12.876
+The code, the trained model, and every
+number in this video are on GitHub.
