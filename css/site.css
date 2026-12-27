@@ -462,9 +462,10 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
   .line code { padding: 0 1em 0 calc((var(--in) + 4) * 1ch); text-indent: calc((var(--in) + 4) * -1ch); white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 @media screen and (min-width: 1101px) {
-  .source .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr); column-gap: clamp(40px, 4.6vw, 76px); }
+  .source .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr); column-gap: var(--gutter); }
   .source .section-head, .source .entries { grid-column: 1; }
-  .laptop { grid-column: 2; grid-row: 1 / span 2; place-self: center end; width: min(100%, (100vh - 100px) * 1.06); margin: 0; }
+  /* As wide as its column, or as the height of the window allows. It stays in the middle of the window while the list goes by. */
+  .laptop { --beside: 1; --wide: min((min(100vw, 96rem) - 3 * var(--gutter)) * 1.36 / 2.36, (100vh - 100px) * 1.06); grid-column: 2; grid-row: 1 / span 2; place-self: start end; position: sticky; top: calc(50vh - var(--wide) * .4682 + 8px); width: var(--wide); margin: 0; }
 }
 
 /* Skills: a rainy window --------------------------------------------------- */

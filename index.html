@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="A dark workbench from above with a radar module, a license plate that reads MANOGNYA, batteries, an X-ray, a stethoscope, a loan form and a tablet.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=af298567">
+<link rel="stylesheet" href="css/site.css?v=7acd400d">
 <script>
 // Decide before the first paint whether this visit starts with the build: once per
 // session, never with reduced motion, never when the link points at a section. If the
@@ -483,6 +483,41 @@
 </pre>
         </div>
         <div class="change">
+          <p class="change-head"><b>uber/causalml</b> #1238 <span class="state">Merged</span></p>
+<pre>
++++ causalml/inference/iv/drivlearner.py
+@@ -640 +640 @@
+ cate_b = self.bootstrap(
+     X, assignment, treatment, y, p, pZ, size=bootstrap_size, seed=seed
+ )
+-ate_bootstraps[:, n] = cate_b.mean()
++ate_bootstraps[:, n] = cate_b.mean(axis=0)
++++ tests/test_ivlearner.py
+@@ -233 +253 @@
++# Each arm has its own interval, around its own estimate
++assert ate.shape == lb.shape == ub.shape == (2,)
++assert (lb &lt; ate).all() and (ate &lt; ub).all()
++assert ub[0] &lt; lb[1]
+</pre>
+        </div>
+        <div class="change">
+          <p class="change-head"><b>uber/causalml</b> #1172 <span class="state">Merged</span></p>
+<pre>
++++ causalml/inference/tree/_uplift/uplifttree.py
+@@ -270 +270 @@
+ X_prune, w_prune, y_prune = holdout
++# Left by an earlier fit; the counts of this tree are not computed yet.
++self._node_group_counts = None
+ self.n_nodes_before_pruning_ = self.tree_.node_count
+@@ -440 +442 @@
+-X = check_array(X, dtype=DTYPE, accept_sparse="csc")
++X = check_array(
++    X, dtype=DTYPE, accept_sparse="csc", ensure_all_finite="allow-nan"
++)
+ treatment = np.asarray(treatment)
+</pre>
+        </div>
+        <div class="change">
           <p class="change-head"><b>csinva/imodels</b> #349 <span class="state">Merged</span></p>
 <pre>
 +++ imodels/algebraic/slim.py
@@ -524,6 +559,16 @@
         <span class="when">uber/causalml, December 2026</span>
         <div><a href="https://github.com/uber/causalml/pull/1171" target="_blank" rel="noopener">Compute uplift tree feature importances from the split gains</a>
         <p data-line>Uber&rsquo;s library for uplift modeling and causal inference. Every split of an uplift tree now counts by its gain. In version 0.18.0, forests could give a feature negative importance.</p></div>
+      </li>
+      <li id="causalml-intervals">
+        <span class="when">uber/causalml, December 2026</span>
+        <div><a href="https://github.com/uber/causalml/pull/1238" target="_blank" rel="noopener">Return a bootstrap ATE interval per treatment in BaseDRIVLearner</a>
+        <p>Each treatment now gets a bootstrap interval for its own average effect. They used to share one, so an estimate of 1.21 could come with an interval from 3.31 to 3.55.</p></div>
+      </li>
+      <li id="causalml-pruning">
+        <span class="when">uber/causalml, December 2026</span>
+        <div><a href="https://github.com/uber/causalml/pull/1172" target="_blank" rel="noopener">Fix uplift tree pruning with missing values and on a second fit</a>
+        <p>Pruning now accepts missing values, as fitting and predicting already did, and no longer fails when the same tree is fitted again. In a loop of 20 fits, 19 used to fail.</p></div>
       </li>
       <li id="imodels-slim">
         <span class="when">csinva/imodels, December 2026</span>
@@ -744,6 +789,6 @@
 
 <p id="new-tab" hidden>Opens in a new tab</p>
 <div id="crew" aria-hidden="true"></div>
-<script src="js/site.js?v=23b61bbe" onerror="document.documentElement.classList.remove('js', 'gl', 'will-build')"></script>
+<script src="js/site.js?v=d21ece5a" onerror="document.documentElement.classList.remove('js', 'gl', 'will-build')"></script>
 </body>
 </html>

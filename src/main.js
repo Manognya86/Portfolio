@@ -138,6 +138,7 @@ function keepPlace() {
   const parts = $$('main :is(.hero-copy, .field, .stop, .exp, h2, .project, .also, .framed, .badges li, .more-certs li, .skill-groups > div, .tank, .pile, .laptop, .entries li, .hung li, .roles, .sheet, .contact-text, .calling)');
   const EYE = 0.4;                             // where somebody looks, from the top of the screen
   const free = parts.filter((el) => !el.closest('.hero, .track'));      // what no pinned scene holds
+  const stays = (el) => el.matches('.pile, .laptop') && getComputedStyle(el).position === 'sticky';      // beside its list, it says nothing about the place
   let mark = null, wide = root.clientWidth, until = 0, timer = 0, noted = 0, last = 0, gliding = false;
   const note = () => {
     const h = innerHeight, y = h * EYE, pinned = root.classList.contains('gl');
@@ -151,7 +152,7 @@ function keepPlace() {
     let near = Infinity;
     for (const el of pinned ? free : parts) {
       const r = el.getBoundingClientRect(), far = Math.max(r.top - y, y - r.bottom, 0);
-      if (!r.height || far >= near) continue;
+      if (!r.height || far >= near || stays(el)) continue;
       near = far;
       const share = clamp((y - r.top) / r.height);
       mark = { el, share, gap: y - r.top - share * r.height };
@@ -564,10 +565,21 @@ function wireExperience() {
 
 /* Open source: the laptop ------------------------------------------------------------- */
 function wireLaptop() {
-  const box = $('.source'), list = $('.entries', box), rows = $$('li', list), screen = $('.laptop-screen', box), link = document.createElement('a');
+  const box = $('.source'), el = $('.laptop', box), rows = $$('.entries li', box), screen = $('.laptop-screen', box), link = document.createElement('a');
   Object.assign(link, { tabIndex: -1, target: '_blank', rel: 'noopener', draggable: false });      // the screen opens the pull request, like its entry
-  const laptop = new Laptop($('.laptop', box), {
-    still: motion.still,
+  let beside = false, calm = 0;
+  const fit = () => { beside = getComputedStyle(el).getPropertyValue('--beside').trim() === '1'; };
+  fit();
+  addEventListener('resize', fit);
+  // Beside the list, a change comes up by itself only while its entry can be seen, or has the focus. Above the list, all of them take turns.
+  const seen = (li) => { const r = li.getBoundingClientRect(); return r.top > 40 && r.bottom < innerHeight; };
+  const pick = (i) => {
+    if (!beside) return i;
+    const at = rows.findIndex((li) => $('a:focus-visible', li));
+    return at >= 0 ? at : rows.map((_, k) => (i + k) % rows.length).find((k) => seen(rows[k])) ?? i;
+  };
+  const laptop = new Laptop(el, {
+    still: motion.still, pick,
     onShow: (i) => { link.href = $('a', rows[i]).href; rows.forEach((li, k) => li.classList.toggle('is-top', k === i)); },
   });
   screen.append(link);
@@ -580,7 +592,7 @@ function wireLaptop() {
     hand = place;
   });
   box.addEventListener('pointerleave', () => laptop.hold(-1));
-  addEventListener('scroll', () => laptop.hold(-1), { passive: true });
+  addEventListener('scroll', () => { laptop.hold(-1); clearTimeout(calm); calm = setTimeout(() => laptop.look(), 160); }, { passive: true });
   rows.forEach((li, i) => { li.addEventListener('focusin', () => laptop.hold(i)); li.addEventListener('focusout', () => laptop.hold(-1)); });
   // A link to one of the entries brings its change up.
   const asked = () => { const i = rows.findIndex((li) => `#${li.id}` === location.hash); if (i >= 0) laptop.show(i); };

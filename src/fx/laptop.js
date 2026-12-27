@@ -1,10 +1,10 @@
 // The laptop in Open source. Its screen shows the change behind the entry that is being read or pointed at, and makes it
 // once more: the old lines turn red, the new ones are typed in, and the pull request is merged. Left alone, it goes on to
-// the next one. It is made of pictures and text, so it needs no WebGL.
+// the next one that can be seen. It is made of pictures and text, so it needs no WebGL.
 //
 // The changes stand in index.html as lines of the real diffs. "+++ " names a file, "@@ -old +new @@" says which line follows.
 
-const PARTS = /(#.*)|("[^"]*"|'[^']*')|\b(return|if|else|for|in|is|not|and|or|None)\b|\b(\d[\d.]*)\b|\b([A-Za-z_]\w*)(?=\()/g;
+const PARTS = /(#.*)|("[^"]*"|'[^']*')|\b(return|assert|if|else|for|in|is|not|and|or|None)\b|\b(\d[\d.]*)\b|\b([A-Za-z_]\w*)(?=\()/g;
 const COLORS = ['note', 'string', 'word', 'number', 'call'];
 
 const make = (tag, name, ...inside) => { const e = document.createElement(tag); if (name) e.className = name; e.append(...inside); return e; };
@@ -65,12 +65,14 @@ const REST = 5200;                 // ms for which a finished change stays, befo
 const PACE = 10;                   // ms for each letter
 
 export class Laptop {
-  /** el: the laptop. onShow: called with the number of the change that has just come up. */
-  constructor(el, { still = false, onShow = () => {} } = {}) {
+  /** el: the laptop. onShow: called with the number of the change that has just come up.
+      pick: gets the number of the change whose turn it is, and says which one is to come up instead, if any. */
+  constructor(el, { still = false, onShow = () => {}, pick = (i) => i } = {}) {
     this.el = el;
     this.screen = el.querySelector('.laptop-screen');
     this.changes = [...el.querySelectorAll('.change')].map((box) => ({ box, pre: box.querySelector('pre'), state: box.querySelector('.state'), lines: typeset(box.querySelector('pre')) }));
     this.onShow = onShow;
+    this.pick = pick;
     this.on = 0;                   // which change is up
     this.lit = false;              // the screen has come on, or is about to
     this.round = 0;                // counts up whenever another one is asked for, which stops the one before
@@ -172,7 +174,17 @@ export class Laptop {
   rest() {
     clearTimeout(this.timer);
     if (this.motionless || this.held >= 0 || this.el.matches('.is-typing, .is-merging') || this.changes[this.on].box.matches('.is-open')) return;
-    this.timer = setTimeout(() => { if (this.near && this.held < 0 && !document.hidden) this.show((this.on + 1) % this.changes.length); else if (this.near) this.rest(); }, REST);
+    this.timer = setTimeout(() => {
+      if (!this.near) return;
+      const i = this.pick((this.on + 1) % this.changes.length);
+      if (i !== this.on && this.held < 0 && !document.hidden) this.show(i); else this.rest();
+    }, REST);
+  }
+
+  /** The page has been scrolled: another change comes up if this one's entry has gone. */
+  look() {
+    const i = this.lit && this.near && this.held < 0 ? this.pick(this.on) : this.on;
+    if (i !== this.on) this.show(i);
   }
 
   /** An entry is being pointed at, or none is any more (-1). Whoever only crosses the list does not turn everything on the way. */
