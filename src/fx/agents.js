@@ -369,7 +369,7 @@ export function gather(role) {
     if (!m) continue;
     const item = el.closest('.exp, .stop, .project, .source li'), ours = item.matches('.source li');
     const h = item.querySelector(ours ? 'a' : 'h3');
-    const place = item.querySelector(ours ? '.when' : '.where');               // a fix says whose project it is in, before the date
+    const place = ours ? item.closest('.source-group').querySelector('h3') : item.querySelector('.where');       // an entry in Open source stands below the name of the project
     found.push({
       rank: +m[1],
       title: clean(h.textContent),

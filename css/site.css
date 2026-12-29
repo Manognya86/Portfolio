@@ -408,20 +408,38 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
 .project h3 { font: 600 var(--name)/1.3 var(--body); letter-spacing: -0.01em; }
 .project-text > p { grid-column: 1 / -1; max-width: 30em; }
 .project-text .project-links { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 4px; }
+@media (max-width: 900px) { .project-text { column-gap: 4px; } }
+@media (min-width: 761px) and (max-width: 833px) { .project-text .project-links { column-gap: 0; } }
 .project-links a { display: inline-flex; align-items: center; min-height: 44px; margin: -8px -14px -10px 0; padding: 2px 14px; border-radius: 8px; }
 /* Whoever comes by keyboard sees the object above the link as well. */
 .is-live .project-links a, .is-live .project { scroll-margin: 62vh 0 30px; }
 .is-live .project { scroll-margin-top: 90px; }
 .also { margin-top: clamp(56px, 9vh, 96px); max-width: 46em; }
 
-/* Open source: a laptop on the bench ---------------------------------------- */
+/* Open source: a laptop on the bench, and a pad with one key for each entry ------ */
 .source { position: relative; isolation: isolate; padding: var(--top) 0 var(--end); overflow-x: clip; }
+/* All entries stand in the same place, and the one whose key is down can be seen. On paper, and without the script, they are a list. */
+@media screen {
+  .js .has-pad :is(.source-groups, .entries) { display: grid; }
+  .js .has-pad :is(.source-group, .entries li) { grid-area: 1 / 1; align-content: start; margin: 0; transition: opacity .3s .16s; }
+  .js .has-pad :is(.source-group, .entries li):not(.is-top) { opacity: 0; pointer-events: none; transition: opacity .16s; }
+  .js .has-pad .entries { margin-top: 14px; border: 0; }
+  .js .has-pad .entries li { padding: 0; border: 0; scroll-margin-top: min(71vh, 100vh - 230px); }        /* a link to it shows the pad and the laptop as well */
+  .js .has-pad .source-groups { position: relative; margin-top: clamp(26px, 3.6vh, 36px); }
+}
 .source .entries li { grid-template-columns: minmax(0, 1fr); scroll-margin-top: 96px; }
 .source .entries li > div { text-wrap: balance; }
 .source .entries p { text-wrap: pretty; }
+/* One group for each project, with its name in large type. */
+.source-groups { margin-top: var(--after); }
+.source-group + .source-group { margin-top: clamp(52px, 8vh, 80px); }
+.source-group > p { margin-top: 6px; max-width: 46em; text-wrap: balance; }
+.source-group .entries { margin-top: 20px; }
+.source .project-links { margin: 2px 0 -10px -14px; text-wrap: balance; }
+.source .project-links a { margin: 0; }
 /* The laptop is 354 by 331 mm in its picture, which has 512 by 404 mm of the bench, for its shadow and its light.
    The letters of these fonts are 0.6 em wide or less. With wider ones, the longest line (72 letters) does not fit. */
-.laptop { --code: "Cascadia Mono", Menlo, Consolas, "Roboto Mono", "DejaVu Sans Mono", monospace; position: relative; width: min(100%, 640px); aspect-ratio: 692 / 648; margin: 34px auto 0; }
+.laptop { --code: "Cascadia Mono", Menlo, Consolas, "Roboto Mono", "DejaVu Sans Mono", monospace; position: relative; width: var(--wide, min(100%, 640px)); aspect-ratio: 692 / 648; margin: 34px auto 0; }
 .laptop-room { position: absolute; left: -23.99%; top: -5.86%; width: 144.51%; aspect-ratio: 512 / 404; pointer-events: none; }
 .laptop-room > img { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; }
 /* The light of the screen on the keys, the metal and the bench. The same picture once more, in color, answers what has
@@ -439,11 +457,15 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
 .change { position: absolute; inset: 0; display: flex; flex-direction: column; visibility: hidden; background: #0d1219e8; color: #dde4ee; font: 400 11px/1.6 var(--code); font-size: clamp(9.5px, 2.06cqw, 17px); font-variant-ligatures: none; }
 .change.is-on { visibility: visible; }
 .change-head { display: flex; align-items: center; gap: .5em; padding: .7em 1.1em; background: #1b222de0; color: #a9b4c4; font: 500 1.16em/1.3 var(--body); }
-.change-head b { color: #fff; font-weight: 600; }
-.state { margin-left: auto; padding: .28em .8em .3em .62em; border-radius: 2em; background: #6a49e6; color: #fff; font-size: .86em; font-weight: 600; transition: background-color .3s; }
+.change-head b { overflow: hidden; color: #fff; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.state { flex: none; margin-left: auto; padding: .28em .8em .3em .62em; border-radius: 2em; background: #6a49e6; color: #fff; font-size: .86em; font-weight: 600; transition: background-color .3s; }
 .state::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .38em; vertical-align: -.12em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.7'%3E%3Cpath d='M4 5.4v5.2M4 5.4c.2 3 2.6 4.6 5.9 4.6'/%3E%3Ccircle cx='4' cy='3.4' r='1.8'/%3E%3Ccircle cx='4' cy='12.6' r='1.8'/%3E%3Ccircle cx='11.8' cy='10' r='1.8'/%3E%3C/svg%3E") 50% 50% / contain no-repeat; }
 .is-open .state { background: #0a7a55; }
 .is-open .state::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.7'%3E%3Cpath d='M3.6 5.2v5.6M12.4 10.8V6.4c0-1.7-1-2.8-2.7-2.8H7.6M9.9 1.1 7.4 3.6l2.5 2.5'/%3E%3Ccircle cx='3.6' cy='3.4' r='1.8'/%3E%3Ccircle cx='3.6' cy='12.6' r='1.8'/%3E%3Ccircle cx='12.4' cy='12.6' r='1.8'/%3E%3C/svg%3E"); }
+.state.is-running { background: #0a7a55; }
+.state.is-running::before { width: .55em; height: .55em; border-radius: 50%; background: #7df0b4; vertical-align: .06em; }
+.state.is-public { padding-left: .8em; background: none; box-shadow: inset 0 0 0 1px #ffffff52; }
+.state.is-public::before { content: none; }
 .change pre { position: relative; flex: 1; min-height: 0; margin: 0; padding: .4em 1.2em; overflow: hidden; font: inherit; scroll-behavior: smooth; }
 .js .change pre { padding: 0 0 4em; }
 .change :is(.row, .gap) { display: flex; }
@@ -452,7 +474,7 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
 .row + .file { margin-top: .5em; }
 .gap { height: .7em; }
 .row { transition: background-color .3s; }
-.row i { flex: none; width: 4em; padding-right: 1.9em; text-align: right; font-style: normal; color: #8390a3; }
+.row i { flex: none; width: 4.5em; padding-right: 1.75em; text-align: right; font-style: normal; color: #8390a3; }
 .line { position: relative; }
 .line::before { position: absolute; left: -1.25em; }
 .is-out { background: #f8514930; }
@@ -462,6 +484,8 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
 .is-old { background: none; }
 .is-old .line::before { content: none; }
 .change .is-due { display: none; }
+.is-said .line { min-width: 0; padding-right: 1em; }
+.is-said .line code { color: #b9e6cf; white-space: pre-wrap; }
 .line code { display: inline-block; font: inherit; white-space: pre; }
 .note { color: #98a6b8; }
 .string { color: #8fd6b8; }
@@ -469,16 +493,91 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
 .number { color: #ffb970; }
 .call { color: #8fb8ff; }
 .caret { position: absolute; left: 0; top: 0; width: .12em; height: 1.25em; background: #fff; }
+/* An app is a picture of its page, longer than the screen. The white page gives more light than code does. */
+.is-bright .laptop-light { opacity: .95; }
+.app { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #f6f7f9; }
+.app-page { position: relative; transition: transform 2.4s cubic-bezier(.45, .05, .25, 1); }
+.app-page picture { display: contents; }
+.app-page img { display: block; width: 100%; height: auto; }
+.app-page picture + picture img { position: absolute; left: 0; top: 0; }
+.app-page .caret { height: 1.45em; margin-top: .06em; background: #16181d; }
+.app-cover { position: absolute; background: #fff; box-shadow: 0 0 0 6px #fff; clip-path: inset(-6px); transition: clip-path .8s steps(20); }
+.app-cover.is-off { clip-path: inset(-6px -6px -6px 100%); }
 /* On a phone the numbers of the lines go, and long lines take a second row. */
 @container (max-width: 460px) {
   .row i { width: 2em; padding: 0; visibility: hidden; }
   .line code { padding: 0 1em 0 calc((var(--in) + 4) * 1ch); text-indent: calc((var(--in) + 4) * -1ch); white-space: pre-wrap; overflow-wrap: anywhere; }
 }
-@media screen and (min-width: 1101px) {
-  .source .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr); column-gap: var(--gutter); }
-  .source .section-head, .source .entries { grid-column: 1; }
-  /* As wide as its column, or as the height of the window allows. It stays in the middle of the window while the list goes by. */
-  .laptop { --beside: 1; --wide: min((min(100vw, 96rem) - 3 * var(--gutter)) * 1.36 / 2.36, (100vh - 100px) * 1.06); grid-column: 2; grid-row: 1 / span 2; place-self: start end; position: sticky; top: calc(50vh - var(--wide) * .4682 + 8px); width: var(--wide); margin: 0; }
+/* The pad: a case of aluminum with keys of black glass, from three pictures that fit any number of keys. The case is 152 mm
+   wide, a key 24 by 24 mm with what is around it, and --mm is one of these. White names stand on the metal, as on the keys of the laptop. */
+.pad { position: relative; container-type: inline-size; width: min(var(--wide), 500px); margin: 18px auto 0; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.pad-case { --mm: calc(100cqw / 152); position: relative; display: flex; flex-wrap: wrap; padding: calc(2 * var(--mm)) calc(3.6 * var(--mm)) calc(4 * var(--mm)) calc(4 * var(--mm)); border-radius: calc(7.6 * var(--mm)); isolation: isolate; box-shadow: 1px 2px 3px #000a, 5px 9px 16px -3px #000a, 14px 22px 44px -10px #000b; }
+.pad-case::before { content: ""; position: absolute; inset: calc(-2 * var(--mm)); border: calc(14 * var(--mm)) solid #0000; border-image: url("../assets/open-source/pad.webp") 112 fill; }
+/* The same gray under the picture, so that no line shows where its nine parts meet. */
+.pad-case::after { content: ""; position: absolute; z-index: -1; inset: var(--mm); border-radius: calc(6.6 * var(--mm)); background: #686b71; }
+.bank { --k: #6a49e6; --b: #8265f5; --l: #b3a1ff; --t: #fff; position: relative; }
+.bank.is-running { --k: #0a7a55; --b: #0c8f64; --l: #4bd8a9; }
+.bank.is-public { --k: #dfe4eb; --b: #fff; --l: #e6eaf1; --t: #14171d; }
+.bank b { display: flex; align-items: center; width: 0; min-width: 100%; height: max(20px, 7.4 * var(--mm)); padding: 0 calc(1.2 * var(--mm)); font-size: max(11px, 4 * var(--mm)); font-weight: 600; line-height: 1; white-space: nowrap; text-shadow: 0 -1px 1px #0005; }
+.bank i { display: none; font-style: normal; }
+.bank b::after { content: ""; flex: 1; height: 1px; margin-left: calc(2 * var(--mm)); background: #ffffff59; }
+.bank div { display: flex; }
+.key { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(1.7 * var(--mm)); width: calc(24 * var(--mm)); height: calc(24 * var(--mm)); color: var(--l); background: url("../assets/open-source/key-up.webp") 50% 50% / 100% 100% no-repeat; touch-action: manipulation; }
+/* The key when it is down, and the light in it. */
+.key::before, .key::after { content: ""; position: absolute; opacity: 0; }
+.key::before { inset: 0; background: url("../assets/open-source/key-down.webp") 50% 50% / 100% 100% no-repeat; transition: opacity .09s; }
+.key::after { inset: calc(1.7 * var(--mm)); border-radius: calc(3.4 * var(--mm)); background: linear-gradient(135deg, #ffffff30, #ffffff14 49%, #fff0 52%), radial-gradient(circle at 50% 30%, var(--b), var(--k) 78%); box-shadow: 0 0 calc(4.4 * var(--mm)) var(--k), inset 0 0 0 1px #ffffff2b; transition: opacity .22s; }
+.key svg, .key span { position: relative; z-index: 1; transition: color .22s, scale .09s; }
+.key svg { width: calc(10.4 * var(--mm)); height: auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.key span { display: none; font: 600 max(10px, 3.25 * var(--mm))/1 var(--body); white-space: nowrap; color: #ffffffd1; }
+.key.is-down { color: var(--t); }
+.key.is-down span { color: var(--t); }
+.key.is-down::before, .key.is-down::after, .key:active::before { opacity: 1; }
+.key.is-down :is(svg, span), .key:active :is(svg, span) { scale: .965; }
+@media (hover: hover) {
+  .key:not(.is-down):hover::after { opacity: .34; }
+}
+@container (min-width: 430px) {
+  .key span { display: block; }
+  .bank i { display: inline; }
+  .key svg { width: calc(8.8 * var(--mm)); }
+}
+/* When the laptop comes on, a light runs over the keys. */
+.laptop.is-awake + .pad .key::after { animation: run .6s calc(var(--i) * 50ms) backwards; }
+@keyframes run { 0%, 100% { opacity: 0; } 35% { opacity: .9; } }
+
+/* Where they stand. In a wide window the laptop has a column of its own and stays in the middle of the window. In one that is less
+   wide its text stands beside it, with the pad in front of both. On a phone they stand one below the other. */
+@media screen {
+  .source .wrap { --wide: min(100%, 640px, max(330px, (100vh - 350px) * 1.068)); display: grid; grid-template: "head" "lap" "pad" "text" / minmax(0, 1fr); }
+  .source .section-head { grid-area: head; }
+  .laptop { grid-area: lap; }
+  .pad { grid-area: pad; }
+  .source-groups { grid-area: text; }
+}
+@media screen and (min-width: 700px) and (max-width: 900px) and (min-height: 481px) {
+  .js .has-pad .wrap { --wide: 100%; grid-template: "head head" "lap text" "pad pad" / minmax(0, 1.32fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .js .has-pad .source-groups { margin-top: 34px; }
+  .js .has-pad .entries li { scroll-margin-top: 240px; }
+  .pad { width: min(100%, 560px); margin-top: 24px; }
+}
+@media screen and (min-width: 901px) {
+  .source .wrap { --wide: min((min(100vw, 96rem) - 3 * var(--gutter)) * 1.36 / 2.36, (100vh - 100px) * 1.06); grid-template: "head lap" auto "pad lap" auto "text lap" 1fr / minmax(0, 1fr) minmax(0, 1.36fr); column-gap: var(--gutter); }
+}
+/* Where the columns are narrow, the heading stands above both of them. */
+@media screen and (min-width: 901px) and (max-width: 1100px) {
+  .source .wrap { grid-template-areas: "head head" "pad lap" "text lap"; }
+}
+/* A phone on its side */
+@media screen and (max-height: 480px) and (min-width: 560px) and (max-width: 900px) {
+  .source .wrap { --wide: min((100vw - 3 * var(--gutter)) / 2, (100vh - 50px) * 1.06); grid-template: "head head" auto "pad lap" auto "text lap" 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+}
+@media screen and (min-width: 901px), screen and (max-height: 480px) and (min-width: 560px) {
+  .laptop { --beside: 1; place-self: start end; position: sticky; top: calc(50vh - var(--wide) * .4682 + 8px); margin: 0; }
+  .pad { width: min(100%, 36rem); margin: clamp(26px, 4.4vh, 48px) 0 0; }
+}
+@media screen and (min-width: 901px) and (max-width: 1100px), screen and (max-height: 480px) and (min-width: 560px) and (max-width: 900px) {
+  .laptop, .pad { margin-top: var(--after); }
 }
 
 /* Skills: a rainy window --------------------------------------------------- */
@@ -538,7 +637,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
 @media screen and (max-width: 1199px) {
   .papers .entries li { grid-template-columns: minmax(0, 1fr); }
 }
-:is(.papers, .source) .entries :is(a, b) { font-size: var(--name); line-height: 1.3; letter-spacing: -0.01em; }
+:is(.papers, .source) .entries li > div > :is(a, b) { font-size: var(--name); line-height: 1.3; letter-spacing: -0.01em; }
 
 /* Certifications: the wall behind the bench, in the same light ----------------- */
 .certs { position: relative; isolation: isolate; padding: var(--top) 0 var(--end); overflow-x: clip; }
@@ -635,7 +734,8 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
 .contact-text { position: relative; padding: var(--top) calc(var(--card-w) * var(--shift) + 20px) var(--end) 0; }
 .contact .mail { display: inline-block; margin: 8px 0 14px; padding: 10px 0; font-size: min(var(--name), (100vw - 2 * var(--gutter)) / 13); line-height: 1.3; letter-spacing: -0.01em; }
 .contact-text > p { margin-top: 24px; color: var(--s); }
-/* Four buttons: in one row, or two and two. */
+/* Six buttons: three in each row, or two. */
+.contact .actions { max-width: 27rem; }
 @media (max-width: 539px), (min-width: 901px) and (max-width: 1240px), (max-width: 979px) and (max-height: 480px) {
   .contact .actions { max-width: 290px; }
 }
@@ -944,6 +1044,10 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .framed { --wide: min(56vw, (100vh - 48px) * 314 / 228); --wide: min(56vw, (100svh - 48px) * 314 / 228); display: grid; grid-template-columns: var(--wide) minmax(0, 1fr); gap: 0 clamp(24px, 4.5vw, 44px); align-items: center; }
   .framed figcaption { margin: 0; }
   .framed a::after { width: var(--wide); top: 50%; translate: 0 -50%; }
+  /* Two narrow columns: the links stand below the text, as in Open source. */
+  .project-text { grid-template-columns: minmax(0, 1fr); }
+  .project-text .project-links { grid-column: 1; grid-row: auto; margin: -3px 0 -10px -14px; }
+  .project-text .project-links a { margin: 0; }
 }
 @media (max-height: 480px) and (min-width: 560px) and (max-width: 599px) {
   .hero .actions { gap: 4px; }
@@ -1017,7 +1121,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .field h2 { font-size: 13pt; letter-spacing: -.01em; margin: 9pt 0 2pt; }
   .field p { font-size: 11pt; margin: 0; }
   :root .field { break-inside: avoid; }
-  .stop h3, .exp h3, .project h3, .more h3 { font-size: 14pt; margin: 0; letter-spacing: -.01em; }
+  .stop h3, .exp h3, .project h3, .source h3, .more h3 { font-size: 14pt; margin: 0; letter-spacing: -.01em; }
   .figures { display: flex; margin-top: 4pt; gap: 4pt 24pt; }
   .figures dd { font-size: 16pt; }
   .figures dt { margin: 0; }
@@ -1045,7 +1149,11 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .entries { margin: 0; border: 0; }
   .entries li { padding: 5pt 0; break-inside: avoid; }
   .entries li:last-child { border: 0; }
-  :is(.papers, .source) .entries :is(a, b), .hung b { font-size: 12pt; }
+  :root .source-group .entries { margin: 0; }
+  .source-groups, .source-group + .source-group { margin-top: 11pt; }
+  .source-group > p { max-width: none; margin: 0; break-after: avoid; }
+  .source .project-links { margin: 2pt 0 0; }
+  :is(.papers, .source) .entries li > div > :is(a, b), .hung b { font-size: 12pt; }
   .cert-wall, .badges, .more-certs, .hung { display: block; margin: 0; }
   :root .hung li, :root .hung:not(.hung-away) li { display: block; padding: 5pt 0; break-inside: avoid; }
   .hung b, .hung p { max-width: none; margin: 0; }

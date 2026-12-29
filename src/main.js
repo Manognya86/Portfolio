@@ -135,7 +135,7 @@ function inPageLinks() {
  */
 function keepPlace() {
   const pins = $$('.hero, .research .track, .experience .track');
-  const parts = $$('main :is(.hero-copy, .field, .stop, .exp, h2, .project, .also, .framed, .badges li, .more-certs li, .skill-groups > div, .tank, .pile, .laptop, .entries li, .hung li, .roles, .sheet, .contact-text, .calling)');
+  const parts = $$('main :is(.hero-copy, .field, .stop, .exp, h2, .project, .also, .framed, .badges li, .more-certs li, .skill-groups > div, .tank, .pile, .wrap > .laptop, .pad, .source-groups, .papers .entries li, .hung li, .roles, .sheet, .contact-text, .calling)');
   const EYE = 0.4;                             // where somebody looks, from the top of the screen
   const free = parts.filter((el) => !el.closest('.hero, .track'));      // what no pinned scene holds
   const stays = (el) => el.matches('.pile, .laptop') && getComputedStyle(el).position === 'sticky';      // beside its list, it says nothing about the place
@@ -563,39 +563,43 @@ function wireExperience() {
   return (scene) => { tunnel = scene; fit(); stage.attach(section, scene); };
 }
 
-/* Open source: the laptop ------------------------------------------------------------- */
+/* Open source: the laptop and its pad ------------------------------------------------- */
+/** The laptop shows the entry whose key is down. The keys go down by themselves, one after the other, until somebody takes over. */
 function wireLaptop() {
-  const box = $('.source'), el = $('.laptop', box), rows = $$('.entries li', box), screen = $('.laptop-screen', box), link = document.createElement('a');
-  Object.assign(link, { tabIndex: -1, target: '_blank', rel: 'noopener', draggable: false });      // the screen opens the pull request, like its entry
-  let beside = false, calm = 0;
-  const fit = () => { beside = getComputedStyle(el).getPropertyValue('--beside').trim() === '1'; };
-  fit();
-  addEventListener('resize', fit);
-  // Beside the list, a change comes up by itself only while its entry can be seen, or has the focus. Above the list, all of them take turns.
-  const seen = (li) => { const r = li.getBoundingClientRect(); return r.top > 40 && r.bottom < innerHeight; };
-  const pick = (i) => {
-    if (!beside) return i;
-    const at = rows.findIndex((li) => $('a:focus-visible', li));
-    return at >= 0 ? at : rows.map((_, k) => (i + k) % rows.length).find((k) => seen(rows[k])) ?? i;
+  const box = $('.source'), pad = $('.pad', box), keys = $$('.key', pad), rows = $$('.entries li', box), groups = $$('.source-group', box);
+  const link = Object.assign(document.createElement('a'), { tabIndex: -1, target: '_blank', rel: 'noopener', draggable: false });       // the screen opens what it shows, like its entry
+  const up = (i) => {
+    link.href = $('a', rows[i]).href;
+    keys.forEach((k, n) => k.classList.toggle('is-down', n === i));
+    rows.forEach((li, n) => li.classList.toggle('is-top', n === i));
+    for (const g of groups) g.classList.toggle('is-top', g.contains(rows[i]));
   };
-  const laptop = new Laptop(el, {
-    still: motion.still, pick,
-    onShow: (i) => { link.href = $('a', rows[i]).href; rows.forEach((li, k) => li.classList.toggle('is-top', k === i)); },
-  });
-  screen.append(link);
+  const laptop = new Laptop($('.laptop', box), { still: motion.still, onShow: up });
+  $('.laptop-screen', box).append(link);
+  keys.forEach((k, i) => k.style.setProperty('--i', i));                      // when the light gets to it as it runs over the pad
+  up(0);
   motion.watchers.push((still) => { laptop.still = still; });
-  // An entry that comes to lie under a resting pointer while the page is scrolled is not being pointed at.
-  let hand = '';
-  box.addEventListener('pointermove', (e) => {
-    const place = `${e.clientX} ${e.clientY}`;
-    if (e.pointerType === 'mouse' && hand && place !== hand) laptop.hold(screen.contains(e.target) ? laptop.on : rows.indexOf(e.target.closest('.source li')));
-    hand = place;
-  });
-  box.addEventListener('pointerleave', () => laptop.hold(-1));
-  addEventListener('scroll', () => { laptop.hold(-1); clearTimeout(calm); calm = setTimeout(() => laptop.look(), 160); }, { passive: true });
+
+  const free = () => laptop.hold(rows.findIndex((li) => $('a:focus-visible', li)));          // what the keyboard is on stays
+  // Who crosses the pad on the way to the text does not want every key on the way: a key counts once the pointer stops on it, or stays on it.
+  let hand = '', over = -1, since = 0, soon = 0;
+  document.addEventListener('pointermove', (e) => {
+    const at = `${e.clientX} ${e.clientY}`, moved = at !== hand;              // what comes to lie under a resting pointer while the page is scrolled is not being pointed at
+    hand = at;
+    if (!moved || e.pointerType !== 'mouse' || !box.contains(e.target)) return;
+    const i = keys.indexOf(e.target.closest('.key'));
+    if (i !== over) { over = i; since = e.timeStamp; }
+    clearTimeout(soon);
+    if (i >= 0 && e.timeStamp - since > 220) return laptop.hold(i);
+    if (e.target.closest('.pad, .source-groups, .laptop-screen')) laptop.hold(laptop.on); else free();
+    if (i >= 0) soon = setTimeout(() => laptop.hold(i), 70);
+  }, { passive: true });
+  box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { over = -1; clearTimeout(soon); free(); } });
+  pad.addEventListener('mousedown', (e) => e.preventDefault());                // a key takes neither the focus nor a selection
+  pad.addEventListener('click', (e) => { const i = keys.indexOf(e.target.closest('.key')); clearTimeout(soon); if (i >= 0) laptop.hold(i, true); });
   rows.forEach((li, i) => { li.addEventListener('focusin', () => laptop.hold(i)); li.addEventListener('focusout', () => laptop.hold(-1)); });
-  // A link to one of the entries brings its change up.
-  const asked = () => { const i = rows.findIndex((li) => `#${li.id}` === location.hash); if (i >= 0) laptop.show(i); };
+  // A link to one of the entries presses its key.
+  const asked = () => { const i = rows.findIndex((li) => `#${li.id}` === location.hash); if (i >= 0) laptop.hold(i, true); };
   addEventListener('hashchange', asked);
   asked();
 }
@@ -927,7 +931,7 @@ async function start() {
   navigation();
   for (const a of $$('a[target]')) a.setAttribute('aria-describedby', 'new-tab');
   photograph();
-  try { wireLaptop(); } catch (e) { console.error(e); $('.laptop').classList.add('is-awake'); }       // then the diffs are read as they stand
+  try { wireLaptop(); } catch (e) { console.error(e); $('.source').classList.remove('has-pad'); $('.laptop').classList.add('is-awake'); $('.pad').hidden = true; }      // then the entries are a list
   wireBrief();
   $('.copy-mail')?.addEventListener('click', async (e) => { const b = e.currentTarget; say(b, await copyText('manognya.l2003@gmail.com') ? 'Copied' : 'Please copy it by hand'); });
 
