@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="A dark workbench from above with a radar module, a license plate that reads MANOGNYA, batteries, an X-ray, a stethoscope, a loan form and a tablet.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=655f2482">
+<link rel="stylesheet" href="css/site.css?v=3c05508c">
 <script>
 // Decide before the first paint whether this visit starts with the build: once per
 // session, never with reduced motion, never when the link points at a section. If the
@@ -484,6 +484,26 @@
 </pre>
         </div>
         <div class="change">
+          <p class="change-head"><b>uber/causalml</b> #1321 <span class="state">Merged</span></p>
+<pre>
++++ causalml/feature_selection/filters.py
+@@ -60 +60 @@
++def _orthogonal_powers(x, order):
+@@ -60 +68 @@
++    z = ((x - x.mean()) / x.std()).to_numpy(dtype=float)
++    q, _ = np.linalg.qr(np.vander(z, order + 1, increasing=True))
+@@ -60 +71 @@
++    return q[:, 1:] * np.sqrt(len(q))
+@@ -108 +122 @@
++powers = _orthogonal_powers(X[feature_name], order)
++X[feature_name] = powers[:, 0]
+@@ -115 +131 @@
+ x_tmp_name = "{}_o{}".format(feature_name, order)
+-X[x_tmp_name] = X[[feature_name]] ** order
++X[x_tmp_name] = powers[:, order - 1]
+</pre>
+        </div>
+        <div class="change">
           <p class="change-head"><b>uber/causalml</b> #1320 <span class="state">Merged</span></p>
 <pre>
 +++ causalml/dataset/classification.py
@@ -666,20 +686,21 @@
     <div class="pad js-only" aria-hidden="true"><div class="pad-case">
       <div class="bank"><b>Uber</b><div>
         <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M10.9 6.3 7.7 10.5M13.1 6.3l3.2 4.2M16.6 13.9l-1.8 3.9M18.6 13.9l1.4 3.8"/><circle cx="12" cy="4.7" r="1.9"/><circle cx="6.6" cy="12.1" r="1.9"/><circle cx="17.6" cy="12.1" r="1.9"/><circle cx="14" cy="19.5" r="1.9"/><circle cx="20.8" cy="19.5" r="1.9"/></svg><span>Split gains</span></button>
+        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3.4 4.8h17.2l-6.6 7.7v6.9l-4-2.2v-4.7z"/></svg><span>Filter scores</span></button>
         <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3 20.4h18M8 16.2v-5.4M5.4 13 8 10.4l2.6 2.6M16 16.2V4.2M13.4 6.6 16 4l2.6 2.6"/></svg><span>True effects</span></button>
         <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3 5.6h9.6M3 3.6v4M12.6 3.6v4M8 12h9.6M8 10v4M17.6 10v4M11.4 18.4H21M11.4 16.4v4M21 16.4v4"/><g fill="currentColor"><circle cx="7.4" cy="5.6" r="1.2"/><circle cx="13.2" cy="12" r="1.2"/><circle cx="16.6" cy="18.4" r="1.2"/></g></svg><span>Intervals</span></button>
         <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="6" cy="6.4" r="2.7"/><circle cx="6" cy="17.6" r="2.7"/><path d="M8.3 7.9 21 16.8M8.3 16.1 21 7.2"/></svg><span>Pruning</span></button>
         <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="m12 3.4 8.8 4.3L12 12 3.2 7.7zM3.2 12.1l8.8 4.3 8.8-4.3M3.2 16.4l8.8 4.3 8.8-4.3"/></svg><span>Bootstraps</span></button>
       </div></div>
       <div class="bank"><b>Posit</b><div>
-        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M5.2 4h13.6A2.2 2.2 0 0 1 21 6.2v11.6a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 17.8V6.2A2.2 2.2 0 0 1 5.2 4zM3 9.4h18M3 14.7h18M9.4 9.4V20"/></svg><span>Great Tables</span></button>
+        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M5.2 4h13.6A2.2 2.2 0 0 1 21 6.2v11.6a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 17.8V6.2A2.2 2.2 0 0 1 5.2 4zM3 9.4h18M3 14.7h18M9.4 9.4V20"/></svg><span>Tables</span></button>
       </div></div>
       <div class="bank"><b>imodels</b><div>
         <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3 5.8h8.4M16.2 5.8H21M3 12h2.6M10.4 12H21M3 18.2h10.6M18.4 18.2H21"/><circle cx="13.8" cy="5.8" r="2.3"/><circle cx="8" cy="12" r="2.3"/><circle cx="16" cy="18.2" r="2.3"/></svg><span>SLIM</span></button>
         <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 3.4v17M8.2 20.4h7.6M5 6.4h14M5 6.4 2.4 13.2h5.2zM19 6.4l-2.6 6.8h5.2zM2.4 13.2a2.6 2.6 0 0 0 5.2 0M16.4 13.2a2.6 2.6 0 0 0 5.2 0"/></svg><span>TaoTree</span></button>
       </div></div>
       <div class="bank is-running"><b>Hugging Face<i>, Kaggle</i></b><div>
-        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.3"/><path d="M3.2 10.4l6.5 1.2M20.8 10.4l-6.5 1.2M12 14.3V21"/></svg><span>Self-driving</span></button>
+        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.3"/><path d="M3.2 10.4l6.5 1.2M20.8 10.4l-6.5 1.2M12 14.3V21"/></svg><span>Driving</span></button>
         <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.8"/><path d="M12 9v3.4M12 15v.1M4.7 5.4a10 10 0 0 0 0 13.2M19.3 5.4a10 10 0 0 1 0 13.2"/></svg><span>Braking</span></button>
       </div></div>
       <div class="bank is-public"><b>Tools</b><div>
@@ -690,12 +711,17 @@
     <div class="source-groups">
       <div class="source-group">
         <h3>Uber&rsquo;s CausalML</h3>
-        <p>Five fixes merged. A library for uplift modeling and causal inference, with over 6,000 stars on GitHub.</p>
+        <p>Six fixes merged. A library for uplift modeling and causal inference, with over 6,000 stars on GitHub.</p>
         <ol class="entries">
           <li id="causalml" data-brief="ml:4 data:3">
             <span class="when">December 2026</span>
             <div><a href="https://github.com/uber/causalml/pull/1171" target="_blank" rel="noopener">Compute uplift tree feature importances from the split gains</a>
             <p data-line>Every split of an uplift tree now counts by its gain. In version 0.18.0, forests could give a feature negative importance.</p></div>
+          </li>
+          <li id="causalml-filters">
+            <span class="when">December 2026</span>
+            <div><a href="https://github.com/uber/causalml/pull/1321" target="_blank" rel="noopener">Make the F and LR filter scores independent of the units of a feature</a>
+            <p>A feature now gets the same score in any unit. A useful one in square feet could rank below noise, just because its numbers are large.</p></div>
           </li>
           <li id="causalml-effects">
             <span class="when">December 2026</span>

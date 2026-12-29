@@ -508,28 +508,31 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
   .row i { width: 2em; padding: 0; visibility: hidden; }
   .line code { padding: 0 1em 0 calc((var(--in) + 4) * 1ch); text-indent: calc((var(--in) + 4) * -1ch); white-space: pre-wrap; overflow-wrap: anywhere; }
 }
-/* The pad: a case of aluminum with keys of black glass, from three pictures that fit any number of keys. The case is 152 mm
-   wide, a key 24 by 24 mm with what is around it, and --mm is one of these. White names stand on the metal, as on the keys of the laptop. */
-.pad { position: relative; container-type: inline-size; width: min(var(--wide), 500px); margin: 18px auto 0; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-.pad-case { --mm: calc(100cqw / 152); position: relative; display: flex; flex-wrap: wrap; padding: calc(2 * var(--mm)) calc(3.6 * var(--mm)) calc(4 * var(--mm)) calc(4 * var(--mm)); border-radius: calc(7.6 * var(--mm)); isolation: isolate; box-shadow: 1px 2px 3px #000a, 5px 9px 16px -3px #000a, 14px 22px 44px -10px #000b; }
+/* The pad: a case of aluminum with keys of black glass. The case is a picture in nine parts that fits any size. It is 176 mm wide,
+   and --mm is one of these. A key takes 24 by 24 mm, and 28 by 24 in the top row. White names stand on the metal, as on the keys of the laptop. */
+.pad { position: relative; container-type: inline-size; width: min(100%, var(--wide) * 1.16, 540px); margin: 18px auto 0; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.pad-case { --mm: calc(100cqw / 176); position: relative; display: flex; flex-wrap: wrap; padding: calc(2 * var(--mm)) calc(3.6 * var(--mm)) calc(4 * var(--mm)) calc(4 * var(--mm)); border-radius: calc(7.6 * var(--mm)); isolation: isolate; box-shadow: 1px 2px 3px #000a, 5px 9px 16px -3px #000a, 14px 22px 44px -10px #000b; }
 .pad-case::before { content: ""; position: absolute; inset: calc(-2 * var(--mm)); border: calc(14 * var(--mm)) solid #0000; border-image: url("../assets/open-source/pad.webp") 112 fill; }
 /* The same gray under the picture, so that no line shows where its nine parts meet. */
 .pad-case::after { content: ""; position: absolute; z-index: -1; inset: var(--mm); border-radius: calc(6.6 * var(--mm)); background: #686b71; }
-.bank { --k: #6a49e6; --b: #8265f5; --l: #b3a1ff; --t: #fff; position: relative; }
+.bank { --k: #6a49e6; --b: #8265f5; --l: #b3a1ff; --t: #fff; position: relative; flex: none; }
+.bank:first-child { width: calc(168 * var(--mm)); }        /* its keys share the whole row */
 .bank.is-running { --k: #0a7a55; --b: #0c8f64; --l: #4bd8a9; }
 .bank.is-public { --k: #dfe4eb; --b: #fff; --l: #e6eaf1; --t: #14171d; }
 .bank b { display: flex; align-items: center; width: 0; min-width: 100%; height: max(20px, 7.4 * var(--mm)); padding: 0 calc(1.2 * var(--mm)); font-size: max(11px, 4 * var(--mm)); font-weight: 600; line-height: 1; white-space: nowrap; text-shadow: 0 -1px 1px #0005; }
 .bank i { display: none; font-style: normal; }
 .bank b::after { content: ""; flex: 1; height: 1px; margin-left: calc(2 * var(--mm)); background: #ffffff59; }
 .bank div { display: flex; }
-.key { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(1.7 * var(--mm)); width: calc(24 * var(--mm)); height: calc(24 * var(--mm)); color: var(--l); background: url("../assets/open-source/key-up.webp") 50% 50% / 100% 100% no-repeat; touch-action: manipulation; }
+.key { position: relative; flex: auto; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(1.7 * var(--mm)); width: calc(24 * var(--mm)); height: calc(24 * var(--mm)); color: var(--l); background: url("../assets/open-source/key-up.webp") 50% 50% / 100% 100% no-repeat; touch-action: manipulation; }
 /* The key when it is down, and the light in it. */
 .key::before, .key::after { content: ""; position: absolute; opacity: 0; }
 .key::before { inset: 0; background: url("../assets/open-source/key-down.webp") 50% 50% / 100% 100% no-repeat; transition: opacity .09s; }
+.bank:first-child .key { background-image: url("../assets/open-source/key-wide-up.webp"); }
+.bank:first-child .key::before { background-image: url("../assets/open-source/key-wide-down.webp"); }
 .key::after { inset: calc(1.7 * var(--mm)); border-radius: calc(3.4 * var(--mm)); background: linear-gradient(135deg, #ffffff30, #ffffff14 49%, #fff0 52%), radial-gradient(circle at 50% 30%, var(--b), var(--k) 78%); box-shadow: 0 0 calc(4.4 * var(--mm)) var(--k), inset 0 0 0 1px #ffffff2b; transition: opacity .22s; }
-.key svg, .key span { position: relative; z-index: 1; transition: color .22s, scale .09s; }
-.key svg { width: calc(10.4 * var(--mm)); height: auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.key span { display: none; font: 600 max(10px, 3.25 * var(--mm))/1 var(--body); white-space: nowrap; color: #ffffffd1; }
+.key svg, .key span { position: relative; z-index: 1; flex: none; transition: color .22s, scale .09s; }
+.key svg { width: calc(11.4 * var(--mm)); height: auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.key span { display: none; font: 600 max(10px, 3.4 * var(--mm))/1 var(--body); white-space: nowrap; color: #ffffffd1; }
 .key.is-down { color: var(--t); }
 .key.is-down span { color: var(--t); }
 .key.is-down::before, .key.is-down::after, .key:active::before { opacity: 1; }
@@ -537,10 +540,10 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
 @media (hover: hover) {
   .key:not(.is-down):hover::after { opacity: .34; }
 }
-@container (min-width: 430px) {
+@container (min-width: 460px) {
   .key span { display: block; }
   .bank i { display: inline; }
-  .key svg { width: calc(8.8 * var(--mm)); }
+  .key svg { width: calc(9.2 * var(--mm)); }
 }
 /* When the laptop comes on, a light runs over the keys. */
 .laptop.is-awake + .pad .key::after { animation: run .6s calc(var(--i) * 50ms) backwards; }
