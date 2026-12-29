@@ -1,5 +1,5 @@
 """
-Builds "Plate 65", the display typeface used on this site.
+Builds "Plate 65", the lettering on the batteries and the license plate in the pictures of this site.
 
 It is an original drawing, modeled on the way US license plate dies work:
 one stroke weight, narrow bodies, flat terminals and softly struck corners.

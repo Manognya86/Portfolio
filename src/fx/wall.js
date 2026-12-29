@@ -309,15 +309,20 @@ void main() {
   gl_FragColor = vec4(s / w, 0., 1.);
 }`;
 
-// The wall itself is the ground of the page. Each thing has the same light behind it as the certificates.
+// The wall itself is the ground of the page, in the same light as the one with the certificates: an even light over each
+// list of things (uRow: where it begins and is full, where it fades and ends), and more of it behind each of them.
 const GROUND = /* glsl */ `
 precision highp float;
 ${COMMON}
 #define POOLS 7
-uniform sampler2D tShade, tPlaster; uniform vec4 uPool[POOLS]; uniform vec2 uScreen; uniform float uDown; varying vec2 vUv;
+uniform sampler2D tShade, tPlaster; uniform vec4 uPool[POOLS], uRow[2]; uniform vec2 uScreen; uniform float uDown; varying vec2 vUv;
 void main() {
   vec2 p = vUv * uScreen; float dark = 1.;
-  for (int i = 0; i < POOLS; i++) { vec2 d = (p - uPool[i].xy) / uPool[i].zw; dark *= 1. - .94 * pow(max(1. - dot(d, d), 0.), 2.3); }
+  for (int i = 0; i < POOLS; i++) { vec2 d = (p - uPool[i].xy) / uPool[i].zw; dark *= 1. - .66 * pow(max(1. - dot(d, d), 0.), 2.3); }
+  for (int i = 0; i < 2; i++) {
+    float x = (p.x - uScreen.x * .47) / max(uScreen.x * .62, 560.); vec4 r = uRow[i];
+    dark *= 1. - .52 * exp(-1.6 * x * x) * smoothstep(r.x, r.y, p.y) * smoothstep(r.w, r.z, p.y);
+  }
   vec2 s = texture2D(tShade, vUv).rg;
   float lit = 1. - dark, shade = (1. - .88 * s.r) * (1. - .80 * s.g);
   float plaster = texture2D(tPlaster, vec2(p.x, uDown - p.y) / 620.).r - .5;
@@ -452,6 +457,7 @@ export class Wall {
     this.rush = 0;             // how fast the page is being scrolled, px/s
     this.held = this.last = null;
     this.boxes = boxes.map((b) => ({ ...b, w: 0, h: 0, k: 1, left: 0, top: NaN, seen: false, things: [] }));
+    this.lists = [...new Set(boxes.map((b) => b.el.closest('.hung')))];
     this.things = [];
     this.cam = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
     this.scene = new Scene();
@@ -462,7 +468,7 @@ export class Wall {
     this.shade = new Swap(4, 4, { type: UnsignedByteType });
     this.blur = new Pass(BLUR, { tMap: { value: null }, uStep: { value: new Vector2() } });
     this.ground = new Pass(GROUND, {
-      tShade: { value: null }, tPlaster: { value: null }, uPool: { value: this.boxes.map(() => new Vector4(0, 0, 1, 1)) }, uScreen: this.screen, uDown: { value: 0 },
+      tShade: { value: null }, tPlaster: { value: null }, uPool: { value: this.boxes.map(() => new Vector4(0, 0, 1, 1)) }, uRow: { value: [new Vector4(0, 1, 1, 0), new Vector4(0, 1, 1, 0)] }, uScreen: this.screen, uDown: { value: 0 },
     });
   }
 
@@ -581,6 +587,10 @@ export class Wall {
       const p = this.ground.u.uPool.value[i];
       p.set(b.left + b.w / 2, this.h - (b.top + b.h * (b.kind === 'badge' || b.kind === 'medals' ? 0.54 : 0.60)), Math.max(b.w * 0.70, b.h * 0.5), b.h * 0.72);
       if (b.seen && !was && this.awake) this.stir(b);
+    }
+    for (const [i, e] of this.lists.entries()) {
+      const r = e.getBoundingClientRect();
+      this.ground.u.uRow.value[i].set(this.h - r.bottom - 70, this.h - r.bottom + 270, this.h - r.top - 150, this.h - r.top + 190);
     }
     // The air that the page moves when it is scrolled.
     this.rush += (moved - this.rush) * (1 - Math.exp(-dt * 6));

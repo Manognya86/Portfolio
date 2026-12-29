@@ -24,9 +24,9 @@ import { COMMON } from '../gl/glsl.js';
 // ratio: height over width. depth: how far the depth map reaches. floor: left, top, right and
 // bottom of the picture of its shadow. last: the way the front travels.
 const THINGS = [
-  { name: 'cells', ratio: 0.6099, depth: 0.475, floor: [-1.06884, -0.65097, 1.05676, 0.77415], last: [-0.80, 0.60] },
-  { name: 'car', ratio: 0.41505, depth: 1.2157, floor: [-1.5605, -0.9605, 1.82508, 0.92038], last: [-0.94, 0.34] },
-  { name: 'tray', ratio: 0.6648, depth: 1.0836, floor: [-1.30721, -1.04415, 1.47886, 0.89614], last: [-0.72, 0.69] },
+  { name: 'cells', ratio: 0.6099, depth: 0.475, floor: [-1.8128, -1.14976, 1.80072, 1.27295], last: [-0.80, 0.60] },
+  { name: 'car', ratio: 0.41505, depth: 1.2157, floor: [-1.9837, -1.19561, 2.24828, 1.15549], last: [-0.94, 0.34] },
+  { name: 'tray', ratio: 0.6648, depth: 1.0836, floor: [-1.72512, -1.3352, 1.89677, 1.18719], last: [-0.72, 0.69] },
 ];
 const LEAVE = 0.62, ARRIVE = 0.38;       // the shares of a change during which cells set off, and land
 const END = 1.3;                         // where the front has passed everything
@@ -277,15 +277,17 @@ varying vec2 vUv;
 vec3 shade(sampler2D t, vec4 place, vec4 rect, vec2 last, vec2 px, float gone, float grown) {
   vec2 o = (px - place.xy) / place.z, uv = (o - rect.xy) / (rect.zw - rect.xy);
   if (uv != clamp(uv, 0., 1.)) return vec3(1.);
-  // Light gets in through every hole, a little ahead of the front.
-  float turn = dot(o, last) * .5 + .5; vec2 d = (px - uTouch.xy) / (uReach * 1.5);
+  // Light gets in through every hole, a little ahead of the front. The lamp is on the upper left, so what
+  // throws the shadow is up there too.
+  vec2 by = clamp(o - vec2(.26, .02), vec2(-1., -place.w), vec2(1., place.w));
+  float turn = dot(by, last) * .5 + .5; vec2 d = (px - uTouch.xy) / (uReach * 1.5);
   vec3 dark = 1. - texture2D(t, uv).rgb;                  // stored as a root, which gives faint shadows more steps
-  return mix(vec3(1.), 1. - dark * dark, smoothstep(gone - .30, gone + .36, turn) * (1. - smoothstep(grown - .20, grown + .30, turn)) * (1. - .92 * uTouch.z * exp(-dot(d, d))));
+  return mix(vec3(1.), 1. - dark * dark, smoothstep(gone - .42, gone + .26, turn) * (1. - smoothstep(grown - .20, grown + .30, turn)) * (1. - .92 * uTouch.z * exp(-dot(d, d))));
 }
 void main() {
   float to = smoothstep(.3, .7, uGrow / ${END});
   vec2 px = vec2(vUv.x, 1. - vUv.y) * uView; vec4 at = mix(uPlaceA, uPlaceB, to);
-  vec2 s = (px - at.xy - at.z * vec2(-.04, .16 * at.w)) / (at.z * vec2(1.12, 1.30 * at.w));
+  vec2 s = (px - at.xy - at.z * vec2(.08, .19 * at.w)) / (at.z * vec2(1.24, 1.32 * at.w));
   float pool = exp(-dot(s, s) * 1.05) * uLamp;
   vec3 c = vec3(.345, .372, .418) * (.965 + .07 * noise2(px * .8));
   c *= shade(tFloorA, uPlaceA, uRectA, uLast.xy, px, uLeave, 9.);

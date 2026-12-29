@@ -40,7 +40,7 @@ If the repository gets another name, change `https://manognya86.github.io/Portfo
 - **Certificates:** the pictures and the PDF are in `assets/certificates/`. The PDF keeps the name it had on the site before this one, for the same reason. For another badge, copy an `<li>` in the Certifications section.
 - **Videos:** the films that are not on YouTube are in `watch/`, one folder each: the film (1920 by 1080, at most 100 MB, because GitHub takes no larger files), its captions, two pictures (`poster.jpg` stands there before the film starts, `preview.jpg` goes with a shared link) and the page. The Video links in Projects open these pages. For another film, copy a folder and change the texts in its `index.html`.
 - **Code:** the program for Differential privacy is in `code/differential-privacy/`, with a README of its own. All other projects have their own repository.
-- **Skills:** add or remove an `<li>` in the Skills section and it becomes a battery cell. As many go in the tray as fit; the rest drop in when their name is picked.
+- **Skills:** add or remove an `<li>` in the Skills section and it becomes a battery cell with that name on it. As many lie on the sill as fit; the rest drop in when their name is picked.
 - **Projects:** copy an `<article class="project">`, put its picture in `assets/things/` (1500 by 1000 pixels, like the others, so that all of them have the same size on the page), add a line for it in `src/gl/things.js`, and rebuild.
 - **Open source:** when a pull request has been merged, copy an `<li>` in the Open source section and a `<div class="change">` on the laptop above it. Both are in the same order. In the `<pre>`, `+++` names a file and `@@ -758 +744 @@` says which line comes next in the old and in the new file. Below it stand lines from the diff on GitHub, without the indentation they all share.
 - **Papers:** copy an `<li>` in the Papers section. To put its page in the pile, save a picture of the first page as `assets/papers/<name>.webp` (800 by 1035 pixels) and write `data-page="<name>"` on the `<li>`. For the marker, add the place of the name on that page to `PAGES` in `src/fx/pile.js`. Rebuild.
@@ -76,6 +76,7 @@ Visitors who ask for reduced motion get still pictures and no opening. Without W
 The bench and its close-ups, the objects in Research, the data hall and the evening scene in Contact were rendered with Cycles, Blender's path tracer. The people, forms and headlines in them are invented. The page draws with the pictures live:
 
 - The whole page has one ground, the surface of the bench. Every scene is drawn over it, comes out of it at the top of its section and sinks back into it at the bottom (`src/core/stage.js`), so no section has an edge.
+- One lamp lights the whole page, from the upper left, so every shadow falls to the lower right. In the pictures the shadows are path-traced. Those of the objects in Projects are calculated while the objects turn (`src/fx/flip.js`), and those of the badges and medals while they swing (`src/fx/wall.js`).
 - Each picture of the bench exists twice: as a photograph, and as a model sees it. The liquid decides which one a pixel shows.
 - The names in the model's view are written by the page (`src/sections/labels.js`), so they are sharp on every screen and never cut off.
 - The objects in Research are pictures that come apart cell by cell.
@@ -97,5 +98,5 @@ The site shows these on `credits.html`, which is linked at the end of the page. 
 - **Monastery:** [photograph by Sergei Prokudin-Gorskii](https://commons.wikimedia.org/wiki/File:Prokudin-Gorskii_Saint_Nil_Stolbenskii_Monastery_03973.jpg), public domain. The faded half was made for this page.
 - **Skies, surfaces and some objects:** [Poly Haven](https://polyhaven.com), CC0: Photo Studio Loft Hall, The Sky Is On Fire, Shanghai Bund, Rathaus, Plastered Wall, Industrial Microscope, Magnifying Glass 01, Stationery Supplies, Modular Electricity Poles.
 - **Text:** [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), SIL Open Font License (`assets/fonts/OFL-Schibsted-Grotesk.txt`).
-- **Lettering on the battery cells and the license plate:** Plate 65, drawn for this page by `tools/make-font.py`.
+- **Lettering on the batteries and the license plate in the pictures:** Plate 65 (`assets/fonts/plate65.woff2` and `plate65-narrow.woff2`), drawn for this page by `tools/make-font.py`.
 - [three.js](https://threejs.org), MIT license.

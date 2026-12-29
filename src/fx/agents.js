@@ -89,6 +89,14 @@ class Agent {
     this.tag.style.transform = `translate(${dx}px, ${dy}px)`;
   }
 
+  /** For a pointer that hops from word to word: its name stays below it (above it at the lower edge of the screen) and gives way to the right edge. */
+  ride(x, y) {
+    const dx = Math.min(0, innerWidth - 27 - this.wide - x), dy = y + 58 > innerHeight ? -50 : Math.min(8, -dx * 0.3);
+    this.tag.style.transition = 'none';
+    this.tag.style.transform = `translate(${dx}px, ${dy}px)`;
+    this.put(x, y);
+  }
+
   /** Moves the way a hand does: along a slight arc, fast in the middle, with `during` called on the way. */
   go(x, y, ms, during) {
     const x0 = this.x, y0 = this.y, dx = x - x0, dy = y - y0, l = Math.hypot(dx, dy) || 1;
@@ -389,18 +397,20 @@ export function gather(role) {
 }
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/** Text for the sheet. A word with a hyphen is not cut there, and a year stays with its month. */
+const set = (s) => esc(s).replace(/\S*[\p{L}\d][-/][\p{L}\d]\S*/gu, (w) => (w.length > 24 ? w : `<span class="nowrap">${w}</span>`)).replace(/([a-z]) (?=20\d\d\b)/g, '$1&nbsp;');
 
 function sheetHTML(b) {
   const name = clean(document.querySelector('.nav-name').textContent);
-  const line = (w) => `<li><b>${esc(w.title)}${w.place ? `, ${esc(w.place.split(',')[0])}` : ''}</b>${w.lines.map((t, i) => `<span class="t">${esc(t)}${!i && w.figures.length ? ` ${esc(w.figures.join(', '))}.` : ''}</span>`).join(' ')} <a class="src" href="#${w.id}">from ${esc(w.source)}</a></li>`;
+  const line = (w) => `<li><b>${esc(w.title)}${w.place ? `, ${esc(w.place.split(',')[0])}` : ''}</b>${w.lines.map((t, i) => `<span class="t">${set(t)}${!i && w.figures.length ? ` ${set(w.figures.join(', '))}.` : ''}</span>`).join(' ')} <a class="src" href="#${w.id}">from ${esc(w.source)}</a></li>`;
   return `
     <div class="block"><h3>${esc(name)}</h3>
       <p class="sheet-role">${esc(b.title)}</p>
-      <p class="sheet-links"><a href="mailto:manognya.l2003@gmail.com">manognya.l2003@gmail.com</a>, Dearborn, Michigan</p></div>
+      <p class="sheet-links"><a href="mailto:manognya.l2003@gmail.com">manognya.l2003@gmail.com</a>, <span class="nowrap">Dearborn, Michigan</span></p></div>
     <div class="block"><h4>Relevant work</h4><ul>${b.work.map(line).join('')}</ul></div>
-    ${b.papers.length ? `<div class="block"><h4>Papers</h4><ul>${b.papers.map((p) => `<li><span class="t">${esc(p.title)}${/\?$/.test(p.title) ? '' : '.'} ${esc(p.note)}, ${esc(p.date)}.</span> <a class="src" href="${esc(p.href)}" target="_blank" rel="noopener" aria-describedby="new-tab">open</a></li>`).join('')}</ul></div>` : ''}
-    <div class="block"><h4>Tools</h4><p class="t">${esc(b.skills.join(', '))}</p></div>
-    <div class="block"><h4>Education</h4><p class="t">Master of Science in Artificial Intelligence, University of Michigan-Dearborn, December 2026, GPA 3.9/4. Bachelor of Engineering in AI and Machine Learning, Bangalore Institute of Technology, May 2024, GPA 3.6/4.</p></div>`;
+    ${b.papers.length ? `<div class="block"><h4>Papers</h4><ul>${b.papers.map((p) => `<li><span class="t">${set(p.title)}${/\?$/.test(p.title) ? '' : '.'} ${set(`${p.note}, ${p.date}`)}.</span> <a class="src" href="${esc(p.href)}" target="_blank" rel="noopener" aria-describedby="new-tab">open</a></li>`).join('')}</ul></div>` : ''}
+    <div class="block"><h4>Skills</h4><p class="t">${b.skills.map((s) => esc(s).replace(/ /g, '&nbsp;')).join(', ')}</p></div>
+    <div class="block"><h4>Education</h4><p class="t">${set('Master of Science in Artificial Intelligence, University of Michigan-Dearborn, December 2026, GPA 3.9/4. Bachelor of Engineering in AI and Machine Learning, Bangalore Institute of Technology, May 2024, GPA 3.6/4.')}</p></div>`;
 }
 
 /** The address of this page, for text that leaves it. On a computer at home that is the published one. */
@@ -469,8 +479,9 @@ export class BriefDesk {
 
     const s = sheet.getBoundingClientRect();
     const reader = crew.agent('Reader', '#1157de').put(s.left - 60, s.top + 40);
-    const setter = crew.agent('Setter', '#e51c17').put(s.right + 40, s.top + 120);
-    const checker = crew.agent('Checker', '#0a7a55').put(s.right + 60, s.top + 320);
+    const beside = (x) => (s.right + x + 120 > innerWidth ? innerWidth + 30 : s.right + x);           // or off the screen, where there is no room for the name
+    const setter = crew.agent('Setter', '#e51c17').put(beside(40), s.top + 120);
+    const checker = crew.agent('Checker', '#0a7a55').put(beside(60), s.top + 320);
     const inView = (r) => r.bottom > 0 && r.top < innerHeight;
     try {
       const ruled = (async () => {
@@ -488,9 +499,8 @@ export class BriefDesk {
           for (let i = 0; i < list.length; i += 2) {
             const w = list[Math.min(i + 1, list.length - 1)];
             if (!crew.rush) {
-              const r = w.getBoundingClientRect(), at = [Math.min(r.right + 4, innerWidth - 12), Math.min(r.bottom - 5, innerHeight - 12)];
-              setter.aim(...at);
-              setter.put(...at);
+              const r = w.getBoundingClientRect();
+              setter.ride(Math.min(r.right + 4, innerWidth - 12), Math.min(r.bottom - 5, innerHeight - 12));
             }
             list[i].classList.add('is-set');
             w.classList.add('is-set');

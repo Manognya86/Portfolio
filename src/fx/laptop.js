@@ -103,14 +103,38 @@ export class Laptop {
     this.show(this.on);
   }
 
+  /**
+   * Types one line, and says whether it got to its end. Text and caret are set in one and the same frame: so the caret
+   * stands behind the last letter also on a computer that is busy, where the letters come later.
+   */
+  type(code, rows, round) {
+    const all = rows.reduce((n, r) => n + r.letters, 0), start = performance.now();
+    this.typed = code;
+    return new Promise((done) => {
+      const step = () => {
+        if (round !== this.round) return done(false);
+        let n = Math.floor((performance.now() - start) / PACE), k = 0;
+        if (n >= all) { n = all; code.style.clipPath = ''; }
+        while (k < rows.length - 1 && n >= rows[k].letters) n -= rows[k++].letters;
+        const r = rows[k], x = r.left + ((r.right - r.left) * n) / r.letters, over = k < rows.length - 1 || n < r.letters;
+        // What stands above this row can be seen in full, and this row as far as the caret has got.
+        if (over) code.style.clipPath = `polygon(-9px -9px, 999px -9px, 999px ${r.top}px, ${x}px ${r.top}px, ${x}px ${r.end}px, -9px ${r.end}px)`;
+        Object.assign(this.caret.style, { left: `${x}px`, top: `${r.top}px` });
+        if (over) requestAnimationFrame(step); else done(true);
+      };
+      step();
+    });
+  }
+
   /** Every change as it is in the end. */
   finish() {
     this.caret.remove();
+    if (this.typed) this.typed.style.clipPath = '';
     this.el.classList.remove('is-typing', 'is-merging');
     for (const { box, pre, state, lines } of this.changes) {
       box.classList.remove('is-open');
       state.textContent = 'Merged';
-      for (const { el } of lines) { el.classList.remove('is-due', 'is-old'); el.getAnimations({ subtree: true }).forEach((a) => a.cancel()); }
+      for (const { el } of lines) el.classList.remove('is-due', 'is-old');
       pre.scrollTo({ top: 0, behavior: 'instant' });
     }
   }
@@ -137,22 +161,9 @@ export class Laptop {
       el.classList.remove('is-due');
       const next = el.nextElementSibling;
       this.follow(pre, next?.matches('.row:not(.is-due)') ? next : el);
-      const line = el.lastChild, rows = rowsOf(line.firstChild), all = rows.reduce((n, r) => n + r.letters, 0), uncover = [], move = [];
-      let n = 0;
-      for (const r of rows) {
-        // What stands above this row can be seen in full, and this row as far as the caret has got.
-        const shape = (x) => `polygon(-9px -9px, 999px -9px, 999px ${r.top}px, ${x}px ${r.top}px, ${x}px ${r.end}px, -9px ${r.end}px)`, easing = `steps(${r.letters})`;
-        uncover.push({ clipPath: shape(r.left), offset: n / all, easing });
-        move.push({ left: `${r.left}px`, top: `${r.top}px`, offset: n / all, easing });
-        n += r.letters;
-        uncover.push({ clipPath: shape(r.right), offset: n / all });
-        move.push({ left: `${r.right}px`, top: `${r.top}px`, offset: n / all });
-      }
+      const line = el.lastChild, rows = rowsOf(line.firstChild);
       line.append(this.caret);
-      const typed = line.firstChild.animate(uncover, all * PACE);
-      this.caret.animate(move, { duration: all * PACE, fill: 'forwards' });
-      await typed.finished.catch(() => {});                               // not a timer: on a slow computer the letters come later
-      if (round !== this.round || !await wait(70)) return;
+      if (!await this.type(line.firstChild, rows, round) || !await wait(70)) return;
     }
     if (!await wait(750)) return;
     this.caret.remove();

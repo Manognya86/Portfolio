@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="A dark workbench from above with a radar module, a license plate that reads MANOGNYA, batteries, an X-ray, a stethoscope, a loan form and a tablet.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=7acd400d">
+<link rel="stylesheet" href="css/site.css?v=a2aa59d4">
 <script>
 // Decide before the first paint whether this visit starts with the build: once per
 // session, never with reduced motion, never when the link points at a section. If the
@@ -79,6 +79,7 @@
     <a href="#certifications">Certifications</a>
     <a href="#skills">Skills</a>
     <a href="#papers">Papers</a>
+    <a class="nav-wide" href="#leadership">Leadership</a>
     <a href="#contact">Contact</a>
     <a class="nav-resume" href="assets/Manognya-Lokesh-Reddy-Resume.pdf" target="_blank" rel="noopener">Resume</a>
   </nav>
@@ -110,7 +111,7 @@
         <img class="field-photo" src="assets/bench/vehicles-wide.webp" width="2400" height="1350" loading="lazy" decoding="async" alt="A radar module, a camera, two ultrasonic sensors and a caliper in front of a license plate that reads MANOGNYA">
         <h2>Vehicles</h2>
         <p>At MAGNA Electronics I fused radar, camera and ultrasonic data into one view from above. In the lab I measure distance from the lettering on a license plate.</p>
-        <ul class="go"><li><a href="#magna">Internship at MAGNA</a></li><li><a href="#ranging">License plate research</a></li></ul>
+        <ul class="go"><li><a href="#magna">Internship at MAGNA</a></li><li><a href="#ranging">License plates</a></li></ul>
       </li>
       <li class="field" id="energy">
         <img class="field-photo" src="assets/bench/energy-wide.webp" width="2400" height="1350" loading="lazy" decoding="async" alt="A computer module under a copper cold plate with a blue and a red hose, and batteries of three sizes in front of it">
@@ -121,20 +122,20 @@
       <li class="field" id="health">
         <img class="field-photo" src="assets/bench/health-wide.webp" width="2400" height="1350" loading="lazy" decoding="async" alt="A microscope with a blood smear on its stage, and an X-ray of a hand on a light panel">
         <h2>Health care</h2>
-        <p>TrustFlux trains one model across hospitals while the patient records stay where they are. I have also worked on fractures in <span class="nowrap">X-rays</span> and on classifying white blood cells.</p>
+        <p>TrustFlux trains one model across hospitals while the patient records stay where they are. I&nbsp;have also worked on fractures in <span class="nowrap">X-rays</span> and on classifying white blood cells.</p>
         <ul class="go"><li><a href="#trustflux">TrustFlux</a></li><li><a href="#bone-fractures">Bone fracture detection</a></li><li><a href="#paper-cells">Paper on white blood cells</a></li></ul>
       </li>
       <li class="field" id="finance">
         <img class="field-photo" src="assets/bench/finance-wide.webp" width="2400" height="1350" loading="lazy" decoding="async" alt="A loan form on a clipboard, read through a magnifying glass, with a pen beside it">
-        <h2>Finance and documents</h2>
+        <h2>Finance</h2>
         <p>At Donyati I digitized a bank&rsquo;s documents at 97% accuracy and forecast financial data with 15% less error. Docu Detective.AI answers questions about long PDFs.</p>
-        <ul class="go"><li><a href="#donyati">Work at Donyati</a></li><li><a href="#docu-detective">Docu Detective.AI</a></li></ul>
+        <ul class="go"><li><a href="#donyati">Internship at Donyati</a></li><li><a href="#docu-detective">Docu Detective.AI</a></li></ul>
       </li>
       <li class="field" id="security">
         <img class="field-photo" src="assets/bench/security-wide.webp" width="2400" height="1350" loading="lazy" decoding="async" alt="A tablet running SentraAI, a table of survey records with the names blacked out, and a newspaper">
-        <h2>Security and trust</h2>
+        <h2>Security</h2>
         <p>SentraAI checks prompts for injection attacks before they reach a language model. I have also worked on differential privacy and fake news detection, and published a paper on bias in AI.</p>
-        <ul class="go"><li><a href="#sentra">SentraAI</a></li><li><a href="#privacy">Differential privacy</a></li><li><a href="#fake-news">Fake news detection</a></li><li><a href="#paper-bias">Paper on bias in AI</a></li></ul>
+        <ul class="go"><li><a href="#sentra">SentraAI</a></li><li><a href="#privacy">Differential privacy</a></li><li><a href="#fake-news">Multimodal fake news detection</a></li><li><a href="#paper-bias">Paper on bias in AI</a></li></ul>
       </li>
     </ol>
     <div class="field-nav gl-only" role="group" aria-label="Fields">
@@ -156,7 +157,7 @@
   <div class="track"><div class="research-stage">
     <div class="stops">
       <article class="stop is-on" id="batteries" data-brief="ml:2 research:2 llm:4 data:4">
-        <img class="stop-photo" src="assets/studio/still-cells.webp" width="1200" height="804" loading="lazy" decoding="async" alt="Five batteries on the bench: a green 18650, a yellow 26650, a blue 21700 and two coin cells">
+        <img class="stop-photo" src="assets/studio/still-cells.webp" width="1200" height="767" loading="lazy" decoding="async" alt="Five batteries on the bench: a green 18650, a yellow 26650, a blue 21700 and two coin cells">
         <h3>Batteries, identified from a photo</h3>
         <p data-line>A photo goes in; the battery&rsquo;s model, chemistry and composition come out, with hazards flagged from its Safety Data Sheet. Matching runs on SigLIP and DINOv2 embeddings, trained on 18,000 images.</p>
         <dl class="figures">
@@ -165,7 +166,7 @@
         </dl>
       </article>
       <article class="stop" id="ranging" data-brief="perception:2 research:1 data:5">
-        <img class="stop-photo" src="assets/studio/still-car.webp" width="1200" height="611" loading="lazy" decoding="async" alt="A dark blue sports car on the bench">
+        <img class="stop-photo" src="assets/studio/still-car.webp" width="1200" height="584" loading="lazy" decoding="async" alt="A dark blue sports car on the bench">
         <h3>Distance from a license plate</h3>
         <p data-line>A low-cost way for driver assistance to measure distance with one camera, using the plate on the car ahead as the ruler. The Python and OpenCV pipeline finds the plate, reads it, classifies it with MobileNetV3 and steadies the estimate with a Kalman filter.</p>
         <dl class="figures">
@@ -176,9 +177,9 @@
         <p class="aside">We tested it in overcast light, dusk, night, rain and glare. <a href="#papers">Read the papers</a></p>
       </article>
       <article class="stop" id="cooling" data-brief="research:3">
-        <img class="stop-photo" src="assets/studio/still-tray.webp" width="1200" height="833" loading="lazy" decoding="async" alt="An open server tray with four processors under cold plates, joined by blue and red coolant hoses">
+        <img class="stop-photo" src="assets/studio/still-tray.webp" width="1200" height="819" loading="lazy" decoding="async" alt="An open server tray with two CPUs and four GPUs under cold plates, joined by blue and red coolant hoses">
         <h3>Liquid cooling for AI data centers</h3>
-        <p data-line>A model of direct liquid cooling for an AI data center, in Modelica and Dymola. I replicated published designs, including NERSC, LRZ and RIKEN&rsquo;s Fugaku, to compare yearly energy overhead (PUE) and water use across climates.</p>
+        <p data-line>A model of direct liquid cooling for an AI data center, in Modelica and Dymola. I&nbsp;replicated published designs, including NERSC, LRZ and RIKEN&rsquo;s Fugaku, to compare yearly energy overhead (PUE) and water use across climates.</p>
         <dl class="figures">
           <div><dt>facility modeled</dt><dd>200 <span>kW</span></dd></div>
           <div><dt>published designs replicated</dt><dd>20</dd></div>
@@ -188,7 +189,7 @@
     <div class="stop-nav gl-only" role="group" aria-label="Research projects">
       <button type="button">Batteries</button>
       <button type="button">License plates</button>
-      <button type="button">Cooling</button>
+      <button type="button"><span>Liquid </span>cooling</button>
     </div>
   </div></div>
 </section>
@@ -206,17 +207,17 @@
         <ul>
           <li data-brief="perception:1 ml:1">Built a PyTorch radar backbone with sparse 4D CNNs that gives a <span class="nowrap">camera-only</span> <span class="nowrap">bird&rsquo;s-eye-view</span> system range and velocity.</li>
           <li data-brief="perception:3">It detects objects in 3D from radar point clouds, across five sensors and three vehicle platforms.</li>
-          <li data-brief="perception:4 ml:5">Designed camera, radar and ultrasonic fusion with attention-based and gated stages, so new sensors can be added without full retraining.</li>
-          <li data-brief="perception:5">Applied transfer learning on production radar, and built a CARLA simulation pipeline for calibration, coordinate transforms and time sync.</li>
+          <li data-brief="perception:4 ml:5">Designed camera, radar and ultrasonic fusion with <span class="nowrap">attention-based</span> and gated stages, so new sensors can be added without full retraining.</li>
+          <li data-brief="perception:5">Applied transfer learning on production radar, and built a CARLA simulation pipeline for calibration, coordinate transforms and time synchronization.</li>
         </ul>
       </li>
       <li class="exp" id="dearborn" data-year="2025">
         <p class="when">January 2025 to December 2026</p>
-        <h3>Master of Science, Artificial Intelligence</h3>
+        <h3>Master of Science in Artificial Intelligence</h3>
         <p class="where">University of <span class="nowrap">Michigan-Dearborn</span>, <span class="nowrap">GPA 3.9/4</span></p>
         <ul>
           <li>Graduate Research Assistant since February 2026, advised by Dr.&nbsp;Zheng Liu. That work is in <a href="#research">Research</a>.</li>
-          <li data-brief="research:6">Teaching Assistant for CIS&nbsp;435 Web Technology since August 2026, with Prof.&nbsp;John Baugh: labs, office hours and grading for HTML, CSS, JavaScript and server-side work.</li>
+          <li data-brief="research:6">Teaching Assistant for CIS&nbsp;435 Web Technology since August 2026, with Prof.&nbsp;John Baugh: labs, office hours and grading for HTML, CSS, JavaScript and <span class="nowrap">server-side</span> work.</li>
         </ul>
       </li>
       <li class="exp" id="donyati" data-year="2023">
@@ -231,7 +232,7 @@
       </li>
       <li class="exp" id="bit" data-year="2020">
         <p class="when">November 2020 to May 2024</p>
-        <h3>Bachelor of Engineering, AI and Machine Learning</h3>
+        <h3>Bachelor of Engineering in AI and Machine Learning</h3>
         <p class="where">Bangalore Institute of Technology (VTU), Bengaluru, <span class="nowrap">GPA 3.6/4</span></p>
         <ul>
           <li data-brief="health:3">Machine learning intern at Prinston Smart Engineer, Bengaluru, in September 2023: cancer cell prediction with <span class="nowrap">scikit-learn</span> and XGBoost, explained with SHAP and LIME.</li>
@@ -316,7 +317,7 @@
                 <ul>
                   <li>Language models read the text and a vision transformer checks the images.</li>
                   <li>A graph neural network follows how the post is shared; user metadata adds who shared it.</li>
-                  <li>All of it is fused, then compared with single-input baselines.</li>
+                  <li>All of it is fused, then compared with <span class="nowrap">single-input</span> baselines.</li>
                 </ul>
                 <p class="stack">PyTorch, Hugging Face</p>
               </div></div>
@@ -376,7 +377,7 @@
       <article class="project" id="hi-res" data-thing="monastery" data-brief="perception:6">
         <div class="project-text">
           <div class="project-name"><h3>AEGAN + SRGAN image synthesis</h3> <p class="when">January to May 2025</p></div>
-          <p><span data-line>Colorizes and upscales historical and low-resolution images.</span> <span class="about-picture">This print shows the idea; the model did not make it.</span></p>
+          <p><span data-line>Colorizes and upscales historical and <span class="nowrap">low-resolution</span> images.</span> <span class="about-picture">This print shows the idea; the model did not make it.</span></p>
           <p class="project-links"><a href="https://github.com/Manognya86/Manognya86-AE-GAN-SRGAN-for-Hi-Res-Image-Synthesis-PyTorch" target="_blank" rel="noopener" aria-label="Code for AEGAN + SRGAN image synthesis">Code</a> <a href="watch/aegan-srgan/" target="_blank" rel="noopener" aria-label="Video of AEGAN + SRGAN image synthesis">Video</a></p>
         </div>
         <div class="turn-stage">
@@ -388,7 +389,7 @@
                 <ul>
                   <li>37% better FID score and 60% faster inference than traditional GANs.</li>
                   <li>Gradient penalty and mixed precision keep training stable, at 89% GPU utilization.</li>
-                  <li>Served through JWT-secured REST APIs. Docker halved the setup time.</li>
+                  <li>Served through <span class="nowrap">JWT-secured</span> REST APIs. Docker halved the setup time.</li>
                 </ul>
                 <p class="stack">PyTorch, Docker</p>
               </div></div>
@@ -639,7 +640,7 @@
   </div>
   <div class="tank gl-only" aria-hidden="true"></div>
   <div class="tank-bar gl-only">
-    <button class="shake" type="button">Shake the tray</button>
+    <button class="shake" type="button">Shake the batteries</button>
   </div>
 </section>
 
@@ -652,21 +653,21 @@
       <li data-paper="perception research data" data-page="ranging">
         <span class="when">July 2026</span>
         <div><a href="https://arxiv.org/abs/2607.00319" target="_blank" rel="noopener">Calibrated Multichannel Monocular Ranging From Standardized License Plates With <span class="nowrap">Metrology-Exact</span> Validation</a>
-        <p>arXiv:2607.00319, first posted as <cite>Typography-Based Monocular Distance Estimation for Advanced Driver-Assistance Systems</cite></p></div>
+        <p>arXiv:2607.00319, first posted as <cite><span class="nowrap">Typography-Based</span> Monocular Distance Estimation for Advanced <span class="nowrap">Driver-Assistance</span> Systems</cite></p></div>
       </li>
       <li data-paper="perception research ml" data-page="physics">
         <span class="when">June 2026</span>
-        <div><a href="https://arxiv.org/abs/2604.12239" target="_blank" rel="noopener">Physics-Grounded Monocular Vehicle Distance Estimation Using Standardized License Plate Typography</a>
-        <p>ASME DRIVN2026-191429, arXiv:2604.12239</p></div>
+        <div><a href="https://arxiv.org/abs/2604.12239" target="_blank" rel="noopener"><span class="nowrap">Physics-Grounded</span> Monocular Vehicle Distance Estimation Using Standardized License Plate Typography</a>
+        <p>ASME <span class="nowrap">DRIVN2026-191429</span>, arXiv:2604.12239</p></div>
       </li>
       <li data-paper="perception research" data-page="typography">
         <span class="when">March 2026</span>
-        <div><a href="https://arxiv.org/abs/2603.22781" target="_blank" rel="noopener">Typography-Based Monocular Distance Estimation Framework for Vehicle Safety Systems</a>
-        <p>ASME IDETC/CIE2026-195012, arXiv:2603.22781</p></div>
+        <div><a href="https://arxiv.org/abs/2603.22781" target="_blank" rel="noopener"><span class="nowrap">Typography-Based</span> Monocular Distance Estimation Framework for Vehicle Safety Systems</a>
+        <p>ASME <span class="nowrap">IDETC/CIE2026-195012</span>, arXiv:2603.22781</p></div>
       </li>
       <li id="paper-cells" data-paper="health ml data" data-page="cells">
         <span class="when">May 2025</span>
-        <div><a href="https://www.ijaresm.com/automated-white-blood-cell-subtype-classification-a-robust-deep-learning-approach-for-precision-diagnostics" target="_blank" rel="noopener">Automated White Blood Cell Subtype Classification: A Robust Deep Learning Approach for Precision Diagnostics</a>
+        <div><a href="https://www.ijaresm.com/automated-white-blood-cell-subtype-classification-a-robust-deep-learning-approach-for-precision-diagnostics" target="_blank" rel="noopener">Automated White Blood Cell Subtype Classification: A&nbsp;Robust Deep Learning Approach for Precision Diagnostics</a>
         <p>IJARESM, volume 13, issue 5</p></div>
       </li>
       <li id="paper-bias" data-paper="llm health" data-page="bias">
@@ -676,7 +677,7 @@
       </li>
       <li data-paper="llm" data-page="docu">
         <span class="when">April 2024</span>
-        <div><a href="https://irjiet.com/Volume-8/Issue-4-April-2024/Docu-Detective-AI-A-Pdf-Referencing-Chatbot/2226" target="_blank" rel="noopener">Docu Detective.AI: A PDF Referencing Chatbot</a>
+        <div><a href="https://irjiet.com/Volume-8/Issue-4-April-2024/Docu-Detective-AI-A-Pdf-Referencing-Chatbot/2226" target="_blank" rel="noopener">Docu Detective.AI: A&nbsp;PDF Referencing Chatbot</a>
         <p>IRJIET, volume 8, issue 4</p></div>
       </li>
     </ol>
@@ -684,27 +685,27 @@
   </div>
 </section>
 
-<section class="more" id="more" aria-labelledby="more-title">
+<section class="more" id="leadership" aria-labelledby="leadership-title">
   <div class="wrap">
-    <h2 id="more-title">Leadership</h2>
+    <h2 id="leadership-title">Leadership</h2>
     <!-- What hangs on the wall above each text is drawn by src/fx/wall.js; the words on the badges come from here. -->
     <ol class="hung">
       <li><span class="hang" data-hang="badge" data-ink="#1157de" aria-hidden="true"></span>
         <div><span class="when">August 2025 to <span>December 2026</span></span>
-        <b>Treasurer, <span>Student Activities Board</span></b>
+        <b>Treasurer<i>, </i><span>Student Activities Board</span></b>
         <p>University of <span class="nowrap">Michigan-Dearborn</span>. Event budgets, records and sponsorship.</p></div></li>
       <li><span class="hang" data-hang="badge" data-ink="#0a7a55" aria-hidden="true"></span>
         <div><span class="when">July 2025 to <span>December 2026</span></span>
-        <b>Mentor, <span>Wolverine Mentor Collective</span></b>
+        <b>Mentor<i>, </i><span>Wolverine Mentor Collective</span></b>
         <p>University of <span class="nowrap">Michigan-Dearborn</span>. Guidance for students on academic and professional challenges.</p></div></li>
       <li><span class="hang" data-hang="badge" data-ink="#d91a15" aria-hidden="true"></span>
         <div><span class="when">June 2023 to <span>June 2024</span></span>
-        <b>Treasurer, <span>Google Developer Student Club</span></b>
+        <b>Treasurer<i>, </i><span>Google Developer Student Club</span></b>
         <p>Bengaluru. Budgets for 10+ events and 5+ corporate sponsorships. Social campaigns raised participation by 20%.</p></div></li>
       <li><span class="hang" data-hang="badge" data-ink="#6a49e6" aria-hidden="true"></span>
         <div><span class="when">June 2022 to <span>June 2023</span></span>
-        <b>Secretary, <span>Rotaract Club</span></b>
-        <p>Bangalore Institute of Technology. A team of 30 with 100+ volunteers, and 25+ service events. Outreach raised engagement by 30%.</p></div></li>
+        <b>Secretary<i>, </i><span>Rotaract Club</span></b>
+        <p>Bangalore Institute of Technology. A&nbsp;team of&nbsp;30 with 100+ volunteers, and 25+ service events. Outreach raised engagement by 30%.</p></div></li>
     </ol>
     <h3>Away from the desk</h3>
     <ul class="hung hung-away">
@@ -729,11 +730,11 @@
       <p>Pick a role. Three agents read this page, set the relevant work on one sheet and link each claim to its source. They are scripts in your browser: no model is called and nothing leaves this page.</p>
       <div class="roles" role="group" aria-label="Role">
         <button type="button" data-role="perception">Perception and ADAS</button>
-        <button type="button" data-role="ml">Machine learning engineer</button>
-        <button type="button" data-role="llm">LLM and retrieval</button>
-        <button type="button" data-role="health">Health care AI</button>
         <button type="button" data-role="research">Research</button>
+        <button type="button" data-role="ml">Machine learning</button>
         <button type="button" data-role="data">Data science</button>
+        <button type="button" data-role="llm">LLMs and retrieval</button>
+        <button type="button" data-role="health">Health care AI</button>
       </div>
       <p class="unseen" role="status"></p><!-- for screen readers: says when the brief is ready -->
       <div class="brief-tools" hidden>
@@ -758,7 +759,7 @@
         <li><a class="btn" href="https://huggingface.co/Manognya86" target="_blank" rel="noopener">Hugging Face</a></li>
       </ul>
       <p><a href="about.html">More about me</a></p>
-      <p>Dearborn, Michigan.</p>
+      <p>Dearborn, Michigan</p>
     </div>
     <div class="calling" data-thing="card">
       <div class="evening"></div>
@@ -790,6 +791,6 @@
 
 <p id="new-tab" hidden>Opens in a new tab</p>
 <div id="crew" aria-hidden="true"></div>
-<script src="js/site.js?v=d21ece5a" onerror="document.documentElement.classList.remove('js', 'gl', 'will-build')"></script>
+<script src="js/site.js?v=4333487e" onerror="document.documentElement.classList.remove('js', 'gl', 'will-build')"></script>
 </body>
 </html>

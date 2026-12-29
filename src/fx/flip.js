@@ -11,7 +11,7 @@
 //   touch     it turns over on its way up the screen; a tap turns it the other way
 //   keyboard  it turns over when something in it has the focus; Escape turns it back
 //   drag      sideways, to spin it by hand; let go with speed and it keeps spinning
-import { ColorManagement, LinearSRGBColorSpace, Matrix3, RepeatWrapping, Vector2, Vector3, WebGLRenderer } from 'three';
+import { ColorManagement, LinearSRGBColorSpace, Matrix3, RepeatWrapping, Vector2, Vector3, Vector4, WebGLRenderer } from 'three';
 import { Pass } from '../core/pass.js';
 import { photograph } from '../gl/cutout.js';
 import { COMMON } from '../gl/glsl.js';
@@ -46,7 +46,7 @@ void main() {
   vec2 uv = back ? vec2(1. - vUv.x, vUv.y) : vUv;             // the same place, seen from the front
   vec2 p = (vUv - .5) * uSize, m = (uv - .5) * uSize;         // in millimeters from the middle
   vec2 q = abs(p) - uSize * .5 + uRound;
-  float out_ = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - uRound, w = max(fwidth(out_), 1e-4), a = 1. - smoothstep(-w, 0., out_);
+  float out_ = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - uRound, w = max(fwidth(out_), 1e-4), a = 1. - smoothstep(-1.6, -.4, out_ / w);     // ends just inside the picture, so that a tilted edge has no steps
   if (a <= 0.) discard;
   vec3 ink = lin(texture2D(tFront, vec2(uv.x, 1. - uv.y)).rgb);
 
@@ -108,6 +108,48 @@ void main() {
   gl_FragColor = vec4(srgb(c) * a, a);
 }`;
 
+// The shadow on the bench, for the angle and the height the thing is at. The lamp is on the upper left and has a size: where
+// something touches the bench its shadow is crisp, and the higher it is lifted the wider and softer the edge gets. In a turn the
+// side that is up therefore has a softer shadow than the side that is down. Lengths are css pixels, y runs down.
+const SHADOW = /* glsl */ `
+precision highp float;
+${COMMON}
+uniform vec2 uView, uMid, uHalf, uLean;         // the picture; the middle of the thing in it; half its size; where one pixel across it lands
+uniform float uDown, uRound, uThick, uHigh, uRise, uCurl, uDark, uRoomy; uniform vec4 uCorner;
+varying vec2 vUv;
+const vec2 FALL = vec2(.62, .86);               // how far a shadow falls for each pixel of height
+// The part of a soft edge that is on this side of it.
+float side(float d, float s) {
+  float x = d / s * .70711, k = sign(x), a = abs(x), e = 1. + (.278393 + (.230389 + .078108 * a * a) * a) * a;
+  e *= e; return .5 + .5 * k * (1. - 1. / (e * e));
+}
+float soft(float z) { return .85 + .17 * max(z, 0.); }
+void main() {
+  vec2 q = vec2(vUv.x, 1. - vUv.y) * uView - uMid, p = q - uHigh * FALL;
+  // Paper that lies on a table touches it in the middle, and its corners stand up a little.
+  vec2 e = min(abs(p) / uHalf, 1.); e *= e * e;
+  float up = uCurl * e.x * e.y * (p.y > 0. ? (p.x > 0. ? uCorner.w : uCorner.z) : (p.x > 0. ? uCorner.y : uCorner.x)); p -= up * FALL;
+  float ax = uLean.x, ay = uLean.y, sweep = max(uThick * FALL.x * ax, 1e-3), wide = 3. * soft(uHigh + abs(uRise) * uHalf.x) / ax;
+  float from = clamp(p.x / ax - wide, -uHalf.x, uHalf.x + sweep), to = clamp(p.x / ax + wide, -uHalf.x, uHalf.x + sweep), bit = (to - from) / 14., key = 0.;
+  // Strip by strip across the thing: how much of the lamp each one hides.
+  for (int i = 0; i < 14; i++) {
+    float c = from + (float(i) + .5) * bit, z = uHigh + uRise * c + up, s = soft(z), g = (p.x - c * ax) / s;
+    float t0 = sat((c - uHalf.x) / sweep), t1 = uThick > 0. ? sat((c + uHalf.x) / sweep) : 1., r = uHalf.x - uRound;
+    float d0 = max(abs(c - t0 * sweep) - r, 0.), d1 = max(abs(c - t1 * sweep) - r, 0.);
+    float top = c * ay - uHalf.y * uDown + t0 * uThick * FALL.y + uRound - sqrt(max(uRound * uRound - d0 * d0, 0.));
+    float low = c * ay + uHalf.y * uDown + t1 * uThick * FALL.y - uRound + sqrt(max(uRound * uRound - d1 * d1, 0.));
+    key += exp(-.5 * g * g) / (s * 2.50663) * max(side(low - p.y, soft(z + t1 * uThick)) - side(top - p.y, soft(z + t0 * uThick)), 0.);
+  }
+  key *= ax * bit;
+  // The light of the room comes from everywhere: less of it gets close to the thing and under it.
+  vec2 o = q - (uHigh * .55 + uThick * .45 + 1.5) * FALL; float s = uRoomy + .30 * uHigh + .45 * uThick, w = uHalf.x * ax;
+  float room = (side(o.x + w, s) - side(o.x - w, s)) * (side(o.y - o.x * ay / ax * w * w / (w * w + 3. * s * s) + uHalf.y, s) - side(o.y - o.x * ay / ax * w * w / (w * w + 3. * s * s) - uHalf.y, s));
+  vec2 rim = min(vUv, 1. - vUv) * uView;
+  float a = 1. - (1. - .64 * sat(key)) * (1. - .46 * sat(room)); a *= uDark * smoothstep(0., 14., min(rim.x, rim.y));
+  a = sat(a + (hash12(gl_FragCoord.xy) - .5) / 200. * step(.002, a));
+  gl_FragColor = vec4(vec3(.016, .019, .027) * a, a);
+}`;
+
 /** The lamp over the bench, and the one on the desk in the evening. key: its light; fill: what comes back from the room;
     room: how much of the room is seen in whatever shines; hand: how strong the light of the pointer is. */
 const LIGHTS = {
@@ -115,7 +157,10 @@ const LIGHTS = {
   evening: { key: [1.0, 0.872, 0.725], fill: [0.056, 0.062, 0.08], room: [0.10, 0.09, 0.088], hand: 0.3 },
 };
 
-/** One WebGL context shared by every thing; results are copied into each face's own canvas. */
+/**
+ * One WebGL context shared by every thing. What takes time is handing a picture over to the canvas on the page, however small
+ * it is. So everything that moves in a frame is drawn side by side into one picture, and handed over at once.
+ */
 export class Painter {
   constructor() {
     ColorManagement.enabled = false;
@@ -123,18 +168,25 @@ export class Painter {
     r.outputColorSpace = LinearSRGBColorSpace;
     r.setClearColor(0x000000, 0);
     r.setPixelRatio(1);
+    r.autoClear = false;
     this.gl = r;
     this.w = this.h = 0;
+    this.drawn = [];              // [canvas, x, y]: what the picture holds so far, in rows from the bottom up
+    this.x = this.y = this.tall = 0;
     this.pass = new Pass(FRAG, {
       tFront: { value: null }, tHeight: { value: null }, tEnv: { value: null }, uRot: { value: new Matrix3() }, uSize: { value: new Vector2() }, uRound: { value: 1 }, uStuff: { value: 0 },
       uKey: { value: new Vector3() }, uFill: { value: new Vector3() }, uRoom: { value: new Vector3() }, uHand: { value: new Vector3(0, 0, 2) },
       uBack: { value: 0 }, uEye: { value: 5 }, uHandOn: { value: 0 },
     }, { transparent: true, premultipliedAlpha: true });
+    this.under = new Pass(SHADOW, {
+      uView: { value: new Vector2(1, 1) }, uMid: { value: new Vector2() }, uHalf: { value: new Vector2() }, uLean: { value: new Vector2(1, 0) }, uDown: { value: 1 }, uRound: { value: 1 }, uThick: { value: 0 },
+      uHigh: { value: 1 }, uRise: { value: 0 }, uCurl: { value: 0 }, uCorner: { value: new Vector4() }, uDark: { value: 1 }, uRoomy: { value: 12 },
+    }, { transparent: true, premultipliedAlpha: true });
   }
 
   /** Fetches the room that everything reflects, and compiles the shader off the main thread. */
   async prepare() {
-    const [t] = await Promise.all([photograph('studio/env-loft.webp'), this.pass.compile(this.gl)]);
+    const [t] = await Promise.all([photograph('studio/env-loft.webp'), this.pass.compile(this.gl), this.under.compile(this.gl)]);
     t.wrapS = RepeatWrapping;
     this.pass.u.tEnv.value = t;
     return this;
@@ -165,17 +217,55 @@ export class Painter {
     const a = back ? yaw + Math.PI : yaw;
     const ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(-pitch), sp = Math.sin(-pitch);
     u.uRot.value.set(ca, 0, sa, sp * sa, cp, -sp * ca, -cp * sa, sp, cp * ca);
-    this.gl.setViewport(0, 0, w, h);
-    this.gl.clear();
-    this.pass.render(this.gl, null);
-    const g = canvas.getContext('2d');
-    g.clearRect(0, 0, w, h);
-    g.drawImage(this.gl.domElement, 0, this.gl.domElement.height - h, w, h, 0, 0, w, h);
+    this.draw(this.pass, canvas);
+  }
+
+  /** Draws with a shader what a canvas is to show. The canvas gets it with the next hand(). */
+  draw(pass, canvas) {
+    const { gl } = this, { width: w, height: h } = canvas;
+    if (this.x + w > this.w) { this.x = 0; this.y += this.tall; this.tall = 0; }
+    if (this.y + h > this.h) this.hand();
+    if (!this.drawn.length) gl.clear();
+    gl.setViewport(this.x, this.y, w, h);
+    pass.render(gl, null);
+    this.drawn.push([canvas, this.x, this.y]);
+    this.x += w;
+    this.tall = Math.max(this.tall, h);
+  }
+
+  /** Hands over what has been drawn. */
+  hand() {
+    for (const [canvas, x, y] of this.drawn) {
+      const { width: w, height: h } = canvas, g = canvas.getContext('2d');
+      g.clearRect(0, 0, w, h);
+      g.drawImage(this.gl.domElement, x, this.h - y - h, w, h, 0, 0, w, h);
+    }
+    this.drawn.length = this.x = this.y = this.tall = 0;
+  }
+
+  /** The shadow of a thing. high: css pixels between it and the bench. rise: how much higher each pixel further to its right is. */
+  shade(canvas, { mid, view, half, round, thick, curl, corner, roomy }, { across, down, high, rise, dark }) {
+    const u = this.under.u;
+    u.uView.value.set(...view);
+    u.uMid.value.set(...mid);
+    u.uHalf.value.set(...half);
+    u.uLean.value.set(...across);
+    u.uDown.value = down;
+    u.uRound.value = round;
+    u.uThick.value = thick;
+    u.uCurl.value = curl;
+    u.uCorner.value.set(...corner);
+    u.uRoomy.value = roomy;
+    u.uHigh.value = high;
+    u.uRise.value = rise;
+    u.uDark.value = dark;
+    this.draw(this.under, canvas);
   }
 }
 
 const TAU = Math.PI * 2;
 const near = (v, step) => Math.round(v / step) * step;
+const SHEETS = ['paper', 'photo', 'film', 'news'];      // thin enough to curl
 const COME = 110, GO = 220;          // ms of patience, so that crossing the table does not turn everything on the way
 
 class Thing {
@@ -187,7 +277,9 @@ class Thing {
     this.body = el.querySelector('.turn-body');
     this.front = el.querySelector('.turn-front');
     this.back = el.querySelector('.turn-back');
-    this.shadows = [15, 0].map((least) => { const i = document.createElement('i'); el.querySelector('.turn-shadow').append(i); return { i, least }; });      // the wide one and the tight one
+    this.shadow = document.createElement('canvas');
+    this.shadow.setAttribute('aria-hidden', 'true');
+    el.querySelector('.turn-shadow').append(this.shadow);
     this.zone = el.matches('.project') ? el : this.box;      // the text of a project belongs to it
     this.over = false;               // the pointer is on it
     this.near = false;               // without a mouse: far enough up the screen to be read
@@ -227,6 +319,7 @@ class Thing {
       if (!this.visible && !this.seen) {
         this.rect = this.box.getBoundingClientRect();
         for (const yaw of [-Math.PI, 0]) { this.yaw = yaw; this.draw(); }
+        this.table.painter.hand();
       }
       this.table.wake();
     } catch (e) { console.error(e); }              // the plain picture stays
@@ -355,13 +448,19 @@ class Thing {
     }
     this.edges.forEach((e, i) => {
       const k = n < 2 ? 0 : (i / (n - 1)) * 2 - 1, inset = this.spec.stuff === 'tablet' ? (1 - Math.sqrt(1 - 0.92 * k * k)) * deep * 0.42 : 0;
-      e.style.cssText = `inset:${inset.toFixed(2)}px;border-radius:${(round * px).toFixed(1)}px;transform:translateZ(${((k * (deep - 0.6)) / 2).toFixed(2)}px)`;
+      e.style.cssText = `inset:${(inset - 0.4).toFixed(2)}px;border-radius:${(round * px + 1).toFixed(1)}px;transform:translateZ(${((k * (deep - 0.6)) / 2).toFixed(2)}px)`;
     });
+    // Room for the shadow around it, also for the one it has in the middle of a turn.
+    const side = Math.ceil(50 + this.w * 0.10), low = Math.ceil(50 + this.w * 0.20), view = [this.w + 2 * side, this.h + 2 * low], sheet = SHEETS.includes(this.spec.stuff);
+    this.shadow.style.cssText = `left:${-side}px;top:${-low}px;width:${view[0]}px;height:${view[1]}px`;
+    this.cover = { mid: [side + this.w / 2, low + this.h / 2], view, half: [this.w / 2, this.h / 2], round: round * px, thick: deep, curl: sheet ? 1.5 + this.w * 0.011 : 0, corner: this.spec.corner ?? [0, 0.7, 0.45, 1], roomy: 7 + this.w * 0.012 };
+    this.casting = '';
+    this.fine = 0;
     // Never both sides in one plane, however thin it is: the browser could not tell which of them the pointer is on.
     const off = `translateZ(${Math.max(deep / 2, 0.6).toFixed(2)}px)`;
     this.front.style.transform = off;
     this.back.style.transform = `rotateY(180deg) ${off}`;
-    return [w, h];
+    return [Math.max(w + Math.ceil(view[0] / 2), view[0]), Math.max(2 * h, view[1])];      // room for two things that move, each with its shadow
   }
 
   /** Swing over from its back the first time it is seen, unless its back is what is wanted. */
@@ -374,21 +473,18 @@ class Thing {
     this.hold = true;
   }
 
-  /**
-   * The shadow of a flat thing: a rectangle `a` times as wide, slanted by `b`, blurred by `soft`. Blurring it anew in every
-   * frame would keep the graphics card busy, so a picture of a blurred edge (soft.webp, 5 blurs wide) is laid around it.
-   */
-  cast(a, b, x, y, soft) {
-    const wide = Math.abs(a) * this.w, q = (this.w * this.w) / 12;
-    for (const { i, least } of this.shadows) {
-      const v = Math.hypot(soft, least) ** 2, t = v / (q * a * a + v);         // t: how much of the slant is lost in the blur
-      const h = 5 * Math.sqrt(v), u = 5 * Math.sqrt(v + b * b * q * t);
-      i.style.inset = `0 ${((this.w - wide) / 2).toFixed(1)}px`;
-      i.style.borderImageWidth = `${u.toFixed(1)}px ${h.toFixed(1)}px`;
-      i.style.borderImageOutset = `${(u / 2).toFixed(1)}px ${(h / 2).toFixed(1)}px`;
-      i.style.transform = `matrix(1, ${((b * a * q) / (q * a * a + v)).toFixed(4)}, 0, 1, ${x.toFixed(1)}, ${y.toFixed(1)})`;
-      i.style.opacity = ((least ? 0.5 : 0.72) * (1 - this.lift * 0.45) * Math.tanh((2.12 * wide) / h)).toFixed(3);
-    }
+  /** Its shadow. Painted anew only when the thing has moved. */
+  cast(yaw) {
+    const { w, pitch, lift, table, shadow, cover } = this, s = Math.sin(yaw), key = [yaw, pitch, lift].map((v) => v.toFixed(4)).join();
+    if (key === this.casting) return;
+    this.casting = key;
+    // A shadow is soft. One dot for each css pixel is enough where the thing lies on the bench, and one for every second where it is lifted.
+    const fine = Math.abs(s) > 0.05 || lift > 0.1 ? 0.5 : 1;
+    if (fine !== this.fine) { this.fine = fine; shadow.width = Math.ceil(cover.view[0] * fine); shadow.height = Math.ceil(cover.view[1] * fine); }
+    // It turns about its middle. To clear the bench it has to be lifted the more, the steeper it stands.
+    const up = 0.30, high = 1.2 + lift * 26 + Math.abs(s) * up * w * 0.42, rise = -s * Math.cos(pitch) * up, ax = Math.cos(yaw) + rise * 0.62;
+    const k = ax < 0 ? -1 : 1;                   // seen from the back it is the same shape, the other way round
+    table.painter.shade(shadow, cover, { across: [Math.max(ax * k, 0.02), (rise * 0.86 + s * Math.sin(pitch)) * k], down: Math.cos(pitch), high, rise: rise * k, dark: 1 - 0.18 * lift });
   }
 
   update(dt) {
@@ -423,9 +519,7 @@ class Thing {
   draw() {
     const yaw = this.yaw + this.lean, { w, table } = this;
     this.body.style.transform = `translateZ(${(this.lift * 60).toFixed(2)}px) rotateX(${this.pitch.toFixed(5)}rad) rotateY(${yaw.toFixed(5)}rad)`;
-    // Light from the upper left. The higher a thing is lifted off the bench, the further and softer its shadow.
-    const sx = 0.62, sy = 0.86, off = 2 + this.deep * 0.8 + this.lift * 54, s = Math.sin(yaw);
-    this.cast(Math.cos(yaw) - s * sx * 0.5, -s * sy * 0.42, sx * off, sy * off, 1.6 + this.deep * 0.22 + 9 * this.lift);
+    this.cast(yaw);
     if (!this.tex) return;
     const r = this.rect;
     // The pointer (or, on a phone, the scroll position) carries a light across the bench.
@@ -532,5 +626,6 @@ export class Tabletop {
       if (t.update(dt)) this.awake = 0.5;
       t.draw();
     }
+    this.painter.hand();
   }
 }

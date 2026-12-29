@@ -2,9 +2,6 @@
    The page reads top to bottom without JavaScript. Rules under .gl add the scenes. */
 
 @font-face { font-family: "Schibsted Grotesk"; src: url("../assets/fonts/schibsted.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
-/* License plate lettering, for the names on the battery cells in Skills. */
-@font-face { font-family: "Plate 65"; src: url("../assets/fonts/plate65.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Plate 65 Narrow"; src: url("../assets/fonts/plate65-narrow.woff2") format("woff2"); font-display: swap; }
 
 :root {
   /* One ground under the whole page: the surface of the bench. Every scene comes out of it and sinks back into it. */
@@ -116,7 +113,7 @@ main, .foot { position: relative; z-index: 1; }
 .nav.is-away:not(:focus-within)::before { opacity: 0; }
 .nav.is-away { transform: translateY(-100%); }
 .nav:focus-within { transform: none; }
-.nav-name { font-weight: 700; font-size: 1.1875rem; line-height: 1; letter-spacing: -0.015em; text-decoration: none; white-space: nowrap; padding: 13px 0; }
+.nav-name { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 1.1875rem; line-height: 1; letter-spacing: -0.015em; text-decoration: none; white-space: nowrap; padding: 13px 0; }
 /* As long as the large one is on the screen, the small one is not needed. */
 .js .nav-name { transition: opacity .25s, visibility .25s; }
 .js .nav.is-first .nav-name { opacity: 0; visibility: hidden; }
@@ -125,7 +122,7 @@ main, .foot { position: relative; z-index: 1; }
 @media (hover: hover) {
   .nav-links a:hover, .nav-links a[aria-current] { text-decoration: underline; }
 }
-.nav-links .nav-resume { margin-left: 10px; padding: 8.5px 16px; border: 1.5px solid currentColor; border-radius: 8px; font-weight: 600; }
+.nav-links .nav-resume { margin-left: 10px; padding: 9px 16px; border: 1.5px solid currentColor; border-radius: 8px; font-weight: 600; }
 @media (hover: hover) {
   .nav-links .nav-resume:hover { text-decoration: none; background: #fff; border-color: #fff; color: var(--ink); }
 }
@@ -204,6 +201,7 @@ main, .foot { position: relative; z-index: 1; }
 @media (hover: hover) {
   .field-nav button:hover, .stop-nav button:hover, .year-nav button:hover { border-color: currentColor; }
 }
+.stop-nav button::first-letter { text-transform: uppercase; }
 .gl .field-nav { opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
 .gl .field-nav.is-on { opacity: 1; visibility: visible; }
 
@@ -237,7 +235,7 @@ main, .foot { position: relative; z-index: 1; }
 .stop { max-width: 31em; }
 .stop h3 { margin-bottom: 14px; }
 /* Three columns, also where there are only two figures: so the second one stands at the same place in every project. */
-.figures { display: grid; grid-template-columns: minmax(min-content, 1.16fr) repeat(2, minmax(min-content, 1fr)); gap: 12px clamp(12px, 2vw, 26px); margin-top: 24px; overflow-wrap: normal; }
+.figures { display: grid; width: 100%; grid-template-columns: minmax(min-content, 1.16fr) repeat(2, minmax(min-content, 1fr)); gap: 12px clamp(12px, 2vw, 26px); margin-top: 24px; overflow-wrap: normal; }
 .figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .figures div:nth-child(2):last-child { grid-column: 2 / -1; }
 .figures dd { font: 700 clamp(2rem, 1.02rem + 1.92vw, 2.75rem)/1 var(--body); letter-spacing: -0.035em; white-space: nowrap; }
@@ -265,7 +263,7 @@ html:not(.gl) .stop > .stop-photo { grid-column: 2; grid-row: 1 / span 5; align-
 /* Experience: the data hall ------------------------------------------------ */
 .experience { position: relative; z-index: 0; }
 html:not(.gl) :is(.experience, .skills)::before { content: ""; position: absolute; inset: 0; z-index: -1; }
-html:not(.gl) .experience::before { background: linear-gradient(var(--room), #14171d8c 150px, #14171dd9 min(40vw, 480px), var(--room) min(62vw, 760px)), url("../assets/studio/still-aisle.webp") 50% 0 / max(100%, 1024px) auto no-repeat; }
+html:not(.gl) .experience::before { background: linear-gradient(var(--room), #14171d8c 150px, #14171dd9 min(40vw, 480px), var(--room) min(62vw, 760px)), url("../assets/studio/still-aisle.webp") 50% 1px / max(100%, 1024px) auto no-repeat; }
 .exp-stops { max-width: 96rem; margin: 0 auto; padding: 0 var(--gutter) 100px; display: grid; gap: 60px; }
 .exp { max-width: 40em; }
 .exp .when { color: var(--s); margin-bottom: 6px; }
@@ -308,7 +306,7 @@ html:not(.gl) .experience::before { background: linear-gradient(var(--room), #14
   /* Text and switch on the left, the hall to the right of them, as in the other scenes. */
   .gl .exp-stage { --at: .7; }
   .gl .exp-stops { --drop: 0px; }
-  .gl .exp-stage, .gl .exp-head { background: linear-gradient(90deg, #14171df0, #14171de0 26%, #14171db8 42%, #14171d6b 55%, #14171d26 66%, var(--shade) 78%); }
+  .gl .exp-stage, .gl .exp-head { background: linear-gradient(90deg, #14171df0, #14171de0 26%, #14171db8 42%, #14171d94 52%, #14171d4d 60%, #14171d1f 68%, var(--shade) 78%); }
   .gl .exp { width: min(36em, 48vw); }
   .gl .exp::before, .gl .exp-head h2::before { display: none; }
   .gl .exp-year { top: 50%; transform: translate(-50%, -50%); font-size: clamp(4rem, min(14vh, 9vw), 9rem); }
@@ -316,7 +314,17 @@ html:not(.gl) .experience::before { background: linear-gradient(var(--room), #14
 
 /* Projects: things on the bench, each under a lamp ---------------------------- */
 .projects { position: relative; isolation: isolate; padding: var(--top) 0 var(--end); overflow-x: clip; }
+/* An even light over all of the bench, and over the wall behind it: only where there is light can a thing throw a shadow.
+   The lamp is on the upper left everywhere, so every shadow on the page falls to the lower right. */
+.table, .cert-wall, .hung-away, .brief .wrap { position: relative; }
+.table::before, .cert-wall::before, :is(html:not(.gl), .more.is-plain) .hung-away::before, .brief .wrap::before {
+  content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--after) - 7rem) calc(50% - max(50vw, 460px)) -9rem; pointer-events: none;
+  background: linear-gradient(90deg, #59616f1c, #59616f33 8%, #59616f66 22%, #59616f85 38%, #59616f8c 48%, #59616f80 60%, #59616f5c 78%, #59616f33 92%, #59616f1f);
+  -webkit-mask: linear-gradient(#0000, #0001 3rem, #0006 9rem, #000c 16rem, #000 22rem calc(100% - 22rem), #000c calc(100% - 16rem), #0006 calc(100% - 9rem), #0001 calc(100% - 3rem), #0000);
+  mask: linear-gradient(#0000, #0001 3rem, #0006 9rem, #000c 16rem, #000 22rem calc(100% - 22rem), #000c calc(100% - 16rem), #0006 calc(100% - 9rem), #0001 calc(100% - 3rem), #0000);
+}
 .is-live .project .turn-stage::before, .laptop::before, .framed::before { content: ""; position: absolute; z-index: -1; inset: -38% -24% -46% -30%; background: var(--lamp); pointer-events: none; }
+.is-live .project .turn-stage::before, .framed::before { opacity: .5; }
 .table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 7vw, 92px) clamp(32px, 5vw, 84px); margin-top: var(--after); }
 .turn-stage { position: relative; }
 .turn-box { position: relative; aspect-ratio: var(--w) / var(--h); container-type: inline-size; }
@@ -333,12 +341,12 @@ html:not(.gl) .experience::before { background: linear-gradient(var(--room), #14
 .is-live .turn-back { transform: rotateY(180deg); }
 .turn-body canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .is-lit .turn-front img { opacity: 0; }
-.turn-edge { position: absolute; background: #8f9297; }
-[data-thing="booklet"] .turn-edge { background: #d8d4ca; }
-[data-thing="card"] .turn-edge { background: #2a2620; }
-/* A picture of a blurred edge around nothing; src/fx/flip.js says how wide and how slanted. */
+.turn-edge { position: absolute; border: 1px solid #0000; background: #8f9297 padding-box; }      /* the clear border keeps a tilted edge smooth */
+[data-thing="booklet"] .turn-edge { background-color: #d8d4ca; }
+[data-thing="card"] .turn-edge { background-color: #2a2620; }
+/* The shadow: src/fx/flip.js paints it for the angle and the height the thing is at. */
 .is-live .turn-shadow { display: block; }
-.turn-shadow i { position: absolute; inset: 0; border: 0 solid; border-image: url("../assets/studio/soft.webp") 80 fill / 0 / 0 stretch; will-change: transform; }
+.turn-shadow canvas { position: absolute; pointer-events: none; }
 .turn-label { font-size: 1rem; line-height: 1.42; }
 .is-live .turn-label {
   position: absolute; inset: 8.5% 7.5% 8%; display: flex; flex-direction: column; justify-content: space-between; color: #1b1a18;
@@ -353,7 +361,7 @@ html:not(.gl) .experience::before { background: linear-gradient(var(--room), #14
 /* The first line on the back of the tablet ends before the camera. */
 .is-live [data-thing="sentra"] .turn-label li:first-child { padding-right: calc(16px + 5cqw); }
 /* A film has a paper label. The pages of the booklet carry one column each. */
-.is-live [data-thing="chest"] .turn-label, .is-live [data-thing="hand"] .turn-label { inset: 13% 11%; padding: 3.6cqw 4cqw; border-radius: 2px; background: #dddcd6; box-shadow: 0 1px 3px #0008; }
+.is-live [data-thing="chest"] .turn-label, .is-live [data-thing="hand"] .turn-label { inset: 13% 11%; padding: 3.6cqw 4cqw; border-radius: 2px; background: #dddcd6; box-shadow: 1px 1px 2px #0009, 3px 5px 9px -1px #0007; }
 .is-live [data-thing="booklet"] .turn-label { display: block; inset: 10% 6.5%; columns: 2; column-gap: 11cqw; }
 .is-live [data-thing="booklet"] .turn-label ul { display: contents; }
 .is-live [data-thing="booklet"] .turn-label li { margin-bottom: 0.8em; break-inside: avoid; }
@@ -378,7 +386,10 @@ html:not(.gl) .experience::before { background: linear-gradient(var(--room), #14
 .stack { font-weight: 600; margin-top: 0.6em; }
 /* Without WebGL a project is a picture with its notes underneath. */
 html:not(.gl) .table, .table.is-plain { align-items: start; }
-:is(html:not(.gl), .is-plain) .turn-front img { box-shadow: 0 2px 5px #0006, 0 14px 34px -12px #000a; }
+:is(html:not(.gl), .is-plain) .turn-front img { box-shadow: 1px 2px 3px #0009, 5px 8px 14px -3px #0009, 12px 20px 40px -10px #000a; }
+:is(html:not(.gl), .is-plain) [data-thing="sentra"] img { border-radius: 3.57% / 5.36%; }
+:is(html:not(.gl), .is-plain) [data-thing="chest"] img { border-radius: 2.08% / 3.125%; }
+:is(html:not(.gl), .is-plain) [data-thing="hand"] img { border-radius: 2.5% / 3.75%; }
 :is(html:not(.gl), .is-plain) .turn-box { aspect-ratio: auto; }
 :is(html:not(.gl), .is-plain) .turn-back { margin-top: 18px; }
 @media screen {
@@ -392,10 +403,12 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
 :is(html:not(.gl), .is-plain) .turn-label li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 3px; border-radius: 2px; background: #ffffff8c; }
 
 .project-text { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 5px 24px; align-items: start; margin-top: 26px; }
+.project-name { display: contents; }
+.project-text .when { grid-column: 1 / -1; margin-top: -5px; }          /* the date runs on below the links */
 .project h3 { font: 600 var(--name)/1.3 var(--body); letter-spacing: -0.01em; }
 .project-text > p { grid-column: 1 / -1; max-width: 30em; }
 .project-text .project-links { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 4px; }
-.project-links a { display: inline-flex; align-items: center; min-height: 44px; margin: -8px -14px 0 0; padding: 2px 14px; border-radius: 8px; }
+.project-links a { display: inline-flex; align-items: center; min-height: 44px; margin: -8px -14px -10px 0; padding: 2px 14px; border-radius: 8px; }
 /* Whoever comes by keyboard sees the object above the link as well. */
 .is-live .project-links a, .is-live .project { scroll-margin: 62vh 0 30px; }
 .is-live .project { scroll-margin-top: 90px; }
@@ -535,13 +548,14 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
 .framed-picture { position: relative; aspect-ratio: 314 / 228; pointer-events: none; }
 .framed-picture img { position: absolute; left: -12.739%; top: -15.789%; width: 133.121%; max-width: none; height: auto; }
 .framed figcaption { margin-top: 40px; }
+.framed b { text-wrap: balance; }
 :is(.framed, .badges, .more-certs) :is(b, span) { display: block; }
 :is(.framed, .badges, .more-certs) span { margin-top: 4px; }
 .framed span span { display: inline; margin: 0; }
 .framed a { display: inline-block; padding: 10px 0; margin: -10px 0; color: #fff; }
 .framed a::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 314 / 228; }
 .badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px, 5vh, 48px) clamp(20px, 3vw, 44px); }
-.badges img { width: clamp(104px, 9.4vw, 132px); margin-bottom: 16px; filter: drop-shadow(1px 1px 1px #0009) drop-shadow(4px 6px 6px #0009); }
+.badges img { width: clamp(104px, 9.4vw, 132px); margin-bottom: 16px; filter: drop-shadow(1px 1.5px 1px #000b) drop-shadow(4px 6px 4px #0009) drop-shadow(7px 11px 12px #0006); }
 .more-certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 44px); margin-top: clamp(48px, 8vh, 84px); }
 .more-certs li { padding: 16px 0; border-top: 1px solid var(--line); }
 
@@ -557,6 +571,8 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .hung .when span { display: block; }
 }
 .hung b { margin-top: 2px; text-wrap: balance; }
+.hung b span { font-weight: 400; }
+.hung b i { display: none; }      /* the comma: needed only where both stand on one line */
 .hung p { max-width: 24em; margin-top: 4px; }
 /* The room that something needs to hang in. It begins as far left of the text as the thing may swing. */
 .hang { display: none; }
@@ -565,16 +581,16 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
 .more.is-plain .hang { display: none; }
 /* Without the scene: the same things as pictures. */
 :is(html:not(.gl), .more.is-plain) .hung-away .hang { display: block; width: auto; height: 300px; margin: 0 0 20px; background: 0 0 / contain no-repeat; pointer-events: none; }
-:is(html:not(.gl), .more.is-plain) .hang[data-hang="medals"] { background-image: url("../assets/wall/still-medals.webp"); }
-:is(html:not(.gl), .more.is-plain) .hang[data-hang="ball"] { background-image: url("../assets/wall/still-ball.webp"); }
-:is(html:not(.gl), .more.is-plain) .hang[data-hang="drum"] { background-image: url("../assets/wall/still-drum.webp"); }
+:is(html:not(.gl), .more.is-plain) .hang[data-hang="medals"] { background-image: url("../assets/wall/still-medals.webp"); filter: drop-shadow(5px 8px 5px #0009); }
+:is(html:not(.gl), .more.is-plain) .hang[data-hang="ball"] { background-image: url("../assets/wall/still-ball.webp"); filter: drop-shadow(18px 28px 12px #0008); }
+:is(html:not(.gl), .more.is-plain) .hang[data-hang="drum"] { background-image: url("../assets/wall/still-drum.webp"); filter: drop-shadow(18px 28px 12px #0008); }
 .hang[data-hang="badge"] { width: 200px; margin-left: -33px; }
 .hang[data-hang="medals"] { width: min(100% + 28px, 420px); margin-left: -28px; }
 .hang[data-hang="ball"] { width: 200px; margin-left: -19px; }
 .hang[data-hang="drum"] { width: min(100% + 4px, 424px); margin-left: -4px; }
 
 /* Brief ------------------------------------------------------------------- */
-.brief { padding: var(--top) 0 var(--end); overflow-x: clip; }
+.brief { position: relative; isolation: isolate; padding: var(--top) 0 var(--end); overflow-x: clip; }
 .brief .wrap { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); gap: 48px clamp(32px, 6vw, 96px); align-items: start; }
 .brief-head { position: sticky; top: 104px; }
 .brief-head > p { margin-top: 14px; font-size: var(--lead); max-width: 31em; }
@@ -590,7 +606,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
 /* Only for screen readers. */
 .unseen { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .desk { position: relative; }
-.sheet { --s: #333949; --focus: var(--blue); position: relative; background: #f6f5f2; color: var(--ink); min-height: 640px; padding: clamp(24px, 3.6vw, 52px); box-shadow: 0 1px 3px #0009, 0 18px 50px -12px #000c; }
+.sheet { --s: #333949; --focus: var(--blue); position: relative; background: #f6f5f2; color: var(--ink); min-height: 640px; padding: clamp(24px, 3.6vw, 52px); box-shadow: 1px 1px 2px #0009, 4px 6px 12px -2px #0009, 12px 18px 38px -10px #000a; }
 .sheet .sheet-role { font-weight: 700; margin-top: 8px; }
 .sheet .sheet-links { font-size: 0.9375rem; margin-top: 4px; }
 .sheet h4 { margin: 24px 0 4px; font: 700 1rem/1.3 var(--body); color: var(--blue); }
@@ -608,12 +624,12 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
 
 /* Contact and footer ------------------------------------------------------ */
 /* The bench again, in the evening. Everything hangs on the width of the business card. */
-.contact { --card-w: clamp(290px, 29vw, 500px); --shift: .42; --side-on: linear-gradient(90deg, #0000 17%, #0003 19.5%, #000a 23.5%, #000d 27%, #000 32%); --down: linear-gradient(#0000 14%, #0003 19%, #000c 30%, #000 36% 62%, #000b 72%, #0003 82%, #0000 87.5%); position: relative; isolation: isolate; overflow-x: clip; }
+.contact { --card-w: clamp(290px, 29vw, 500px); --shift: .42; --cut: inset(0 0 0 12%); --side-on: linear-gradient(90deg, #0000 17%, #0003 19.5%, #000a 23.5%, #000d 27%, #000 32%); --down: linear-gradient(#0000 14%, #0003 19%, #000c 30%, #000 36% 62%, #000b 72%, #0003 82%, #0000 87.5%); position: relative; isolation: isolate; overflow-x: clip; }
 .contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) var(--card-w); min-height: calc(var(--card-w) * 1.86); }
 .calling { position: relative; right: calc(var(--card-w) * var(--shift)); margin-top: calc(var(--card-w) * .62); aspect-ratio: 88.9 / 50.8; align-self: start; }
 /* 450 by 224 mm of the bench round a card of 88.9 by 50.8 mm. The light of the lamp ends where the words begin. */
-.evening { position: absolute; z-index: -2; width: 506.187%; height: 440.945%; left: -118.729%; top: -170.472%; background: url("../assets/studio/evening.webp") 0 0 / 100% 100%;
-  -webkit-mask: var(--side-on), var(--down); -webkit-mask-composite: source-in; mask: var(--side-on), var(--down); mask-composite: intersect; }
+.evening { position: absolute; z-index: -2; width: 506.187%; height: 440.945%; left: -118.729%; top: -170.472%; background: url("../assets/studio/evening.webp") 0 0 / 100% 100%; clip-path: var(--cut);
+  -webkit-mask: var(--side-on) no-repeat, var(--down) no-repeat; -webkit-mask-composite: source-in; mask: var(--side-on) no-repeat, var(--down) no-repeat; mask-composite: intersect; }
 :is(html:not(.gl), .is-plain) .evening { background-image: url("../assets/studio/evening-card.webp"); }
 .calling .turn-box { position: absolute; inset: 0; aspect-ratio: auto; }
 .contact-text { position: relative; padding: var(--top) calc(var(--card-w) * var(--shift) + 20px) var(--end) 0; }
@@ -643,7 +659,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
 /* Agents ------------------------------------------------------------------ */
 #crew { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
 .agent { position: absolute; left: 0; top: 0; will-change: transform; color: var(--c); transition: opacity .3s; }
-.agent svg { display: block; width: 24px; height: 26px; filter: drop-shadow(0 2px 3px #0005); transform-origin: 3px 3px; transition: transform .12s; }
+.agent svg { display: block; width: 24px; height: 26px; filter: drop-shadow(2px 4px 3px #0006); transform-origin: 3px 3px; transition: transform .12s; }
 .agent.is-down svg { transform: scale(.78); }
 .agent span { position: absolute; left: 19px; top: 21px; padding: 3px 9px; border-radius: 3px 8px 8px 8px; background: var(--c); color: var(--t, #fff); font: 600 0.875rem/1.35 var(--body); white-space: nowrap; transition: transform .16s; }
 .agent.is-gone { opacity: 0; }
@@ -670,6 +686,10 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .gl .hung:not(.hung-away) li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 0 20px; align-items: center; }
   .gl .hung:not(.hung-away) .hang { --high: 240px; width: 148px; margin: 0 0 0 -24px; }
   .hung-away { --high: 330px; }
+}
+/* 1181 to 1365 px: there is room for all links but one. */
+@media (min-width: 73.76em) and (max-width: 85.3em) {
+  .nav-wide { display: none; }
 }
 /* 1180 px. In em, because the links need more room when somebody has set larger text. */
 @media (max-width: 73.75em) {
@@ -722,7 +742,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   html:not(.gl) .field { grid-template-columns: minmax(0, 1fr); }
   html:not(.gl) .field > .field-photo { grid-column: 1; grid-row: auto; margin-bottom: 20px; }
   .cert-wall, .more-certs, .brief .wrap { grid-template-columns: minmax(0, 1fr); }
-  .contact { --card-w: min(76vw, 400px); --side-on: linear-gradient(#000, #000); --down: linear-gradient(#0000, #0005 6%, #000 15% 66%, #000b 76%, #0003 87%, #0000 93%); }
+  .contact { --card-w: min(76vw, 400px); --cut: none; --side-on: linear-gradient(#000, #000); --down: linear-gradient(#0000, #0005 6%, #000 15% 66%, #000b 76%, #0003 87%, #0000 93%); }
   .contact .wrap { display: block; min-height: 0; padding-bottom: calc(var(--card-w) * .8); }
   .contact-text { padding-right: 0; padding-bottom: 0; }
   .calling { right: 0; width: var(--card-w); margin: calc(var(--card-w) * .68 + 14px) auto 0; }
@@ -733,7 +753,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   /* The object stands above the text instead of beside it. */
   .gl .stop { --hangs: 1; left: var(--gutter); right: var(--gutter); width: auto; max-width: none; top: auto; bottom: calc(var(--low) + 72px); transform: translateY(22px); }
   .gl .stop.is-on { transform: none; }
-  .figures { max-width: 27rem; margin-top: 16px; }
+  .figures { max-width: 31rem; margin-top: 16px; }
   .figures dd { font-size: 2rem; }
   .aside { margin-top: 14px; padding-top: 12px; }
 }
@@ -823,6 +843,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .gl .exp-stops { --drop: -26px; }
 }
 @media (max-width: 385px) {
+  .roles button { padding: 3px 12px; font-size: 0.9688rem; }
   .field-nav, .stop-nav, .year-nav { --in: 7px; }
   .hero .actions { gap: 6px; }
   .hero .btn { padding-left: 9px; padding-right: 9px; font-size: 0.9375rem; }
@@ -845,6 +866,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .field-nav, .stop-nav, .year-nav { --in: 6px; }
   .gl .field-nav { left: 6px; right: 6px; justify-content: space-between; }
   .field-nav button { font-size: min(0.8125rem, 4.07vw); }
+  .stop-nav button span { display: none; }
 }
 @media (max-height: 700px) and (min-width: 761px) and (max-width: 999px) {
   .gl .exp-year { font-size: 3.4rem; top: 64px; }
@@ -911,7 +933,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .exp ul { margin-top: 6px; gap: 3px; }
   .exp ul li { font-size: 0.8125rem; line-height: 1.34; }
   .table { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
-  .contact { --card-w: 31vw; --shift: .3; --side-on: linear-gradient(90deg, #0000 18%, #0003 20.5%, #000a 24%, #000d 27.5%, #000 32%); --down: linear-gradient(#0000 14%, #000c 28%, #000 34% 62%, #0008 74%, #0000 83%); }
+  .contact { --card-w: 31vw; --shift: .3; --cut: inset(0 0 0 12%); --side-on: linear-gradient(90deg, #0000 18%, #0003 20.5%, #000a 24%, #000d 27.5%, #000 32%); --down: linear-gradient(#0000 14%, #000c 28%, #000 34% 62%, #0008 74%, #0000 83%); }
   .contact .wrap { display: grid; min-height: calc(var(--card-w) * 1.75); padding-bottom: 0; }
   .calling { right: calc(var(--card-w) * var(--shift)); width: auto; margin: calc(var(--card-w) * .62) 0 0; }
   .contact-text { padding: 72px calc(var(--card-w) * var(--shift) + 14px) 40px 0; }
@@ -975,7 +997,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .hero, .research, .experience, .projects, .source, .skills, .papers, .certs, .more, .contact { background: none !important; color: #000 !important; padding: 0 !important; }
   /* No backgrounds on paper: a browser that leaves them out paints them white, over the text next to them. */
   body *, body ::before, body ::after { background: none !important; box-shadow: none !important; }
-  .hero-stage::before, .experience::before, .skills::before, .framed::before, .turn-stage::before { display: none !important; }
+  .hero-stage::before, .experience::before, .skills::before, .framed::before, .turn-stage::before, .table::before, .cert-wall::before, .hung-away::before, .brief .wrap::before { display: none !important; }
   .gl .hero, .gl .research .track, .gl .experience .track { height: auto; }
   .hero-stage, .gl .hero-stage, .gl .research-stage, .gl .exp-stage { position: static; display: block; height: auto; min-height: 0; overflow: visible; padding: 0; background: none; }
   :root .hero-copy, :root .fields, :root .field, :root .field > *, :root .stops, :root .stop, :root .exp-stops, :root .exp {
@@ -1027,7 +1049,7 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .cert-wall, .badges, .more-certs, .hung { display: block; margin: 0; }
   :root .hung li, :root .hung:not(.hung-away) li { display: block; padding: 5pt 0; break-inside: avoid; }
   .hung b, .hung p { max-width: none; margin: 0; }
-  .hung b span { display: inline; }
+  .hung b :is(span, i) { display: inline; font-style: normal; }
   .framed figcaption, .badges li, .more-certs li { margin: 0; padding: 4pt 0; border: 0; line-height: 1.35; break-inside: avoid; }
   .framed b, .badges b, .more-certs b { font-size: 11pt; }
   .framed figcaption span, .badges span, .more-certs span { margin: 0; }

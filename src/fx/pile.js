@@ -293,10 +293,12 @@ export class Pile {
   update(dt) {
     const r = this.el.getBoundingClientRect();
     this.seen = r.width > 0 && r.bottom > -60 && r.top < this.h + 60;
-    if (!this.seen) return;
+    if (!r.width) return;
     this.mid = [r.left + r.width / 2, this.h - (r.top + r.height / 2)];
     if (Math.abs(r.width - this.box[0]) > 0.5 || Math.abs(r.height - this.box[1]) > 0.5) this.fit(r.width, r.height);
+    // The light reaches further than the papers, and goes away with them.
     this.shared.uPool.value.set(this.mid[0] - this.wide * 0.05, this.mid[1] + this.high * 0.05, Math.max(r.width * 0.80, this.wide * 1.15), Math.max(r.height * 0.80, this.high * 0.92));
+    if (!this.seen) return;
     if (this.reduced || !dt) this.settle();
     else {
       this.time += dt;

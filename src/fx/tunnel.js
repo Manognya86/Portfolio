@@ -41,7 +41,7 @@ vec2 reach(vec2 o, vec2 d) { return (mix(vec2(-HALF, LOW), vec2(HALF, HIGH), ste
 // to the right, up the racks, back along the ceiling and down the other racks.
 vec2 meet(vec2 o, vec2 d, vec2 k, bool level) {
   float t = level ? k.y : k.x; vec2 h = clamp(o + d * t, vec2(-HALF, LOW), vec2(HALF, HIGH));
-  return vec2(t, (level ? (d.y < 0. ? h.x + HALF : 3. * HALF + (HIGH - LOW) + HALF - h.x) : (d.x > 0. ? 2. * HALF + h.y - LOW : 4. * HALF + (HIGH - LOW) + HIGH - h.y)) / ROUND);
+  return vec2(t, (level ? (d.y < 0. ? h.x + HALF : 3. * HALF + (HIGH - LOW) - h.x) : (d.x > 0. ? 2. * HALF + h.y - LOW : 4. * HALF + (HIGH - LOW) + HIGH - h.y)) / ROUND);
 }
 // The light coming from there. wide, deep: how much of the wall, across and along, falls into this pixel.
 vec3 light(vec2 m, float wide, float deep) {
@@ -68,11 +68,15 @@ vec3 surface(vec2 d, vec2 reached, bool level, float px) {
   if (level && d.y < 0. && far < 60.) {
     vec2 at = uEye + d * far, e = vec2(d.x, -d.y), q = reach(at, e);
     float cosine = -d.y / length(vec3(d, 1.)), f = .035 + .965 * pow(1. - cosine, 5.), rough = .035;
-    vec2 k = meet(at, e, q, q.y < q.x); float all = far + k.x;
-    // Tiles are never perfectly level: each throws the picture back a little differently.
+    vec2 k = meet(at, e, q, q.y < q.x); float all = far + k.x, lamps = smoothstep(1.25, .8, q.y / q.x);
+    // Tiles are never perfectly level: each throws the picture back a hair differently.
     vec2 tile = floor(vec2((at.x + HALF) / .625, (far + uTravel) / .6));
-    k.x += far + (hash12(tile) - .5) * .05 * k.x; k.y += (hash12(tile + 7.) - .5) * .0010 * all;
-    c = mix(c, light(k, px * all + rough * k.x * .8, px * all * all / HIGH + rough * (1.5 + all * .9)), f * .92);
+    // Roughness draws a reflection out toward the viewer: a lamp overhead along the aisle, a light in a rack from top to bottom.
+    vec3 thrown = light(vec2(k.x + far + (hash12(tile) - .5) * .02 * k.x, k.y + (hash12(tile + 7.) - .5) * .00015 * all),
+      px * all + rough * k.x * mix(2.4, .9, lamps), px * all * all / HIGH + rough * mix(.6 * k.x, all * (1. + all * .25), lamps));
+    // The holes of the grilles and the joints are darker than what is around them, and throw nothing back.
+    float around = dot(textureLod(tWall, vec2(m.y, (far + uTravel) / ${LONG}), log2(float(textureSize(tWall, 0).x) / 64.)).rgb, vec3(1.));
+    c = mix(c, thrown, f * .92 * clamp(dot(c, vec3(1.)) / (around * .8 + 1e-4), 0., 1.));
   }
   return c;
 }

@@ -841,7 +841,7 @@ async function load(attach, intro) {
     ['.projects', wireThings],
     ['.skills', async () => {
       const cells = readCells();
-      await Promise.all(['Plate 65', 'Plate 65 Narrow'].map((f) => document.fonts.load(`100px "${f}"`))).catch(() => {});
+      await document.fonts.load('800 90px "Schibsted Grotesk"').catch(() => {});
       const mom = await new Momentum(stage.gl, cells, $('.tank'), { lite, reduced: motion.still }).prepare();
       motion.watchers.push((still) => { mom.reduced = still; });
       await mom.warm();

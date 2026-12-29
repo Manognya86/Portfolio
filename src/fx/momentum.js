@@ -5,7 +5,7 @@
 // are those of real cells and gravity is the Moon's, so there is time to watch.
 // The physics is in core/physics.js; this file draws it and turns clicks into blows.
 import {
-  BufferAttribute, CanvasTexture, InstancedBufferAttribute, InstancedBufferGeometry, LinearMipmapLinearFilter, Mesh,
+  BackSide, BufferAttribute, CanvasTexture, FrontSide, InstancedBufferAttribute, InstancedBufferGeometry, LinearMipmapLinearFilter, Mesh,
   PerspectiveCamera, RepeatWrapping, Scene, ShaderMaterial, Vector2, Vector3, Vector4,
 } from 'three';
 import { Pass } from '../core/pass.js';
@@ -19,9 +19,9 @@ const FORMATS = { 18650: [65, 18.4, 48], 21700: [70, 21.3, 70], 26650: [65.5, 26
 const FLICK = 44000;          // one click, in g mm/s (0.044 kg m/s)
 const FOV = 24;
 
-const FACE = '"Plate 65", "Schibsted Grotesk", sans-serif';
-const NARROW = '"Plate 65 Narrow", "Schibsted Grotesk", sans-serif';
+const FACE = '"Schibsted Grotesk", sans-serif';
 const TILE = [512, 150];
+const MID = 228;              // the middle of the printed part; the plus sign and the rolled neck take the rest
 const COLS = 4;
 
 /** All labels in one texture: red channel is the name, green the small print of a real wrap. */
@@ -35,28 +35,27 @@ function atlas(names, formats) {
   g.fillRect(0, 0, c.width, c.height);
   g.textBaseline = 'alphabetic';
   names.forEach((name, i) => {
-    const mid = 228;                     // of the printed part; the plus sign and the rolled neck take the rest
     g.save();
     g.translate((i % COLS) * TILE[0], Math.floor(i / COLS) * TILE[1]);
     g.beginPath();
     g.rect(0, 0, ...TILE);
     g.clip();
+    // The name, spelled as in the list and as large as the sleeve allows.
     g.textAlign = 'center';
     g.fillStyle = '#f00';
-    let size = 68;
-    const room = 376;
-    g.font = `${size / 0.7}px ${FACE}`;
-    if (g.measureText(name).width > room) g.font = `${size / 0.7}px ${NARROW}`;
-    const w = g.measureText(name).width;
-    if (w > room) { size *= room / w; g.font = `${size / 0.7}px ${NARROW}`; }
-    g.fillText(name, mid, 62 + size / 2);
+    g.font = `800 90px ${FACE}`;
+    const size = Math.min(90, (90 * 384) / g.measureText(name).width);
+    g.font = `800 ${size}px ${FACE}`;
+    g.fillText(name, MID, 60 + size * 0.35);
     // Format, chemistry and voltage; then what every wrap has to carry.
     g.fillStyle = g.strokeStyle = '#0f0';
     g.textAlign = 'left';
-    g.font = `23px ${FACE}`;
-    g.fillText(`${formats[i]}  ${formats[i] === '26650' ? 'LIFEPO4 3.2 V' : 'LI-ION 3.6 V'}`, 36, 131);
-    g.font = '600 9.5px "Schibsted Grotesk", sans-serif';
-    g.fillText('Rechargeable. Do not short, crush or open.', 36, 144);
+    let x = 36;
+    const add = (text, px = 21, y = 131) => { g.font = `600 ${px}px ${FACE}`; g.fillText(text, x, y); x += g.measureText(text).width; };
+    add(`${formats[i]}   `);
+    if (formats[i] === '26650') { add('LiFePO'); add('4', 14.5, 134.5); add(' 3.2 V'); } else add('Li-ion 3.6 V');
+    x = 36;
+    add('Rechargeable. Do not short, crush or open.', 9.5, 144);
     g.fillRect(435, 57, 16, 4);
     g.fillRect(441, 51, 4, 16);
     bin(g, 352, 113, 28);
@@ -140,7 +139,8 @@ function cellShape(seg) {
 const WINDOW = /* glsl */ `
 precision highp float;
 ${COMMON}
-uniform sampler2D tView, tDrops; uniform float uTime, uFloor, uTank, uTall; uniform vec2 uSize; varying vec2 vUv;
+uniform sampler2D tView, tDrops; uniform float uTime, uFloor, uTank, uTall, uMm; uniform vec2 uSize; varying vec2 vUv;
+uniform vec4 uAxis[BODIES]; uniform float uThick[BODIES]; uniform int uCount;
 // p: css px from the middle of the sill, upwards.
 vec3 view(vec2 p, float blur) {
   // The far bank stands above the pile; in front of it is water, with the lights in it once more.
@@ -200,6 +200,14 @@ void main() {
     float d = -p.y / max(uFloor * uSize.y, 1.);
     c = view(vec2(p.x, -p.y * 1.5 + 4.), 1.5 + 3. * sqrt(d)) * mix(.34, .10, d) + vec3(.0045, .0062, .0092);
     c += vec3(.13, .165, .21) * smoothstep(1.6, 0., -p.y);
+    // Where a cell touches it, and close by, no light gets in.
+    vec2 q = p / uMm; float near = 99.;
+    for (int i = 0; i < BODIES; i++) {
+      if (i >= uCount) break;
+      vec4 a = uAxis[i];
+      near = min(near, length(a.xy + a.zw * clamp(dot(q - a.xy, a.zw) / max(dot(a.zw, a.zw), 1.), -1., 1.) - q) - uThick[i]);
+    }
+    c *= 1. - .92 * exp(-.42 * max(near, 0.));
   }
   c = srgb(min(c, 1.));
   gl_FragColor = vec4(c + (hash12(gl_FragCoord.xy + fract(uTime) * 61.) - .5) * .012, 1.);
@@ -252,20 +260,23 @@ void main() {
   N = normalize(N + (vec3(noise2(vUv * vec2(11., 7.) + vTile * 3.7), noise2(vUv * vec2(17., 9.) + vTile * 5.1 + 9.), .5) - .5) * vec3(.10, .05, 0.) * sleeved);
   vec3 R = reflect(-V, N);
   float fres = pow(1. - sat(dot(N, V)), 5.);
-  // The name runs along the cell three times round, so one copy always faces out.
-  float turn = vUv.y * 3.;
+  // The label is on the sleeve twice, the second time the other way round: one of them can always be read.
+  float turn = vUv.y * 1.5;
   // Fat cells have more sleeve to spare, so the lettering keeps its shape.
-  vec2 q = vec2(vUv.x, .5 - (fract(turn) - .5) * vWrap);
+  vec2 q = vec2(vUv.x, .5 - (fract(vUv.y * 2.) - .5) * 1.5 * vWrap);
+  float on = step(abs(q.y - .5), .5);
+  // The plus sign stays at its end.
+  if (vUv.y > .5) { q.y = 1. - q.y; if (q.x < .83) { on *= step(.05, q.x); q.x = MID * 2. / 512. - q.x; } }
   vec2 uv = (vTile + clamp(q, .004, .996)) / uGrid;
   vec2 gx = vec2(dFdx(vUv.x), dFdx(turn) * vWrap) / uGrid, gy = vec2(dFdy(vUv.x), dFdy(turn) * vWrap) / uGrid;
-  vec3 t = textureGrad(tAtlas, vec2(uv.x, 1. - uv.y), gx, gy).rgb;
+  vec3 t = textureGrad(tAtlas, vec2(uv.x, 1. - uv.y), gx, gy).rgb * on;
   vec3 base = vKind < .5 ? mix(vSkin, vInk, max(t.r, t.g * .86)) : vKind < 1.5 ? vec3(.70, .71, .72) : vec3(.80, .81, .79);
   float metal = step(.5, vKind) * step(vKind, 1.5);
   float key = sat(dot(N, vec3(-.17, .76, .63)) * .82 + .18);
   vec3 lit = mix(vec3(.075, .125, .14), vec3(.25, .33, .35), N.y * .5 + .5) + key * vec3(1., .975, .93) * 1.02;
   float open = vOpen * vOpen;
   vec3 c = base * lit * mix(vOpen, open, .5) * (1. - metal * .72);
-  c += room(R, 1.1 + metal * .9) * mix(vec3(.046 + .75 * fres), base * .85, metal) * mix(.12, 1., open);
+  c += room(R, 2.1 - metal * .1) * mix(vec3(.046 + .75 * fres), base * .85, metal) * mix(.12, 1., open);
   c = c * (1. + .55 * vGlow) + mix(vSkin, vec3(1.), .25) * vGlow * (.10 + .5 * fres);
   // Keep the hue of the sleeve while the light rolls off: orange must not turn yellow.
   float l = max(max(c.r, c.g), max(c.b, 1e-4));
@@ -288,7 +299,7 @@ export class Momentum {
     this.tank = tank;
     this.reduced = reduced;
     this.time = 0;
-    this.cells = cells.map((c) => ({ ...c, body: null, roll: Math.random() * 6.28, spin: 0, glow: 0, on: false }));
+    this.cells = cells.map((c) => ({ ...c, body: null, roll: 0, spin: 0, over: 0, glow: 0, on: false }));
     this.world = new World({ gravity: 1620 });
     this.world.onHit = (A, B, speed) => this.hit(A, B, speed);
     this.chain = null;
@@ -319,8 +330,7 @@ export class Momentum {
     g.setAttribute('iTile', new InstancedBufferAttribute(tile, 3));
     this.geo = g;
 
-    // In capitals an s for the plural would read as one more letter: CNN, not CNNS.
-    const tAtlas = atlas(this.cells.map((c) => c.name.replace(/^([A-Z]{2,})s$/, '$1').toUpperCase()), this.cells.map((c) => c.format));
+    const tAtlas = atlas(this.cells.map((c) => c.name), this.cells.map((c) => c.format));
     this.shared = {
       tAtlas: { value: tAtlas }, tEnv: { value: null }, uGrid: { value: new Vector2(COLS, tAtlas.rows) },
       uCam: { value: new Vector3() }, uTop: { value: 1e4 },      // height of the tray's top edge, in mm
@@ -328,8 +338,8 @@ export class Momentum {
     };
     const make = (mirror) => {
       const m = new Mesh(g, new ShaderMaterial({
-        vertexShader: CELL_VERT, fragmentShader: CELL_FRAG, side: 2, transparent: true, depthWrite: true,
-        defines: { BODIES: n }, uniforms: { ...this.shared, uMirror: { value: mirror } },
+        vertexShader: CELL_VERT, fragmentShader: CELL_FRAG, side: mirror < 0 ? BackSide : FrontSide, transparent: true, depthWrite: true,      // a mirror turns every face round
+        defines: { BODIES: n, MID: `${MID}.` }, uniforms: { ...this.shared, uMirror: { value: mirror } },
       }));
       m.frustumCulled = false;
       return m;
@@ -340,8 +350,9 @@ export class Momentum {
     this.scene.add(this.reflection, make(1));
     this.camera = new PerspectiveCamera(FOV, 1, 10, 6000);
     this.bg = new Pass(WINDOW, {
-      tView: { value: null }, tDrops: { value: null }, uTime: { value: 0 }, uFloor: { value: 0.1 }, uTank: { value: 400 }, uTall: { value: 900 }, uSize: { value: new Vector2(1, 1) },
-    });
+      tView: { value: null }, tDrops: { value: null }, uTime: { value: 0 }, uFloor: { value: 0.1 }, uTank: { value: 400 }, uTall: { value: 900 }, uMm: { value: 1 }, uSize: { value: new Vector2(1, 1) },
+      uAxis: this.shared.uAxis, uThick: this.shared.uThick, uCount: this.shared.uCount,
+    }, { defines: { BODIES: n } });
   }
 
   /** Fetches the evening, the rain on the window, and the room the cells reflect. */
@@ -369,8 +380,8 @@ export class Momentum {
     const width = tw / this.scale;
     if (width === this.width) return;
     this.width = width;
-    // How many cells fill the tray without burying each other.
-    const room = width * Math.min(this.tank.clientHeight / this.scale, 260) * 0.5;
+    // How many cells the sill holds without burying each other: all of them on a wide screen.
+    const room = width * Math.min(this.tank.clientHeight / this.scale, 260) * (0.44 + Math.min(width, 545) * 0.00024);
     let used = 0;
     const fits = this.cells.filter((c) => { const f = FORMATS[c.format]; used += f[0] * f[1]; return used < room; });
     this.active = fits.length;
@@ -407,6 +418,8 @@ export class Momentum {
     const b = new Body({ x, y, angle: (Math.random() - 0.5) * 1.1, hx: l / 2, hy: d / 2, mass: m });
     b.cell = c;
     b.w = (Math.random() - 0.5) * 1.6;
+    c.roll = FRONT + (Math.random() - 0.5) * 1.6;      // its name more or less in view
+    c.over = c.spin = 0;
     c.body = b;
     this.world.bodies.push(b);
     return b;
@@ -592,9 +605,10 @@ export class Momentum {
       c.roll += c.spin * dt;
       // As one comes to rest its name turns to the viewer, who sees a cell near the edge of the screen from the side.
       const slow = Math.exp(-Math.abs(across) / 30);
-      const third = (Math.PI * 2) / 3;
-      const front = FRONT - Math.atan2(-Math.sin(b.a) * (eye - b.x) + Math.cos(b.a) * far * 0.18, far);
-      const face = Math.round((c.roll - front) / third) * third + front;
+      const up = Math.cos(b.a);
+      if (Math.abs(up) > 0.1) c.over = up < 0 ? Math.PI : 0;      // the copy that is the right way up
+      const front = FRONT + c.over - Math.atan2(-Math.sin(b.a) * (eye - b.x) + Math.cos(b.a) * far * 0.18, far);
+      const face = Math.round((c.roll - front) / (Math.PI * 2)) * Math.PI * 2 + front;
       if (dt) c.roll += (face - c.roll) * (1 - Math.exp(-dt * 5 * slow)); else if (this.reduced) c.roll = face;
       c.glow *= Math.exp(-real * 2.6);
       const lit = this.hover === c ? 0.35 : 0;
@@ -650,6 +664,7 @@ export class Momentum {
     u.uTime.value = this.time;
     u.uSize.value.set(this.w, this.h);
     u.uFloor.value = 1 - oy / this.h;
+    u.uMm.value = this.scale;
     u.uTank.value = r.height;
     u.uTall.value = oy - this.tank.parentElement.getBoundingClientRect().top;
     gl.setRenderTarget(null);
@@ -662,5 +677,5 @@ export class Momentum {
   }
 }
 
-// The label tile is centered a sixth of the way round; this roll brings it to face +z.
-const FRONT = Math.PI / 3;
+// The label is centered a quarter of the way round; this roll brings it to face +z.
+const FRONT = Math.PI / 2;
