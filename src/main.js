@@ -567,39 +567,68 @@ function wireExperience() {
 /** The laptop shows the entry whose key is down. The keys go down by themselves, one after the other, until somebody takes over. */
 function wireLaptop() {
   const box = $('.source'), pad = $('.pad', box), keys = $$('.key', pad), rows = $$('.entries li', box), groups = $$('.source-group', box);
+  const works = rows.map((li) => $$('.fixes a', li));                         // the links to the single fixes of a large work, in the order of its list on the laptop
   const link = Object.assign(document.createElement('a'), { tabIndex: -1, target: '_blank', rel: 'noopener', draggable: false });       // the screen opens what it shows, like its entry
   const up = (i) => {
-    link.href = $('a', rows[i]).href;
     keys.forEach((k, n) => k.classList.toggle('is-down', n === i));
     rows.forEach((li, n) => li.classList.toggle('is-top', n === i));
     for (const g of groups) g.classList.toggle('is-top', g.contains(rows[i]));
   };
-  const laptop = new Laptop($('.laptop', box), { still: motion.still, onShow: up });
+  // The fix whose code is on the laptop is marked in the text, and its key has a light for each one that is merged.
+  const lights = keys.map((k, i) => {
+    const row = $('.lights', k), n = works[i].length;
+    if (n) row.innerHTML = `<svg viewBox="0 0 ${n * 3.3 - 1.3} 2">${works[i].map((a, q) => `<circle cx="${q * 3.3 + 1}" cy="1" r="1"/>`).join('')}</svg>`;
+    return $$('.lights circle', k);
+  });
+  const target = (i, k) => (works[i][k] ?? $('a', rows[i])).href;
+  const step = (i, open, merged) => {
+    link.href = target(i, open);
+    works[i].forEach((a, n) => a.classList.toggle('is-up', n === open));
+    lights.forEach((row, k) => row.forEach((l, n) => l.classList.toggle('is-lit', k !== i || merged[n])));
+  };
+  const laptop = new Laptop($('.laptop', box), { still: motion.still, onShow: up, onStep: step });
   $('.laptop-screen', box).append(link);
   keys.forEach((k, i) => k.style.setProperty('--i', i));                      // when the light gets to it as it runs over the pad
   up(0);
+  step(0, -1, works[0].map(() => true));
   motion.watchers.push((still) => { laptop.still = still; });
 
   const free = () => laptop.hold(rows.findIndex((li) => $('a:focus-visible', li)));          // what the keyboard is on stays
   // Who crosses the pad on the way to the text does not want every key on the way: a key counts once the pointer stops on it, or stays on it.
-  let hand = '', over = -1, since = 0, soon = 0;
+  // The same goes for the links to the single fixes.
+  let hand = '', over = null, since = 0, soon = 0;
+  const want = (at) => { const i = keys.indexOf(at), n = rows.findIndex((li) => li.contains(at)); if (i < 0) laptop.hold(n, false, works[n].indexOf(at)); else laptop.hold(i); };
   document.addEventListener('pointermove', (e) => {
     const at = `${e.clientX} ${e.clientY}`, moved = at !== hand;              // what comes to lie under a resting pointer while the page is scrolled is not being pointed at
     hand = at;
     if (!moved || e.pointerType !== 'mouse' || !box.contains(e.target)) return;
-    const i = keys.indexOf(e.target.closest('.key'));
-    if (i !== over) { over = i; since = e.timeStamp; }
+    const it = e.target.closest('.key, .fixes a');
+    if (it !== over) { over = it; since = e.timeStamp; }
     clearTimeout(soon);
-    if (i >= 0 && e.timeStamp - since > 220) return laptop.hold(i);
+    if (it && e.timeStamp - since > 220) return want(it);
     if (e.target.closest('.pad, .source-groups, .laptop-screen')) laptop.hold(laptop.on); else free();
-    if (i >= 0) soon = setTimeout(() => laptop.hold(i), 70);
+    if (it) soon = setTimeout(() => want(it), 70);
   }, { passive: true });
-  box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { over = -1; clearTimeout(soon); free(); } });
+  box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { over = null; clearTimeout(soon); free(); } });
+  // On the screen, each name in the list of a large work opens its own pull request.
+  const names = $$('.fix', box);
+  const point = (e) => {
+    const at = e && document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest('.fix')).find((el) => el);
+    link.href = target(laptop.on, at ? [...at.parentNode.children].indexOf(at) : laptop.open);
+    names.forEach((f) => f.classList.toggle('is-near', f === at && e.pointerType === 'mouse'));
+  };
+  link.addEventListener('pointermove', point);
+  link.addEventListener('pointerdown', point);
+  link.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') point(); });
   pad.addEventListener('mousedown', (e) => e.preventDefault());                // a key takes neither the focus nor a selection
   pad.addEventListener('click', (e) => { const i = keys.indexOf(e.target.closest('.key')); clearTimeout(soon); if (i >= 0) laptop.hold(i, true); });
-  rows.forEach((li, i) => { li.addEventListener('focusin', () => laptop.hold(i)); li.addEventListener('focusout', () => laptop.hold(-1)); });
-  // A link to one of the entries presses its key.
-  const asked = () => { const i = rows.findIndex((li) => `#${li.id}` === location.hash); if (i >= 0) laptop.hold(i, true); };
+  rows.forEach((li, i) => { li.addEventListener('focusin', (e) => laptop.hold(i, false, works[i].indexOf(e.target))); li.addEventListener('focusout', () => laptop.hold(-1)); });
+  // A link to a single fix leads to the same place as one to its entry.
+  const measure = () => works.forEach((links, i) => links.forEach((a) => a.style.setProperty('--below', `${a.offsetTop - rows[i].offsetTop}px`)));
+  measure();
+  new ResizeObserver(measure).observe($('.source-groups', box));
+  // A link to one of the entries presses its key, and one to a single fix opens it.
+  const asked = () => { const at = document.getElementById(location.hash.slice(1)), i = rows.findIndex((li) => li.contains(at)); if (i >= 0) laptop.hold(i, true, works[i].indexOf(at)); };
   addEventListener('hashchange', asked);
   asked();
 }
@@ -842,6 +871,12 @@ async function load(attach, intro) {
       await tunnel.warm();
       attach.experience(tunnel);
     }],
+    ['.papers', async () => {
+      const pile = await new Pile(stage.gl, $('.pile'), $$('[data-page]').map((li) => li.dataset.page), { reduced: motion.still }).prepare();
+      motion.watchers.push((still) => { pile.reduced = still; });
+      await pile.warm();
+      wirePile(pile);
+    }],
     ['.projects', wireThings],
     ['.skills', async () => {
       const cells = readCells();
@@ -850,12 +885,6 @@ async function load(attach, intro) {
       motion.watchers.push((still) => { mom.reduced = still; });
       await mom.warm();
       wireSkills(mom, cells);
-    }],
-    ['.papers', async () => {
-      const pile = await new Pile(stage.gl, $('.pile'), $$('[data-page]').map((li) => li.dataset.page), { reduced: motion.still }).prepare();
-      motion.watchers.push((still) => { pile.reduced = still; });
-      await pile.warm();
-      wirePile(pile);
     }],
     ['.more', async () => {
       const wall = await new Wall(stage.gl, readWall(), { reduced: motion.still }).prepare();

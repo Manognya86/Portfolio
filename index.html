@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="A dark workbench from above with a radar module, a license plate that reads MANOGNYA, batteries, an X-ray, a stethoscope, a loan form and a tablet.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=3c05508c">
+<link rel="stylesheet" href="css/site.css?v=c67a331c">
 <script>
 // Decide before the first paint whether this visit starts with the build: once per
 // session, never with reduced motion, never when the link points at a section. If the
@@ -74,11 +74,11 @@
   <nav id="nav-links" class="nav-links" aria-label="Sections">
     <a href="#research">Research</a>
     <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
+    <a href="#papers">Papers</a>
     <a href="#open-source">Open source</a>
+    <a href="#projects">Projects</a>
     <a href="#certifications">Certifications</a>
     <a href="#skills">Skills</a>
-    <a href="#papers">Papers</a>
     <a class="nav-wide" href="#leadership">Leadership</a>
     <a href="#contact">Contact</a>
     <a class="nav-resume" href="assets/Manognya-Lokesh-Reddy-Resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -247,6 +247,460 @@
       <button type="button">2020</button>
     </div>
   </div></div>
+</section>
+
+<!-- All papers lie in one pile. The one whose entry is being read is on top. -->
+<section class="papers" id="papers" aria-labelledby="papers-title">
+  <div class="wrap">
+    <h2 id="papers-title">Papers</h2>
+    <div class="pile" aria-hidden="true"></div>
+    <ol class="entries">
+      <li data-paper="perception research data" data-page="ranging">
+        <span class="when">July 2026</span>
+        <div><a href="https://arxiv.org/abs/2607.00319" target="_blank" rel="noopener">Calibrated Multichannel Monocular Ranging From Standardized License Plates With <span class="nowrap">Metrology-Exact</span> Validation</a>
+        <p>arXiv:2607.00319, first posted as <cite><span class="nowrap">Typography-Based</span> Monocular Distance Estimation for Advanced <span class="nowrap">Driver-Assistance</span> Systems</cite></p></div>
+      </li>
+      <li data-paper="perception research ml" data-page="physics">
+        <span class="when">June 2026</span>
+        <div><a href="https://arxiv.org/abs/2604.12239" target="_blank" rel="noopener"><span class="nowrap">Physics-Grounded</span> Monocular Vehicle Distance Estimation Using Standardized License Plate Typography</a>
+        <p>ASME <span class="nowrap">DRIVN2026-191429</span>, arXiv:2604.12239</p></div>
+      </li>
+      <li data-paper="perception research" data-page="typography">
+        <span class="when">March 2026</span>
+        <div><a href="https://arxiv.org/abs/2603.22781" target="_blank" rel="noopener"><span class="nowrap">Typography-Based</span> Monocular Distance Estimation Framework for Vehicle Safety Systems</a>
+        <p>ASME <span class="nowrap">IDETC/CIE2026-195012</span>, arXiv:2603.22781</p></div>
+      </li>
+      <li id="paper-cells" data-paper="health ml data" data-page="cells">
+        <span class="when">May 2025</span>
+        <div><a href="https://www.ijaresm.com/automated-white-blood-cell-subtype-classification-a-robust-deep-learning-approach-for-precision-diagnostics" target="_blank" rel="noopener">Automated White Blood Cell Subtype Classification: A&nbsp;Robust Deep Learning Approach for Precision Diagnostics</a>
+        <p>IJARESM, volume 13, issue 5</p></div>
+      </li>
+      <li id="paper-bias" data-paper="llm health" data-page="bias">
+        <span class="when">September 2024</span>
+        <div><a href="https://www.ijisrt.com/bias-and-fairness-in-ai-models-how-can-bias-in-ai-models-be-identified-mitigated-and-prevented-in-data-science-practices" target="_blank" rel="noopener">Bias and Fairness in AI Models: How Can Bias in AI Models Be Identified, Mitigated, and Prevented in Data Science Practices?</a>
+        <p>IJISRT, volume 9, issue 9</p></div>
+      </li>
+      <li data-paper="llm" data-page="docu">
+        <span class="when">April 2024</span>
+        <div><a href="https://irjiet.com/Volume-8/Issue-4-April-2024/Docu-Detective-AI-A-Pdf-Referencing-Chatbot/2226" target="_blank" rel="noopener">Docu Detective.AI: A&nbsp;PDF Referencing Chatbot</a>
+        <p>IRJIET, volume 8, issue 4</p></div>
+      </li>
+    </ol>
+    <p class="also">See also my <a href="https://scholar.google.com/citations?user=wA3lfJ0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a>.</p>
+  </div>
+</section>
+
+<!-- Merged pull requests to other people's projects, the most widely used project first, and then what is published on its own. The laptop shows the one being read. -->
+<section class="source has-pad" id="open-source" aria-labelledby="source-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="source-title">Open source</h2><p>19 fixes merged into packages by Uber, Man Group, Posit and others, and my own datasets, model, apps and tools.</p></div>
+    <!-- One .change for each entry below, in the same order. After the +++ and @@ lines stand real lines of the pull request's diff.
+         Several fixes of one project are one large work: a *** line begins each of them, with its number and its name. -->
+    <div class="laptop" aria-hidden="true"><div class="laptop-room">
+      <img class="laptop-case" src="assets/laptop/laptop-s.webp" srcset="assets/laptop/laptop-s.webp 1050w, assets/laptop/laptop.webp 2100w" sizes="(max-width: 900px) min(132vw, 925px), min(72vw, 153vh - 153px, 1300px)" width="2100" height="1658" loading="lazy" decoding="async" alt="">
+      <img class="laptop-light" src="assets/laptop/light.webp" width="1400" height="1105" loading="lazy" decoding="async" alt="">
+      <img class="laptop-tint" src="assets/laptop/light.webp" width="1400" height="1105" loading="lazy" decoding="async" alt="">
+      <div class="laptop-screen">
+        <div class="change is-on">
+          <p class="change-head"><b>uber/causalml</b> <span class="state">9 merged</span></p>
+<pre>
+*** #1171 Compute uplift tree feature importances from the split gains
++++ causalml/inference/tree/_uplift/uplifttree.py
+@@ -758 +744 @@
+-fi = np.abs(super().feature_importances_)
++++ causalml/inference/tree/_uplift/_tree.py
+@@ -88 +110 @@
++is_split = tree.children_left != -1
++importances = np.bincount(
++    tree.feature[is_split],
++    weights=(tree.weighted_n_node_samples * np.maximum(gains, 0.0))[
++        is_split
++    ],
++    minlength=tree.n_features,
++)
+*** #1369 Select bootstrap rows by position in CausalTreeRegressor
++++ causalml/inference/tree/causal/causaltree.py
+@@ -594 +599 @@
+-X_b, y_b, treatment_b = X[idxs], y[idxs], treatment[idxs]
++X_b, y_b, treatment_b = (
++    filter_index(X, idxs),
++    filter_index(y, idxs),
++    filter_index(treatment, idxs),
++)
+*** #1321 Make the F and LR filter scores independent of the units of a feature
++++ causalml/feature_selection/filters.py
+@@ -60 +68 @@
++z = ((x - x.mean()) / x.std()).to_numpy(dtype=float)
++q, _ = np.linalg.qr(np.vander(z, order + 1, increasing=True))
+@@ -115 +131 @@
+ x_tmp_name = "{}_o{}".format(feature_name, order)
+-X[x_tmp_name] = X[[feature_name]] ** order
++X[x_tmp_name] = powers[:, order - 1]
+*** #1368 Average the cross-validated pruning penalty over all folds
++++ causalml/inference/tree/causal/causaltree.py
+@@ -785 +788 @@
++alphas = np.unique(np.concatenate(paths))
+@@ -791 +804 @@
+-        score = self._honest_objective(pruned, X[test_idx], y[test_idx])
++        scores[i, j] = self._honest_objective(pruned, X_test, y_test)
+@@ -801 +808 @@
+-best = max(sorted(totals), key=lambda a: totals[a] / counts[a])
++mean_scores = scores.mean(axis=0)
++return float(alphas[mean_scores == mean_scores.max()][-1])
+*** #1378 Keep honest estimates when pruning an uplift tree
++++ causalml/inference/tree/_uplift/uplifttree.py
+@@ -363 +365 @@
++for node in internal:
++    n[node] = n[left[node]] + n[right[node]]
++    n_pos[node] = n_pos[left[node]] + n_pos[right[node]]
+@@ -364 +369 @@
+-p = np.divide(n_pos, n, out=np.zeros(n_nodes), where=n &gt; 0)
+-value[is_leaf, g, 0] = p[is_leaf]
++value[:, g, 0] = np.divide(n_pos, n, out=np.zeros(n_nodes), where=n &gt; 0)
+*** #1320 Fix true effects of multiple treatments in make_uplift_classification_logistic
++++ causalml/dataset/classification.py
+@@ -410 +412 @@
++control_linear = df1["control_conversion_prob_linear"].values
+ for treatment_key_i in treatment_name:
+@@ -427 +430 @@
+-xb_array = df1["conversion_prob_linear"].values + (
+-    x_uplift * coef_uplift
+-).sum(axis=1)
++xb_array = control_linear + (x_uplift * coef_uplift).sum(axis=1)
+*** #1238 Return a bootstrap ATE interval per treatment in BaseDRIVLearner
++++ causalml/inference/iv/drivlearner.py
+@@ -640 +640 @@
+ cate_b = self.bootstrap(
+     X, assignment, treatment, y, p, pZ, size=bootstrap_size, seed=seed
+ )
+-ate_bootstraps[:, n] = cate_b.mean()
++ate_bootstraps[:, n] = cate_b.mean(axis=0)
+*** #1172 Fix uplift tree pruning with missing values and on a second fit
++++ causalml/inference/tree/_uplift/uplifttree.py
+@@ -271 +271 @@
++# Left by an earlier fit; the counts of this tree are not computed yet.
++self._node_group_counts = None
+@@ -440 +442 @@
+-X = check_array(X, dtype=DTYPE, accept_sparse="csc")
++X = check_array(
++    X, dtype=DTYPE, accept_sparse="csc", ensure_all_finite="allow-nan"
++)
+*** #1239 Keep stored bootstrap models after a bootstrap ATE in BaseTLearner
++++ causalml/inference/meta/tlearner.py
+@@ -397 +397 @@
+ models_t_global = deepcopy(self.models_t)
++bootstrap_models_global = getattr(self, "bootstrap_models_", None)
+@@ -421 +422 @@
+ self.models_t = deepcopy(models_t_global)
++self.bootstrap_models_ = bootstrap_models_global
+</pre>
+        </div>
+        <div class="change">
+          <p class="change-head"><b>man-group/dtale</b> <span class="state">3 merged</span></p>
+<pre>
+*** #988 Stop rounding the bounds of the outlier filter
++++ dtale/views.py
+@@ -2495 +2496 @@
+-"{column} &lt; {lower}".format(
+-    column=build_col_key(column), lower=json_float(iqr_lower)
++"{column} &lt; {lower!r}".format(
++    column=build_col_key(column), lower=float(iqr_lower)
+@@ -2501 +2502 @@
+-"{column} &gt; {upper}".format(
+-    column=build_col_key(column), upper=json_float(iqr_upper)
++"{column} &gt; {upper!r}".format(
++    column=build_col_key(column), upper=float(iqr_upper)
+*** #993 Create the selected type of bins for chart groups
++++ dtale/charts/utils.py
+@@ -779 +780 @@
+ if bin_type == "width":
+@@ -789 +781 @@
+-        pd.qcut(data[col], q=bins_val, **kwargs).astype("str"),
++    bin_data = pd.cut(data[col], bins=bins_val)
+@@ -801 +783 @@
+ else:
+@@ -817 +791 @@
+-        pd.cut(data[col], bins=equal_freq_bins, **kwargs).astype("str"),
++    bin_data = pd.qcut(data[col], q=bins_val, **qcut_kwargs)
+*** #994 Show the counts of the bins column builder next to the right bins
++++ dtale/column_builders.py
+@@ -304 +306 @@
+-counts = [int(c) for c in bin_data.groupby(bin_data.cat.codes).count().values]
++counts = bin_data.cat.codes.value_counts()
++counts = [
++    int(counts.get(code, 0)) for code in range(len(bin_data.cat.categories))
++]
+@@ -324 +329 @@
+-"{name}_data = pd.qcut(df['{col}'], bins={bins})".format(
++"{name}_data = pd.qcut(df['{col}'], q={bins})".format(
+</pre>
+        </div>
+        <div class="change">
+          <p class="change-head"><b>posit-dev/great-tables</b> #1506 <span class="state">Merged</span></p>
+<pre>
++++ great_tables/_gt_data.py
+@@ -361 +365 @@
+ formatted_cells.add((col, row))
+ new_values.setdefault(col, {})[row] = result
++if fmt.func.scale_by != 1:
++    self.scales[(col, row)] = fmt.func.scale_by
++else:
++    self.scales.pop((col, row), None)
++++ great_tables/_gridwell.py
+@@ -1017 +1017 @@
+-typed = _typed_value(orig_val, text, data_type)
++scale_by = built._body.scales.get((col.var, row_idx), 1)
++typed = _typed_value(orig_val, text, data_type, scale_by)
+@@ -1221 +1219 @@
++scaled = number * float(scale_by)
+</pre>
+        </div>
+        <div class="change">
+          <p class="change-head"><b>posit-dev/pointblank</b> #952 <span class="state">Merged</span></p>
+<pre>
++++ pointblank/datascan.py
+@@ -1572 +1578 @@
+-edges = [sorted_base[0]]
+-for i in range(1, n_bins):
+-    idx = int(i * n / n_bins)
+-    edges.append(sorted_base[min(idx, n - 1)])
++quantiles = [sorted_base[int(i * n / n_bins)] for i in range(n_bins)]
++edges = []
++for value, group in groupby(quantiles):
++    edges.append(value)
++    n_up_to = bisect_right(sorted_base, value)
+@@ -1576 +1586 @@
++        edges.append(math.nextafter(value, math.inf))
++if quantiles[-1] == lowest:
+@@ -1576 +1589 @@
++    edges = [-math.inf, lowest, math.nextafter(lowest, math.inf)]
+</pre>
+        </div>
+        <div class="change">
+          <p class="change-head"><b>csinva/imodels</b> <span class="state">5 merged</span></p>
+<pre>
+*** #355 Fix boosted rules predictions for labels other than 0 and 1
++++ imodels/rule_set/boosted_rules.py
+@@ -49 +50 @@
+-super().fit(X, y, **kwargs)
+-self.classes_ = classes
++super().fit(X, self.classes_[y.astype(int)], **kwargs)
++++ imodels/rule_set/slipper_util.py
+@@ -264 +265 @@
+-return self._rule_predict(X, self.rule)
++return self.classes_[self._rule_predict(X, self.rule).astype(int)]
+*** #349 Fix truncated coefficients and squared weights in SLIM
++++ imodels/algebraic/slim.py
+@@ -84 +84 @@
+ if sample_weight is not None:
+-    residuals = cp.multiply(sample_weight, residuals)
++    # sqrt because the residuals are squared below
++    residuals = cp.multiply(np.sqrt(sample_weight), residuals)
+@@ -95 +96 @@
+-self.model_.coef_ = w.value.astype(int)
++# solvers return values like 2.9999999, which astype would truncate
++self.model_.coef_ = np.round(w.value).astype(int)
+*** #350 Fix sample_weight handling in TaoTree
++++ imodels/tree/tao.py
+@@ -237 +237 @@
+-value[node_id] = np.mean(y_node)
++if np.sum(sample_weight_node) &gt; 0:
++    value[node_id] = np.average(
++        y_node, weights=sample_weight_node)
+@@ -304 +306 @@
+-    sample_weight_node *= np.abs(
++    # not in place: at the root this is the caller's array
++    sample_weight_node = sample_weight_node * np.abs(
+*** #356 Use shrinkage_scheme_ in HSTree CV and always apply random_state
++++ imodels/tree/hierarchical_shrinkage.py
+@@ -102 +105 @@
++if random_state is not None:
+     self.estimator_.random_state = random_state
+@@ -556 +564 @@
+-        est_hs = HSTreeClassifier(deepcopy(base_est), reg_param)
++        est_hs = HSTreeClassifier(
++            deepcopy(base_est), reg_param, self.shrinkage_scheme_)
+*** #361 Use sample_weight when centering in MarginalShrinkageLinearRegressor
++++ imodels/algebraic/marginal_shrinkage_linear_model.py
+@@ -77 +78 @@
+ self.scalar_X_ = StandardScaler()
+-X = self.scalar_X_.fit_transform(X)
++X = self.scalar_X_.fit_transform(X, sample_weight=sample_weight)
+@@ -191 +192 @@
+-return self.scalar_y_.inverse_transform(pred.reshape(-1, 1)).squeeze()
++return self.scalar_y_.inverse_transform(pred.reshape(-1, 1)).ravel()
+</pre>
+        </div>
+        <!-- Pictures of the published apps. In the second pair somebody writes a complaint and gets its score: data-rows says where the letters
+             of each row stand (left, top, right, bottom) and how many there are, data-bar where the score is, data-to how far the page is scrolled,
+             and data-still how far it is scrolled if nothing moves. -->
+        <div class="change">
+          <p class="change-head"><b>california-disengagements-explorer</b> <span class="state is-running">Running</span></p>
+          <div class="app"><div class="app-page">
+            <picture><source media="(max-width: 600px)" srcset="assets/open-source/disengagements-s.webp" width="440" height="627" data-still="141"><img src="assets/open-source/disengagements.webp" width="860" height="950" loading="lazy" decoding="async" alt=""></picture>
+          </div></div>
+        </div>
+        <div class="change">
+          <p class="change-head"><b>phantom-braking-checker</b> <span class="state is-running">Running</span></p>
+          <div class="app"><div class="app-page">
+            <picture><source media="(max-width: 600px)" srcset="assets/open-source/phantom-braking-s-0.webp" width="440" height="922"><img src="assets/open-source/phantom-braking-0.webp" width="760" height="655" loading="lazy" decoding="async" alt=""></picture>
+            <picture><source media="(max-width: 600px)" srcset="assets/open-source/phantom-braking-s-1.webp" width="440" height="922" data-rows="37.8 61 352.9 85 43, 38.2 86 365.8 110 49" data-bar="41 494 399 512" data-to="404"><img src="assets/open-source/phantom-braking-1.webp" width="760" height="655" data-rows="65.8 62 660 86 85, 66.2 87 113.8 111 7" data-bar="69 389.6 691 407.2" data-to="297" loading="lazy" decoding="async" alt=""></picture>
+          </div></div>
+        </div>
+        <!-- Lines with > are typed, and lines with < are what the program really printed. -->
+        <div class="change">
+          <p class="change-head"><b>Manognya86/rowblame</b> <span class="state is-public">Public</span></p>
+<pre>
++++ wrong labels from scanner B
+&gt;from rowblame import blame
+&gt;
+&gt;report = blame(old, new, key="id", evaluate=evaluate,
+&gt;               columns=["scanner", "month"])
+&gt;print(report)
+&lt;whole update changed the score by +0.3629 (95% CI +0.3522 to +0.3736)
+&lt;harmful slice: scanner = 'B' (152 changed rows)
+&lt;reverting it changes the score by +0.1164 (95% CI +0.1059 to +0.1269)
+&lt;compared with reverting as many random changed rows: 95% CI +0.1220 to +0.1485
+&lt;models trained: 158
+</pre>
+        </div>
+        <div class="change">
+          <p class="change-head"><b>Manognya86/neverfirst</b> <span class="state is-public">Public</span></p>
+<pre>
++++ a square, and a point inside it
+&gt;import numpy as np
+&gt;from neverfirst import best_rank
+&gt;
+&gt;X = np.array([[1, 1], [1, -1], [-1, 1], [-1, -1], [0.1, 0.0]])
+&gt;item = best_rank(X, 4)
+&gt;print(item.dark)  # can no query rank it first?
+&lt;True
+&gt;print(item.certificates)  # the items that always beat or tie it
+&lt;[(array([0, 1, 3]), array([0.5 , 0.05, 0.45]))]
+</pre>
+        </div>
+      </div>
+    </div></div>
+    <!-- A pad with one key for each entry below, in the same order. The names of its rows stand on the metal. A work of several fixes has a
+         key two or three places wide (is-2, is-3), with a light for each of them. -->
+    <div class="pad js-only" aria-hidden="true"><div class="pad-case">
+      <div class="bank"><b>Uber<i> CausalML</i></b><div>
+        <button class="key is-3" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M10.9 6.3 7.7 10.5M13.1 6.3l3.2 4.2M16.6 13.9l-1.8 3.9M18.6 13.9l1.4 3.8"/><circle cx="12" cy="4.7" r="1.9"/><circle cx="6.6" cy="12.1" r="1.9"/><circle cx="17.6" cy="12.1" r="1.9"/><circle cx="14" cy="19.5" r="1.9"/><circle cx="20.8" cy="19.5" r="1.9"/></svg><span>9 fixes</span><i class="lights"></i></button>
+      </div></div>
+      <div class="bank"><b>Man Group<i> D-Tale</i></b><div>
+        <button class="key is-2" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3 20.4h18M5.6 16.8v-3.6M9.9 16.8V8.4M14.1 16.8v-5.6"/><circle cx="18.4" cy="5.2" r="1.9"/></svg><span>3 fixes</span><i class="lights"></i></button>
+      </div></div>
+      <div class="bank"><b>Posit</b><div>
+        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M5.2 4h13.6A2.2 2.2 0 0 1 21 6.2v11.6a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 17.8V6.2A2.2 2.2 0 0 1 5.2 4zM3 9.4h18M3 14.7h18M9.4 9.4V20"/></svg><span>Tables</span></button>
+        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="m8 12.4 2.8 2.8 5.4-5.9"/></svg><span>Checks</span></button>
+      </div></div>
+      <div class="bank"><b>imodels</b><div>
+        <button class="key is-3" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 3.4v17M8.2 20.4h7.6M5 6.4h14M5 6.4 2.4 13.2h5.2zM19 6.4l-2.6 6.8h5.2zM2.4 13.2a2.6 2.6 0 0 0 5.2 0M16.4 13.2a2.6 2.6 0 0 0 5.2 0"/></svg><span>5 fixes</span><i class="lights"></i></button>
+      </div></div>
+      <div class="bank is-running"><b>Hugging Face<i>, Kaggle</i></b><div>
+        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.3"/><path d="M3.2 10.4l6.5 1.2M20.8 10.4l-6.5 1.2M12 14.3V21"/></svg><span>Driving</span></button>
+        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.8"/><path d="M12 9v3.4M12 15v.1M4.7 5.4a10 10 0 0 0 0 13.2M19.3 5.4a10 10 0 0 1 0 13.2"/></svg><span>Braking</span></button>
+      </div></div>
+      <div class="bank is-public"><b>Tools</b><div>
+        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3 4.4h18M3 8.9h18M3 19.6h18"/><rect x="3" y="12.4" width="18" height="3.7" rx="1" fill="currentColor"/></svg><span>rowblame</span></button>
+        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><g fill="currentColor"><circle cx="5" cy="5" r="1.9"/><circle cx="19" cy="5" r="1.9"/><circle cx="5" cy="19" r="1.9"/><circle cx="19" cy="19" r="1.9"/></g><circle cx="12.8" cy="11.4" r="1.7"/></svg><span>neverfirst</span></button>
+      </div></div>
+    </div></div>
+    <div class="source-groups">
+      <div class="source-group">
+        <h3>Uber&rsquo;s CausalML</h3>
+        <p>A library for causal inference, with over 6,000 stars on GitHub.</p>
+        <ol class="entries">
+          <li id="causalml" data-brief="ml:4 data:3">
+            <span class="when">December 2026</span>
+            <div><a href="https://github.com/uber/causalml/pulls?q=is%3Apr+is%3Amerged+author%3AManognya86" target="_blank" rel="noopener">Nine fixes for trees, filters and intervals</a>
+            <p data-line>In a test with shuffled data, no estimate lay inside its confidence interval. Now 94% do.</p>
+            <p class="fixes"><a href="https://github.com/uber/causalml/pull/1171" target="_blank" rel="noopener">Split gains</a> <a id="causalml-shuffled" href="https://github.com/uber/causalml/pull/1369" target="_blank" rel="noopener">Shuffled rows</a> <a id="causalml-filters" href="https://github.com/uber/causalml/pull/1321" target="_blank" rel="noopener">Filter scores</a> <a id="causalml-folds" href="https://github.com/uber/causalml/pull/1368" target="_blank" rel="noopener">Cross-validation</a> <a id="causalml-honest" href="https://github.com/uber/causalml/pull/1378" target="_blank" rel="noopener">Honest trees</a> <a id="causalml-effects" href="https://github.com/uber/causalml/pull/1320" target="_blank" rel="noopener">True effects</a> <a id="causalml-intervals" href="https://github.com/uber/causalml/pull/1238" target="_blank" rel="noopener">Intervals</a> <a id="causalml-pruning" href="https://github.com/uber/causalml/pull/1172" target="_blank" rel="noopener">Missing values</a> <a id="causalml-bootstraps" href="https://github.com/uber/causalml/pull/1239" target="_blank" rel="noopener">Stored models</a></p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="source-group">
+        <h3>Man Group&rsquo;s D-Tale</h3>
+        <p>A visualizer for pandas data, with over 5,300 stars on GitHub.</p>
+        <ol class="entries">
+          <li id="dtale">
+            <span class="when">December 2026</span>
+            <div><a href="https://github.com/man-group/dtale/pulls?q=is%3Apr+is%3Amerged+author%3AManognya86" target="_blank" rel="noopener">Three fixes for outliers, charts and bins</a>
+            <p>In 1,000 daily returns, the outlier filter used to select all rows instead of the 63 outliers.</p>
+            <p class="fixes"><a id="dtale-outliers" href="https://github.com/man-group/dtale/pull/988" target="_blank" rel="noopener">Outlier filter</a> <a id="dtale-groups" href="https://github.com/man-group/dtale/pull/993" target="_blank" rel="noopener">Chart groups</a> <a id="dtale-bins" href="https://github.com/man-group/dtale/pull/994" target="_blank" rel="noopener">Bin counts</a></p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="source-group">
+        <h3>Posit&rsquo;s Great Tables</h3>
+        <p>A Python package for display tables, with over 2,900 stars on GitHub.</p>
+        <ol class="entries">
+          <li id="great-tables">
+            <span class="when">December 2026</span>
+            <div><a href="https://github.com/posit-dev/great-tables/pull/1506" target="_blank" rel="noopener">Read numbers scaled with scale_by= as the values they show in as_gridwell()</a>
+            <p>A saved Excel file now holds the numbers that the table shows. A weight of 1.234 tonnes, shown as 1,234&nbsp;kg, used to be saved as 1.234.</p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="source-group">
+        <h3>Posit&rsquo;s Pointblank</h3>
+        <p>A Python package for data validation, with over 600 stars on GitHub.</p>
+        <ol class="entries">
+          <li id="pointblank">
+            <span class="when">December 2026</span>
+            <div><a href="https://github.com/posit-dev/pointblank/pull/952" target="_blank" rel="noopener">Find drift in numeric columns where one value is very common</a>
+            <p>Drift is now found in columns like a flag that is rarely 1. A rise from 5% to 50% used to go unnoticed.</p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="source-group">
+        <h3>imodels</h3>
+        <p>A Python package for interpretable models, with over 1,600 stars on GitHub.</p>
+        <ol class="entries">
+          <li id="imodels">
+            <span class="when">December 2026</span>
+            <div><a href="https://github.com/csinva/imodels/pulls?q=is%3Apr+is%3Amerged+author%3AManognya86" target="_blank" rel="noopener">Five fixes for rules, trees and weights</a>
+            <p>With &ldquo;yes&rdquo; and &ldquo;no&rdquo; instead of 1 and 0, the accuracy of boosted rules used to drop from 94% to 53%.</p>
+            <p class="fixes"><a id="imodels-classes" href="https://github.com/csinva/imodels/pull/355" target="_blank" rel="noopener">Class labels</a> <a id="imodels-slim" href="https://github.com/csinva/imodels/pull/349" target="_blank" rel="noopener">SLIM</a> <a id="imodels-tao" href="https://github.com/csinva/imodels/pull/350" target="_blank" rel="noopener">TaoTree</a> <a id="imodels-shrinkage" href="https://github.com/csinva/imodels/pull/356" target="_blank" rel="noopener">Shrinkage</a> <a id="imodels-centering" href="https://github.com/csinva/imodels/pull/361" target="_blank" rel="noopener">Centering</a></p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="source-group">
+        <h3>Hugging Face and Kaggle</h3>
+        <p>Two datasets, a model, two apps and two notebooks about cars that drive or brake by themselves.</p>
+        <ol class="entries">
+          <li id="california-disengagements" data-brief="perception:9 data:4">
+            <span class="when">December 2026</span>
+            <div><a href="https://huggingface.co/spaces/Manognya86/california-disengagements-explorer" target="_blank" rel="noopener">California Disengagements Explorer</a>
+            <p data-line>Interactive charts of every time that a <span class="nowrap">self-driving</span> test car in California left <span class="nowrap">self-driving</span> mode: 53,086 reports from 2020 to 2024. The dataset merges 28 files from the state&rsquo;s DMV.</p>
+            <p class="project-links"><a href="https://huggingface.co/datasets/Manognya86/california-self-driving-disengagements" target="_blank" rel="noopener" aria-label="California disengagements dataset on Hugging Face">Dataset</a> <a href="https://www.kaggle.com/datasets/manognyal/california-self-driving-disengagements-2020-2024" target="_blank" rel="noopener" aria-label="California disengagements dataset on Kaggle">Kaggle</a> <a href="https://www.kaggle.com/code/manognyal/self-driving-takeovers-a-99-score-to-distrust" target="_blank" rel="noopener" aria-label="Notebook about the California disengagements">Notebook</a></p></div>
+          </li>
+          <li id="phantom-braking">
+            <span class="when">December 2026</span>
+            <div><a href="https://huggingface.co/spaces/Manognya86/phantom-braking-checker" target="_blank" rel="noopener">Phantom Braking Checker</a>
+            <p>Scores how much a complaint sounds like phantom braking, when a car brakes by itself for no reason. Its dataset holds 46,835 complaints to NHTSA, the US <span class="nowrap">road-safety</span> agency.</p>
+            <p class="project-links"><a href="https://huggingface.co/Manognya86/phantom-braking-classifier" target="_blank" rel="noopener" aria-label="Phantom braking model on Hugging Face">Model</a> <a href="https://huggingface.co/datasets/Manognya86/phantom-braking-complaints" target="_blank" rel="noopener" aria-label="Phantom braking dataset on Hugging Face">Dataset</a> <a href="https://www.kaggle.com/datasets/manognyal/phantom-braking-complaints-nhtsa-2018-2024-cars" target="_blank" rel="noopener" aria-label="Phantom braking dataset on Kaggle">Kaggle</a> <a href="https://www.kaggle.com/code/manognyal/phantom-braking-text-classifier-vs-rules" target="_blank" rel="noopener" aria-label="Notebook about phantom braking">Notebook</a></p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="source-group">
+        <h3>Tools on GitHub</h3>
+        <p>Two Python packages of my own, under the MIT license.</p>
+        <ol class="entries">
+          <li id="rowblame">
+            <span class="when">December 2026</span>
+            <div><a href="https://github.com/Manognya86/rowblame" target="_blank" rel="noopener">rowblame</a>
+            <p>Finds which part of a data update hurts a model, even when the update helps overall. It takes the changed rows back slice by slice and trains again each time.</p></div>
+          </li>
+          <li id="neverfirst">
+            <span class="when">December 2026</span>
+            <div><a href="https://github.com/Manognya86/neverfirst" target="_blank" rel="noopener">neverfirst</a>
+            <p>Finds the items in a vector index that no query can ever rank first, and proves it. A search or a recommender would never put them on top.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- Effect 4 (3D product flip). -->
@@ -451,365 +905,6 @@
   </div>
 </section>
 
-<!-- Merged pull requests to other people's projects, the most widely used project first, and then what is published on its own. The laptop shows the one being read. -->
-<section class="source has-pad" id="open-source" aria-labelledby="source-title">
-  <div class="wrap">
-    <div class="section-head"><h2 id="source-title">Open source</h2><p>Fixes merged into packages by Uber, Posit and others, and datasets, a model, apps and tools of my own.</p></div>
-    <!-- One .change for each entry below, in the same order. After the +++ and @@ lines stand real lines of the pull request's diff. -->
-    <div class="laptop" aria-hidden="true"><div class="laptop-room">
-      <img class="laptop-case" src="assets/laptop/laptop-s.webp" srcset="assets/laptop/laptop-s.webp 1050w, assets/laptop/laptop.webp 2100w" sizes="(max-width: 900px) min(132vw, 925px), min(72vw, 153vh - 153px, 1300px)" width="2100" height="1658" loading="lazy" decoding="async" alt="">
-      <img class="laptop-light" src="assets/laptop/light.webp" width="1400" height="1105" loading="lazy" decoding="async" alt="">
-      <img class="laptop-tint" src="assets/laptop/light.webp" width="1400" height="1105" loading="lazy" decoding="async" alt="">
-      <div class="laptop-screen">
-        <div class="change is-on">
-          <p class="change-head"><b>uber/causalml</b> #1171 <span class="state">Merged</span></p>
-<pre>
-+++ causalml/inference/tree/_uplift/uplifttree.py
-@@ -758 +744 @@
--fi = np.abs(super().feature_importances_)
--total = fi.sum()
--return fi / total if total &gt; 0 else fi
-+++ causalml/inference/tree/_uplift/_tree.py
-@@ -88 +110 @@
-+    is_split = tree.children_left != -1
-+    importances = np.bincount(
-+        tree.feature[is_split],
-+        weights=(tree.weighted_n_node_samples * np.maximum(gains, 0.0))[
-+            is_split
-+        ],
-+        minlength=tree.n_features,
-+    )
-+total = importances.sum()
-+return importances / total if total &gt; 0 else importances
-</pre>
-        </div>
-        <div class="change">
-          <p class="change-head"><b>uber/causalml</b> #1321 <span class="state">Merged</span></p>
-<pre>
-+++ causalml/feature_selection/filters.py
-@@ -60 +60 @@
-+def _orthogonal_powers(x, order):
-@@ -60 +68 @@
-+    z = ((x - x.mean()) / x.std()).to_numpy(dtype=float)
-+    q, _ = np.linalg.qr(np.vander(z, order + 1, increasing=True))
-@@ -60 +71 @@
-+    return q[:, 1:] * np.sqrt(len(q))
-@@ -108 +122 @@
-+powers = _orthogonal_powers(X[feature_name], order)
-+X[feature_name] = powers[:, 0]
-@@ -115 +131 @@
- x_tmp_name = "{}_o{}".format(feature_name, order)
--X[x_tmp_name] = X[[feature_name]] ** order
-+X[x_tmp_name] = powers[:, order - 1]
-</pre>
-        </div>
-        <div class="change">
-          <p class="change-head"><b>uber/causalml</b> #1320 <span class="state">Merged</span></p>
-<pre>
-+++ causalml/dataset/classification.py
-@@ -410 +412 @@
-+control_linear = df1["control_conversion_prob_linear"].values
- for treatment_key_i in treatment_name:
-@@ -427 +430 @@
--xb_array = df1["conversion_prob_linear"].values + (
--    x_uplift * coef_uplift
--).sum(axis=1)
-+xb_array = control_linear + (x_uplift * coef_uplift).sum(axis=1)
-@@ -437 +438 @@
--df1["%s_conversion_prob_linear" % (treatment_key_i)] = df1[
--    "conversion_prob_linear"
--].values
-+df1["%s_conversion_prob_linear" % (treatment_key_i)] = control_linear
-</pre>
-        </div>
-        <div class="change">
-          <p class="change-head"><b>uber/causalml</b> #1238 <span class="state">Merged</span></p>
-<pre>
-+++ causalml/inference/iv/drivlearner.py
-@@ -640 +640 @@
- cate_b = self.bootstrap(
-     X, assignment, treatment, y, p, pZ, size=bootstrap_size, seed=seed
- )
--ate_bootstraps[:, n] = cate_b.mean()
-+ate_bootstraps[:, n] = cate_b.mean(axis=0)
-+++ tests/test_ivlearner.py
-@@ -233 +253 @@
-+# Each arm has its own interval, around its own estimate
-+assert ate.shape == lb.shape == ub.shape == (2,)
-+assert (lb &lt; ate).all() and (ate &lt; ub).all()
-+assert ub[0] &lt; lb[1]
-</pre>
-        </div>
-        <div class="change">
-          <p class="change-head"><b>uber/causalml</b> #1172 <span class="state">Merged</span></p>
-<pre>
-+++ causalml/inference/tree/_uplift/uplifttree.py
-@@ -270 +270 @@
- X_prune, w_prune, y_prune = holdout
-+# Left by an earlier fit; the counts of this tree are not computed yet.
-+self._node_group_counts = None
- self.n_nodes_before_pruning_ = self.tree_.node_count
-@@ -440 +442 @@
--X = check_array(X, dtype=DTYPE, accept_sparse="csc")
-+X = check_array(
-+    X, dtype=DTYPE, accept_sparse="csc", ensure_all_finite="allow-nan"
-+)
- treatment = np.asarray(treatment)
-</pre>
-        </div>
-        <div class="change">
-          <p class="change-head"><b>uber/causalml</b> #1239 <span class="state">Merged</span></p>
-<pre>
-+++ causalml/inference/meta/tlearner.py
-@@ -396 +396 @@
- model_c_global = deepcopy(self.model_c)
- models_t_global = deepcopy(self.models_t)
-+bootstrap_models_global = getattr(self, "bootstrap_models_", None)
-@@ -419 +420 @@
- self.model_c = deepcopy(model_c_global)
- self.models_c = {group: self.model_c for group in self.t_groups}
- self.models_t = deepcopy(models_t_global)
-+self.bootstrap_models_ = bootstrap_models_global
-+++ tests/test_meta_learners.py
-@@ -2908 +2912 @@
-+before = learner.predict(_X, return_ci=True)
-@@ -2908 +2918 @@
-+np.testing.assert_allclose(learner.predict(_X, return_ci=True), before)
-</pre>
-        </div>
-        <div class="change">
-          <p class="change-head"><b>posit-dev/great-tables</b> #1506 <span class="state">Merged</span></p>
-<pre>
-+++ great_tables/_gt_data.py
-@@ -361 +365 @@
- formatted_cells.add((col, row))
- new_values.setdefault(col, {})[row] = result
-+if fmt.func.scale_by != 1:
-+    self.scales[(col, row)] = fmt.func.scale_by
-+else:
-+    self.scales.pop((col, row), None)
-+++ great_tables/_gridwell.py
-@@ -1017 +1017 @@
--typed = _typed_value(orig_val, text, data_type)
-+scale_by = built._body.scales.get((col.var, row_idx), 1)
-+typed = _typed_value(orig_val, text, data_type, scale_by)
-@@ -1221 +1219 @@
-+scaled = number * float(scale_by)
-</pre>
-        </div>
-        <div class="change">
-          <p class="change-head"><b>csinva/imodels</b> #349 <span class="state">Merged</span></p>
-<pre>
-+++ imodels/algebraic/slim.py
-@@ -83 +83 @@
- residuals = X @ w - y
- if sample_weight is not None:
--    residuals = cp.multiply(sample_weight, residuals)
-+    # sqrt because the residuals are squared below
-+    residuals = cp.multiply(np.sqrt(sample_weight), residuals)
-@@ -94 +95 @@
- prob.solve()
--self.model_.coef_ = w.value.astype(int)
-+# solvers return values like 2.9999999, which astype would truncate
-+self.model_.coef_ = np.round(w.value).astype(int)
- self.model_.intercept_ = 0
-</pre>
-        </div>
-        <div class="change">
-          <p class="change-head"><b>csinva/imodels</b> #350 <span class="state">Merged</span></p>
-<pre>
-+++ imodels/tree/tao.py
-@@ -237 +237 @@
--value[node_id] = np.mean(y_node)
-+if np.sum(sample_weight_node) &gt; 0:
-+    value[node_id] = np.average(
-+        y_node, weights=sample_weight_node)
-@@ -303 +305 @@
- if self.weight_errors:
--    sample_weight_node *= np.abs(
-+    # not in place: at the root this is the caller's array
-+    sample_weight_node = sample_weight_node * np.abs(
-         y_node_absolute_errors[:, 1] - y_node_absolute_errors[:, 0])
-</pre>
-        </div>
-        <!-- Pictures of the published apps. In the second pair somebody writes a complaint and gets its score: data-rows says where the letters
-             of each row stand (left, top, right, bottom) and how many there are, data-bar where the score is, data-to how far the page is scrolled,
-             and data-still how far it is scrolled if nothing moves. -->
-        <div class="change">
-          <p class="change-head"><b>california-disengagements-explorer</b> <span class="state is-running">Running</span></p>
-          <div class="app"><div class="app-page">
-            <picture><source media="(max-width: 600px)" srcset="assets/open-source/disengagements-s.webp" width="440" height="627" data-still="141"><img src="assets/open-source/disengagements.webp" width="860" height="950" loading="lazy" decoding="async" alt=""></picture>
-          </div></div>
-        </div>
-        <div class="change">
-          <p class="change-head"><b>phantom-braking-checker</b> <span class="state is-running">Running</span></p>
-          <div class="app"><div class="app-page">
-            <picture><source media="(max-width: 600px)" srcset="assets/open-source/phantom-braking-s-0.webp" width="440" height="922"><img src="assets/open-source/phantom-braking-0.webp" width="760" height="655" loading="lazy" decoding="async" alt=""></picture>
-            <picture><source media="(max-width: 600px)" srcset="assets/open-source/phantom-braking-s-1.webp" width="440" height="922" data-rows="37.8 61 352.9 85 43, 38.2 86 365.8 110 49" data-bar="41 494 399 512" data-to="404"><img src="assets/open-source/phantom-braking-1.webp" width="760" height="655" data-rows="65.8 62 660 86 85, 66.2 87 113.8 111 7" data-bar="69 389.6 691 407.2" data-to="297" loading="lazy" decoding="async" alt=""></picture>
-          </div></div>
-        </div>
-        <!-- Lines with > are typed, and lines with < are what the program really printed. -->
-        <div class="change">
-          <p class="change-head"><b>Manognya86/rowblame</b> <span class="state is-public">Public</span></p>
-<pre>
-+++ wrong labels from scanner B
-&gt;from rowblame import blame
-&gt;
-&gt;report = blame(old, new, key="id", evaluate=evaluate,
-&gt;               columns=["scanner", "month"])
-&gt;print(report)
-&lt;whole update changed the score by +0.3629 (95% CI +0.3522 to +0.3736)
-&lt;harmful slice: scanner = 'B' (152 changed rows)
-&lt;reverting it changes the score by +0.1164 (95% CI +0.1059 to +0.1269)
-&lt;compared with reverting as many random changed rows: 95% CI +0.1220 to +0.1485
-&lt;models trained: 158
-</pre>
-        </div>
-        <div class="change">
-          <p class="change-head"><b>Manognya86/neverfirst</b> <span class="state is-public">Public</span></p>
-<pre>
-+++ a square, and a point inside it
-&gt;import numpy as np
-&gt;from neverfirst import best_rank
-&gt;
-&gt;X = np.array([[1, 1], [1, -1], [-1, 1], [-1, -1], [0.1, 0.0]])
-&gt;item = best_rank(X, 4)
-&gt;print(item.dark)  # can no query rank it first?
-&lt;True
-&gt;print(item.certificates)  # the items that always beat or tie it
-&lt;[(array([0, 1, 3]), array([0.5 , 0.05, 0.45]))]
-</pre>
-        </div>
-      </div>
-    </div></div>
-    <!-- A pad with one key for each entry below, in the same order. The names of its rows stand on the metal. -->
-    <div class="pad js-only" aria-hidden="true"><div class="pad-case">
-      <div class="bank"><b>Uber</b><div>
-        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M10.9 6.3 7.7 10.5M13.1 6.3l3.2 4.2M16.6 13.9l-1.8 3.9M18.6 13.9l1.4 3.8"/><circle cx="12" cy="4.7" r="1.9"/><circle cx="6.6" cy="12.1" r="1.9"/><circle cx="17.6" cy="12.1" r="1.9"/><circle cx="14" cy="19.5" r="1.9"/><circle cx="20.8" cy="19.5" r="1.9"/></svg><span>Split gains</span></button>
-        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3.4 4.8h17.2l-6.6 7.7v6.9l-4-2.2v-4.7z"/></svg><span>Filter scores</span></button>
-        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3 20.4h18M8 16.2v-5.4M5.4 13 8 10.4l2.6 2.6M16 16.2V4.2M13.4 6.6 16 4l2.6 2.6"/></svg><span>True effects</span></button>
-        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3 5.6h9.6M3 3.6v4M12.6 3.6v4M8 12h9.6M8 10v4M17.6 10v4M11.4 18.4H21M11.4 16.4v4M21 16.4v4"/><g fill="currentColor"><circle cx="7.4" cy="5.6" r="1.2"/><circle cx="13.2" cy="12" r="1.2"/><circle cx="16.6" cy="18.4" r="1.2"/></g></svg><span>Intervals</span></button>
-        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="6" cy="6.4" r="2.7"/><circle cx="6" cy="17.6" r="2.7"/><path d="M8.3 7.9 21 16.8M8.3 16.1 21 7.2"/></svg><span>Pruning</span></button>
-        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="m12 3.4 8.8 4.3L12 12 3.2 7.7zM3.2 12.1l8.8 4.3 8.8-4.3M3.2 16.4l8.8 4.3 8.8-4.3"/></svg><span>Bootstraps</span></button>
-      </div></div>
-      <div class="bank"><b>Posit</b><div>
-        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M5.2 4h13.6A2.2 2.2 0 0 1 21 6.2v11.6a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 17.8V6.2A2.2 2.2 0 0 1 5.2 4zM3 9.4h18M3 14.7h18M9.4 9.4V20"/></svg><span>Tables</span></button>
-      </div></div>
-      <div class="bank"><b>imodels</b><div>
-        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3 5.8h8.4M16.2 5.8H21M3 12h2.6M10.4 12H21M3 18.2h10.6M18.4 18.2H21"/><circle cx="13.8" cy="5.8" r="2.3"/><circle cx="8" cy="12" r="2.3"/><circle cx="16" cy="18.2" r="2.3"/></svg><span>SLIM</span></button>
-        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 3.4v17M8.2 20.4h7.6M5 6.4h14M5 6.4 2.4 13.2h5.2zM19 6.4l-2.6 6.8h5.2zM2.4 13.2a2.6 2.6 0 0 0 5.2 0M16.4 13.2a2.6 2.6 0 0 0 5.2 0"/></svg><span>TaoTree</span></button>
-      </div></div>
-      <div class="bank is-running"><b>Hugging Face<i>, Kaggle</i></b><div>
-        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.3"/><path d="M3.2 10.4l6.5 1.2M20.8 10.4l-6.5 1.2M12 14.3V21"/></svg><span>Driving</span></button>
-        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.8"/><path d="M12 9v3.4M12 15v.1M4.7 5.4a10 10 0 0 0 0 13.2M19.3 5.4a10 10 0 0 1 0 13.2"/></svg><span>Braking</span></button>
-      </div></div>
-      <div class="bank is-public"><b>Tools</b><div>
-        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3 4.4h18M3 8.9h18M3 19.6h18"/><rect x="3" y="12.4" width="18" height="3.7" rx="1" fill="currentColor"/></svg><span>rowblame</span></button>
-        <button class="key" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><g fill="currentColor"><circle cx="5" cy="5" r="1.9"/><circle cx="19" cy="5" r="1.9"/><circle cx="5" cy="19" r="1.9"/><circle cx="19" cy="19" r="1.9"/></g><circle cx="12.8" cy="11.4" r="1.7"/></svg><span>neverfirst</span></button>
-      </div></div>
-    </div></div>
-    <div class="source-groups">
-      <div class="source-group">
-        <h3>Uber&rsquo;s CausalML</h3>
-        <p>Six fixes merged. A library for uplift modeling and causal inference, with over 6,000 stars on GitHub.</p>
-        <ol class="entries">
-          <li id="causalml" data-brief="ml:4 data:3">
-            <span class="when">December 2026</span>
-            <div><a href="https://github.com/uber/causalml/pull/1171" target="_blank" rel="noopener">Compute uplift tree feature importances from the split gains</a>
-            <p data-line>Every split of an uplift tree now counts by its gain. In version 0.18.0, forests could give a feature negative importance.</p></div>
-          </li>
-          <li id="causalml-filters">
-            <span class="when">December 2026</span>
-            <div><a href="https://github.com/uber/causalml/pull/1321" target="_blank" rel="noopener">Make the F and LR filter scores independent of the units of a feature</a>
-            <p>A feature now gets the same score in any unit. A useful one in square feet could rank below noise, just because its numbers are large.</p></div>
-          </li>
-          <li id="causalml-effects">
-            <span class="when">December 2026</span>
-            <div><a href="https://github.com/uber/causalml/pull/1320" target="_blank" rel="noopener">Fix true effects of multiple treatments in make_<wbr>uplift_<wbr>classification_<wbr>logistic</a>
-            <p>When it generates test data, every treatment now starts from the control group. A treatment without any effect could be given a true effect of 0.10.</p></div>
-          </li>
-          <li id="causalml-intervals">
-            <span class="when">December 2026</span>
-            <div><a href="https://github.com/uber/causalml/pull/1238" target="_blank" rel="noopener">Return a bootstrap ATE interval per treatment in BaseDRIVLearner</a>
-            <p>Each treatment now gets a bootstrap interval for its own average effect. They used to share one, so an estimate of 1.21 could come with an interval from 3.31 to 3.55.</p></div>
-          </li>
-          <li id="causalml-pruning">
-            <span class="when">December 2026</span>
-            <div><a href="https://github.com/uber/causalml/pull/1172" target="_blank" rel="noopener">Fix uplift tree pruning with missing values and on a second fit</a>
-            <p>Pruning now accepts missing values, as fitting and predicting already did, and no longer fails when the same tree is fitted again. In a loop of 20 fits, 19 used to fail.</p></div>
-          </li>
-          <li id="causalml-bootstraps">
-            <span class="when">December 2026</span>
-            <div><a href="https://github.com/uber/causalml/pull/1239" target="_blank" rel="noopener">Keep stored bootstrap models after a bootstrap ATE in BaseTLearner</a>
-            <p>Estimating an average effect no longer discards the stored bootstrap models. The next prediction with intervals used to fail without them.</p></div>
-          </li>
-        </ol>
-      </div>
-      <div class="source-group">
-        <h3>Posit&rsquo;s Great Tables</h3>
-        <p>One fix merged. A Python package for display tables, with over 2,900 stars on GitHub.</p>
-        <ol class="entries">
-          <li id="great-tables">
-            <span class="when">December 2026</span>
-            <div><a href="https://github.com/posit-dev/great-tables/pull/1506" target="_blank" rel="noopener">Read numbers scaled with scale_by= as the values they show in as_gridwell()</a>
-            <p>A saved Excel file now holds the numbers that the table shows. A weight of 1.234 tonnes, shown as 1,234&nbsp;kg, used to be saved as 1.234.</p></div>
-          </li>
-        </ol>
-      </div>
-      <div class="source-group">
-        <h3>imodels</h3>
-        <p>Two fixes merged. A Python package for interpretable models, with over 1,600 stars on GitHub.</p>
-        <ol class="entries">
-          <li id="imodels-slim">
-            <span class="when">December 2026</span>
-            <div><a href="https://github.com/csinva/imodels/pull/349" target="_blank" rel="noopener">Fix truncated coefficients and squared weights in SLIM</a>
-            <p>Solver results such as 2.9999999 are now rounded to 3 instead of cut to 2, and sample weights are no longer squared.</p></div>
-          </li>
-          <li id="imodels-tao">
-            <span class="when">December 2026</span>
-            <div><a href="https://github.com/csinva/imodels/pull/350" target="_blank" rel="noopener">Fix sample_weight handling in TaoTree</a>
-            <p>Each leaf of a weighted regression tree now predicts the weighted mean, and the caller&rsquo;s sample weights stay as they are.</p></div>
-          </li>
-        </ol>
-      </div>
-      <div class="source-group">
-        <h3>Hugging Face and Kaggle</h3>
-        <p>Two datasets, a model, two apps and two notebooks about cars that drive or brake by themselves.</p>
-        <ol class="entries">
-          <li id="california-disengagements" data-brief="perception:9 data:4">
-            <span class="when">December 2026</span>
-            <div><a href="https://huggingface.co/spaces/Manognya86/california-disengagements-explorer" target="_blank" rel="noopener">California Disengagements Explorer</a>
-            <p data-line>Interactive charts of every time that a <span class="nowrap">self-driving</span> test car in California left <span class="nowrap">self-driving</span> mode: 53,086 reports from 2020 to 2024. The dataset merges 28 files from the state&rsquo;s DMV.</p>
-            <p class="project-links"><a href="https://huggingface.co/datasets/Manognya86/california-self-driving-disengagements" target="_blank" rel="noopener" aria-label="California disengagements dataset on Hugging Face">Dataset</a> <a href="https://www.kaggle.com/datasets/manognyal/california-self-driving-disengagements-2020-2024" target="_blank" rel="noopener" aria-label="California disengagements dataset on Kaggle">Kaggle</a> <a href="https://www.kaggle.com/code/manognyal/self-driving-takeovers-a-99-score-to-distrust" target="_blank" rel="noopener" aria-label="Notebook about the California disengagements">Notebook</a></p></div>
-          </li>
-          <li id="phantom-braking">
-            <span class="when">December 2026</span>
-            <div><a href="https://huggingface.co/spaces/Manognya86/phantom-braking-checker" target="_blank" rel="noopener">Phantom Braking Checker</a>
-            <p>Scores how much a complaint sounds like phantom braking, when a car brakes by itself for no reason. Its dataset holds 46,835 complaints to NHTSA, the US <span class="nowrap">road-safety</span> agency.</p>
-            <p class="project-links"><a href="https://huggingface.co/Manognya86/phantom-braking-classifier" target="_blank" rel="noopener" aria-label="Phantom braking model on Hugging Face">Model</a> <a href="https://huggingface.co/datasets/Manognya86/phantom-braking-complaints" target="_blank" rel="noopener" aria-label="Phantom braking dataset on Hugging Face">Dataset</a> <a href="https://www.kaggle.com/datasets/manognyal/phantom-braking-complaints-nhtsa-2018-2024-cars" target="_blank" rel="noopener" aria-label="Phantom braking dataset on Kaggle">Kaggle</a> <a href="https://www.kaggle.com/code/manognyal/phantom-braking-text-classifier-vs-rules" target="_blank" rel="noopener" aria-label="Notebook about phantom braking">Notebook</a></p></div>
-          </li>
-        </ol>
-      </div>
-      <div class="source-group">
-        <h3>Tools on GitHub</h3>
-        <p>Two Python packages of my own, under the MIT license.</p>
-        <ol class="entries">
-          <li id="rowblame">
-            <span class="when">December 2026</span>
-            <div><a href="https://github.com/Manognya86/rowblame" target="_blank" rel="noopener">rowblame</a>
-            <p>Finds which part of a data update hurts a model, even when the update helps overall. It takes the changed rows back slice by slice and trains again each time.</p></div>
-          </li>
-          <li id="neverfirst">
-            <span class="when">December 2026</span>
-            <div><a href="https://github.com/Manognya86/neverfirst" target="_blank" rel="noopener">neverfirst</a>
-            <p>Finds the items in a vector index that no query can ever rank first, and proves it. A search or a recommender would never put them on top.</p></div>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- The certificate and the badges are the real ones. -->
 <section class="certs" id="certifications" aria-labelledby="certs-title">
   <div class="wrap">
@@ -866,47 +961,6 @@
   <div class="tank gl-only" aria-hidden="true"></div>
   <div class="tank-bar gl-only">
     <button class="shake" type="button">Shake the batteries</button>
-  </div>
-</section>
-
-<!-- Plain, quiet sections. -->
-<section class="papers" id="papers" aria-labelledby="papers-title">
-  <div class="wrap">
-    <h2 id="papers-title">Papers</h2>
-    <div class="pile" aria-hidden="true"></div>
-    <ol class="entries">
-      <li data-paper="perception research data" data-page="ranging">
-        <span class="when">July 2026</span>
-        <div><a href="https://arxiv.org/abs/2607.00319" target="_blank" rel="noopener">Calibrated Multichannel Monocular Ranging From Standardized License Plates With <span class="nowrap">Metrology-Exact</span> Validation</a>
-        <p>arXiv:2607.00319, first posted as <cite><span class="nowrap">Typography-Based</span> Monocular Distance Estimation for Advanced <span class="nowrap">Driver-Assistance</span> Systems</cite></p></div>
-      </li>
-      <li data-paper="perception research ml" data-page="physics">
-        <span class="when">June 2026</span>
-        <div><a href="https://arxiv.org/abs/2604.12239" target="_blank" rel="noopener"><span class="nowrap">Physics-Grounded</span> Monocular Vehicle Distance Estimation Using Standardized License Plate Typography</a>
-        <p>ASME <span class="nowrap">DRIVN2026-191429</span>, arXiv:2604.12239</p></div>
-      </li>
-      <li data-paper="perception research" data-page="typography">
-        <span class="when">March 2026</span>
-        <div><a href="https://arxiv.org/abs/2603.22781" target="_blank" rel="noopener"><span class="nowrap">Typography-Based</span> Monocular Distance Estimation Framework for Vehicle Safety Systems</a>
-        <p>ASME <span class="nowrap">IDETC/CIE2026-195012</span>, arXiv:2603.22781</p></div>
-      </li>
-      <li id="paper-cells" data-paper="health ml data" data-page="cells">
-        <span class="when">May 2025</span>
-        <div><a href="https://www.ijaresm.com/automated-white-blood-cell-subtype-classification-a-robust-deep-learning-approach-for-precision-diagnostics" target="_blank" rel="noopener">Automated White Blood Cell Subtype Classification: A&nbsp;Robust Deep Learning Approach for Precision Diagnostics</a>
-        <p>IJARESM, volume 13, issue 5</p></div>
-      </li>
-      <li id="paper-bias" data-paper="llm health" data-page="bias">
-        <span class="when">September 2024</span>
-        <div><a href="https://www.ijisrt.com/bias-and-fairness-in-ai-models-how-can-bias-in-ai-models-be-identified-mitigated-and-prevented-in-data-science-practices" target="_blank" rel="noopener">Bias and Fairness in AI Models: How Can Bias in AI Models Be Identified, Mitigated, and Prevented in Data Science Practices?</a>
-        <p>IJISRT, volume 9, issue 9</p></div>
-      </li>
-      <li data-paper="llm" data-page="docu">
-        <span class="when">April 2024</span>
-        <div><a href="https://irjiet.com/Volume-8/Issue-4-April-2024/Docu-Detective-AI-A-Pdf-Referencing-Chatbot/2226" target="_blank" rel="noopener">Docu Detective.AI: A&nbsp;PDF Referencing Chatbot</a>
-        <p>IRJIET, volume 8, issue 4</p></div>
-      </li>
-    </ol>
-    <p class="also">See also my <a href="https://scholar.google.com/citations?user=wA3lfJ0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a>.</p>
   </div>
 </section>
 
@@ -1017,6 +1071,6 @@
 
 <p id="new-tab" hidden>Opens in a new tab</p>
 <div id="crew" aria-hidden="true"></div>
-<script src="js/site.js?v=eed64a98" onerror="document.documentElement.classList.remove('js', 'gl', 'will-build')"></script>
+<script src="js/site.js?v=eae19c7c" onerror="document.documentElement.classList.remove('js', 'gl', 'will-build')"></script>
 </body>
 </html>

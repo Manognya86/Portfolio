@@ -420,15 +420,16 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
 .source { position: relative; isolation: isolate; padding: var(--top) 0 var(--end); overflow-x: clip; }
 /* All entries stand in the same place, and the one whose key is down can be seen. On paper, and without the script, they are a list. */
 @media screen {
+  .js .has-pad { --rest: min(71vh, 100vh - 230px); }        /* a link to an entry shows the pad and the laptop as well */
   .js .has-pad :is(.source-groups, .entries) { display: grid; }
   .js .has-pad :is(.source-group, .entries li) { grid-area: 1 / 1; align-content: start; margin: 0; transition: opacity .3s .16s; }
   .js .has-pad :is(.source-group, .entries li):not(.is-top) { opacity: 0; pointer-events: none; transition: opacity .16s; }
   .js .has-pad .entries { margin-top: 14px; border: 0; }
-  .js .has-pad .entries li { padding: 0; border: 0; scroll-margin-top: min(71vh, 100vh - 230px); }        /* a link to it shows the pad and the laptop as well */
+  .js .has-pad .entries li { padding: 0; border: 0; scroll-margin-top: var(--rest); }
   .js .has-pad .source-groups { position: relative; margin-top: clamp(26px, 3.6vh, 36px); }
 }
 .source .entries li { grid-template-columns: minmax(0, 1fr); scroll-margin-top: 96px; }
-.source .entries li > div { text-wrap: balance; }
+.source :is(.section-head p, .entries li > div) { text-wrap: balance; }
 .source .entries p { text-wrap: pretty; }
 /* One group for each project, with its name in large type. */
 .source-groups { margin-top: var(--after); }
@@ -437,9 +438,17 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
 .source-group .entries { margin-top: 20px; }
 .source .project-links { margin: 2px 0 -10px -14px; text-wrap: balance; }
 .source .project-links a { margin: 0; }
+/* The single fixes of a large work. The one whose code is on the laptop is marked, like the date. */
+.source .entries .fixes { margin: 7px -22px 0 0; text-wrap: balance; }
+.fixes a { display: inline-block; margin-right: 18px; padding: 3px 0; scroll-margin-top: calc(var(--rest, 96px) + var(--below, 90px)); }
 /* The laptop is 354 by 331 mm in its picture, which has 512 by 404 mm of the bench, for its shadow and its light.
    The letters of these fonts are 0.6 em wide or less. With wider ones, the longest line (72 letters) does not fit. */
-.laptop { --code: "Cascadia Mono", Menlo, Consolas, "Roboto Mono", "DejaVu Sans Mono", monospace; position: relative; width: var(--wide, min(100%, 640px)); aspect-ratio: 692 / 648; margin: 34px auto 0; }
+.laptop {
+  --code: "Cascadia Mono", Menlo, Consolas, "Roboto Mono", "DejaVu Sans Mono", monospace;
+  --merged: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.7'%3E%3Cpath d='M4 5.4v5.2M4 5.4c.2 3 2.6 4.6 5.9 4.6'/%3E%3Ccircle cx='4' cy='3.4' r='1.8'/%3E%3Ccircle cx='4' cy='12.6' r='1.8'/%3E%3Ccircle cx='11.8' cy='10' r='1.8'/%3E%3C/svg%3E");
+  --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.7'%3E%3Cpath d='M3.6 5.2v5.6M12.4 10.8V6.4c0-1.7-1-2.8-2.7-2.8H7.6M9.9 1.1 7.4 3.6l2.5 2.5'/%3E%3Ccircle cx='3.6' cy='3.4' r='1.8'/%3E%3Ccircle cx='3.6' cy='12.6' r='1.8'/%3E%3Ccircle cx='12.4' cy='12.6' r='1.8'/%3E%3C/svg%3E");
+  position: relative; width: var(--wide, min(100%, 640px)); aspect-ratio: 692 / 648; margin: 34px auto 0;
+}
 .laptop-room { position: absolute; left: -23.99%; top: -5.86%; width: 144.51%; aspect-ratio: 512 / 404; pointer-events: none; }
 .laptop-room > img { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; }
 /* The light of the screen on the keys, the metal and the bench. The same picture once more, in color, answers what has
@@ -459,9 +468,9 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
 .change-head { display: flex; align-items: center; gap: .5em; padding: .7em 1.1em; background: #1b222de0; color: #a9b4c4; font: 500 1.16em/1.3 var(--body); }
 .change-head b { overflow: hidden; color: #fff; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .state { flex: none; margin-left: auto; padding: .28em .8em .3em .62em; border-radius: 2em; background: #6a49e6; color: #fff; font-size: .86em; font-weight: 600; transition: background-color .3s; }
-.state::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .38em; vertical-align: -.12em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.7'%3E%3Cpath d='M4 5.4v5.2M4 5.4c.2 3 2.6 4.6 5.9 4.6'/%3E%3Ccircle cx='4' cy='3.4' r='1.8'/%3E%3Ccircle cx='4' cy='12.6' r='1.8'/%3E%3Ccircle cx='11.8' cy='10' r='1.8'/%3E%3C/svg%3E") 50% 50% / contain no-repeat; }
+.state::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .38em; vertical-align: -.12em; background: var(--merged) 50% 50% / contain no-repeat; }
 .is-open .state { background: #0a7a55; }
-.is-open .state::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.7'%3E%3Cpath d='M3.6 5.2v5.6M12.4 10.8V6.4c0-1.7-1-2.8-2.7-2.8H7.6M9.9 1.1 7.4 3.6l2.5 2.5'/%3E%3Ccircle cx='3.6' cy='3.4' r='1.8'/%3E%3Ccircle cx='3.6' cy='12.6' r='1.8'/%3E%3Ccircle cx='12.4' cy='12.6' r='1.8'/%3E%3C/svg%3E"); }
+.is-open .state::before { background-image: var(--open); }
 .state.is-running { background: #0a7a55; }
 .state.is-running::before { width: .55em; height: .55em; border-radius: 50%; background: #7df0b4; vertical-align: .06em; }
 .state.is-public { padding-left: .8em; background: none; box-shadow: inset 0 0 0 1px #ffffff52; }
@@ -487,6 +496,25 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
 .is-said .line { min-width: 0; padding-right: 1em; }
 .is-said .line code { color: #b9e6cf; white-space: pre-wrap; }
 .line code { display: inline-block; font: inherit; white-space: pre; }
+/* A large work: its fixes in one list, as on GitHub. All names fit on the screen, whose height is two thirds of its width. The code
+   of one of them unfolds below its name, with room for the lines that are still to come. */
+.fix-list, .fix, .fix-code > span { display: block; }
+.fix-list { position: relative; transition: transform .38s cubic-bezier(.3, .1, .3, 1); }
+.fix-name { display: flex; align-items: center; gap: .62em; height: min(2.35em, (66.6cqw - 3.6em) / var(--n)); padding: 0 1.1em; font-family: var(--body); line-height: 1.3; white-space: nowrap; box-shadow: inset 0 -1px #ffffff12; transition: background-color .2s; }
+.is-short .fix-name { height: auto; min-height: 2.35em; padding-block: .3em; white-space: normal; text-wrap: balance; }
+.fix-name::before { content: ""; flex: none; width: 1.5em; height: 1.5em; border-radius: 50%; background: #0a7a55 var(--open) 50% 50% / .98em no-repeat; transition: background-color .3s; }
+.is-merged .fix-name::before { background-color: #6a49e6; background-image: var(--merged); }
+.fix-name i { color: #a9b4c4; font-style: normal; font-variant-numeric: tabular-nums; }
+.fix-name span { overflow: hidden; text-overflow: ellipsis; }
+.is-unfolded .fix-name { background: #ffffff14; color: #fff; font-weight: 600; }
+.is-near .fix-name { background: #ffffff1f; }
+.is-near .fix-name span { text-decoration: underline; text-underline-offset: .18em; }
+.fix-code { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .38s cubic-bezier(.3, .1, .3, 1); }
+.is-unfolded .fix-code { grid-template-rows: 1fr; }
+.fix-code > span { min-height: 0; overflow: hidden; }
+.fix .is-due { display: flex; visibility: hidden; }
+.fix .line { min-width: 0; padding-right: 1em; }
+.fix .line code { padding-left: calc((var(--in) + 4) * 1ch); text-indent: calc((var(--in) + 4) * -1ch); white-space: pre-wrap; overflow-wrap: anywhere; }
 .note { color: #98a6b8; }
 .string { color: #8fd6b8; }
 .word { color: #c5abff; }
@@ -509,26 +537,28 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
   .line code { padding: 0 1em 0 calc((var(--in) + 4) * 1ch); text-indent: calc((var(--in) + 4) * -1ch); white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 /* The pad: a case of aluminum with keys of black glass. The case is a picture in nine parts that fits any size. It is 176 mm wide,
-   and --mm is one of these. A key takes 24 by 24 mm, and 28 by 24 in the top row. White names stand on the metal, as on the keys of the laptop. */
+   and --mm is one of these. A key takes 24 by 24 mm, and that of a large work two or three of these places. White names stand on the
+   metal, as on the keys of the laptop. */
 .pad { position: relative; container-type: inline-size; width: min(100%, var(--wide) * 1.16, 540px); margin: 18px auto 0; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .pad-case { --mm: calc(100cqw / 176); position: relative; display: flex; flex-wrap: wrap; padding: calc(2 * var(--mm)) calc(3.6 * var(--mm)) calc(4 * var(--mm)) calc(4 * var(--mm)); border-radius: calc(7.6 * var(--mm)); isolation: isolate; box-shadow: 1px 2px 3px #000a, 5px 9px 16px -3px #000a, 14px 22px 44px -10px #000b; }
 .pad-case::before { content: ""; position: absolute; inset: calc(-2 * var(--mm)); border: calc(14 * var(--mm)) solid #0000; border-image: url("../assets/open-source/pad.webp") 112 fill; }
 /* The same gray under the picture, so that no line shows where its nine parts meet. */
 .pad-case::after { content: ""; position: absolute; z-index: -1; inset: var(--mm); border-radius: calc(6.6 * var(--mm)); background: #686b71; }
 .bank { --k: #6a49e6; --b: #8265f5; --l: #b3a1ff; --t: #fff; position: relative; flex: none; }
-.bank:first-child { width: calc(168 * var(--mm)); }        /* its keys share the whole row */
 .bank.is-running { --k: #0a7a55; --b: #0c8f64; --l: #4bd8a9; }
 .bank.is-public { --k: #dfe4eb; --b: #fff; --l: #e6eaf1; --t: #14171d; }
 .bank b { display: flex; align-items: center; width: 0; min-width: 100%; height: max(20px, 7.4 * var(--mm)); padding: 0 calc(1.2 * var(--mm)); font-size: max(11px, 4 * var(--mm)); font-weight: 600; line-height: 1; white-space: nowrap; text-shadow: 0 -1px 1px #0005; }
-.bank i { display: none; font-style: normal; }
+.bank i { display: none; font-style: normal; white-space: pre; }
 .bank b::after { content: ""; flex: 1; height: 1px; margin-left: calc(2 * var(--mm)); background: #ffffff59; }
 .bank div { display: flex; }
-.key { position: relative; flex: auto; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(1.7 * var(--mm)); width: calc(24 * var(--mm)); height: calc(24 * var(--mm)); color: var(--l); background: url("../assets/open-source/key-up.webp") 50% 50% / 100% 100% no-repeat; touch-action: manipulation; }
+.key { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(1.7 * var(--mm)); width: calc(24 * var(--mm)); height: calc(24 * var(--mm)); color: var(--l); background: url("../assets/open-source/key-up.webp") 50% 50% / 100% 100% no-repeat; touch-action: manipulation; }
 /* The key when it is down, and the light in it. */
 .key::before, .key::after { content: ""; position: absolute; opacity: 0; }
 .key::before { inset: 0; background: url("../assets/open-source/key-down.webp") 50% 50% / 100% 100% no-repeat; transition: opacity .09s; }
-.bank:first-child .key { background-image: url("../assets/open-source/key-wide-up.webp"); }
-.bank:first-child .key::before { background-image: url("../assets/open-source/key-wide-down.webp"); }
+.key.is-2 { width: calc(48 * var(--mm)); background-image: url("../assets/open-source/key-2-up.webp"); }
+.key.is-2::before { background-image: url("../assets/open-source/key-2-down.webp"); }
+.key.is-3 { width: calc(72 * var(--mm)); background-image: url("../assets/open-source/key-3-up.webp"); }
+.key.is-3::before { background-image: url("../assets/open-source/key-3-down.webp"); }
 .key::after { inset: calc(1.7 * var(--mm)); border-radius: calc(3.4 * var(--mm)); background: linear-gradient(135deg, #ffffff30, #ffffff14 49%, #fff0 52%), radial-gradient(circle at 50% 30%, var(--b), var(--k) 78%); box-shadow: 0 0 calc(4.4 * var(--mm)) var(--k), inset 0 0 0 1px #ffffff2b; transition: opacity .22s; }
 .key svg, .key span { position: relative; z-index: 1; flex: none; transition: color .22s, scale .09s; }
 .key svg { width: calc(11.4 * var(--mm)); height: auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -540,6 +570,17 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
 @media (hover: hover) {
   .key:not(.is-down):hover::after { opacity: .34; }
 }
+/* The key of a large work says how many fixes it holds, with a light for each one that is merged. */
+.key:is(.is-2, .is-3) { display: grid; grid-template-columns: auto auto; align-content: center; justify-items: start; gap: calc(2.1 * var(--mm)) calc(3 * var(--mm)); }
+.key:is(.is-2, .is-3)::after { background: linear-gradient(135deg, #ffffff30, #ffffff12 33%, #fff0 36%), radial-gradient(ellipse at 50% 0, var(--b), var(--k) 42%); }        /* the reflection ends before the words begin */
+.key:is(.is-2, .is-3) svg { grid-row: 1 / 3; align-self: center; }
+.key:is(.is-2, .is-3) span { display: block; align-self: end; font-size: max(11px, 4 * var(--mm)); }
+.key .lights { position: relative; z-index: 1; display: block; }
+.key .lights svg { display: block; width: auto; height: max(4px, 1.75 * var(--mm)); overflow: visible; stroke: none; }
+.lights circle { fill: #ffffff3b; transition: fill .25s; }
+.lights .is-lit { fill: var(--l); }
+.is-down .lights .is-lit { fill: #fff; }
+.is-down .lights svg { filter: drop-shadow(0 0 calc(.8 * var(--mm)) #fffa); }
 @container (min-width: 460px) {
   .key span { display: block; }
   .bank i { display: inline; }
@@ -561,7 +602,8 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
 @media screen and (min-width: 700px) and (max-width: 900px) and (min-height: 481px) {
   .js .has-pad .wrap { --wide: 100%; grid-template: "head head" "lap text" "pad pad" / minmax(0, 1.32fr) minmax(0, 1fr); column-gap: var(--gutter); }
   .js .has-pad .source-groups { margin-top: 34px; }
-  .js .has-pad .entries li { scroll-margin-top: 240px; }
+  .js .has-pad { --rest: 240px; }
+  .js .has-pad .entries .fixes { text-wrap: wrap; }
   .pad { width: min(100%, 560px); margin-top: 24px; }
 }
 @media screen and (min-width: 901px) {
@@ -573,6 +615,7 @@ html:not(.gl) .table, .table.is-plain { align-items: start; }
 }
 /* A phone on its side */
 @media screen and (max-height: 480px) and (min-width: 560px) and (max-width: 900px) {
+  .js .has-pad { --rest: 70px; }
   .source .wrap { --wide: min((100vw - 3 * var(--gutter)) / 2, (100vh - 50px) * 1.06); grid-template: "head head" auto "pad lap" auto "text lap" 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
 }
 @media screen and (min-width: 901px), screen and (max-height: 480px) and (min-width: 560px) {
@@ -618,13 +661,13 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
 /* The marker runs over the date, and every letter turns dark where the marker has got to: the edge between the two
    colors of the letters moves with the edge of the marker. */
 :is(.gl .papers, .js .source) .entries li { isolation: isolate; }
-:is(.gl .papers, .js .source) .when {
+:is(.gl .papers, .js .source) :is(.when, .fixes a) {
   position: relative; justify-self: start; align-self: start; color: transparent; transition: background-position .35s cubic-bezier(.3, .1, .3, 1);
   background: linear-gradient(99deg, var(--ink) 50%, var(--s) 50%) calc(100% + .42em) 0 / calc(200% + 1.68em) 100% no-repeat; -webkit-background-clip: text; background-clip: text;
 }
-:is(.gl .papers, .js .source) .when::before { content: ""; position: absolute; z-index: -1; inset: 0 -.42em; border-radius: .1em .2em .12em .16em; background: #ffdf3e; transform: skewX(-9deg) scaleX(0); transform-origin: 0 50%; transition: transform .35s cubic-bezier(.3, .1, .3, 1); }
-:is(.gl .papers, .js .source) .is-top .when { background-position: calc(0% - .42em) 0; }
-:is(.gl .papers, .js .source) .is-top .when::before { transform: skewX(-9deg); }
+:is(.gl .papers, .js .source) :is(.when, .fixes a)::before { content: ""; position: absolute; z-index: -1; inset: 0 -.42em; border-radius: .1em .2em .12em .16em; background: #ffdf3e; transform: skewX(-9deg) scaleX(0); transform-origin: 0 50%; transition: transform .35s cubic-bezier(.3, .1, .3, 1); }
+:is(.gl .papers, .js .source) :is(.is-top .when, .fixes .is-up) { background-position: calc(0% - .42em) 0; }
+:is(.gl .papers, .js .source) :is(.is-top .when, .fixes .is-up)::before { transform: skewX(-9deg); }
 /* The papers themselves, in a pile beside the list. */
 .pile { position: relative; height: clamp(280px, 42vh, 380px); margin: 20px 0 8px; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .pile a { display: none; }
@@ -1135,8 +1178,8 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .exp ul li { padding-left: 0; }
   .exp ul li::before { display: none; }
   .research-head { margin: 0 0 10pt !important; }
-  .section-head { display: block; }
-  .section-head p { max-width: none; font-size: inherit; }
+  .section-head { display: block; break-inside: avoid; break-after: avoid; }
+  .section-head p, :root .source .section-head p { max-width: none; font-size: inherit; text-wrap: pretty; }
   .table { display: block; margin: 0; }
   .project-text { display: block; margin: 0 0 4pt; }
   .project-text > p { max-width: none; }
@@ -1147,15 +1190,16 @@ html:not(.gl) .skills::before { background: linear-gradient(var(--room) 4%, var(
   .skill-groups h3 { margin: 0; }
   .skill-groups ul { margin: 0; }
   :root .skill-groups li, .skill-groups button { min-height: 0; padding: 0 10pt 0 0; }
-  .pile, .laptop, :is(.papers, .source) .when::before { display: none !important; }
-  :is(.gl .papers, .js .source) .when { color: var(--s); }
+  .pile, .laptop, :is(.papers, .source) :is(.when, .fixes a)::before { display: none !important; }
+  :is(.gl .papers, .js .source) :is(.when, .fixes a) { color: var(--s); background: none; }
   .entries { margin: 0; border: 0; }
   .entries li { padding: 5pt 0; break-inside: avoid; }
   .entries li:last-child { border: 0; }
   :root .source-group .entries { margin: 0; }
   .source-groups, .source-group + .source-group { margin-top: 11pt; }
   .source-group > p { max-width: none; margin: 0; break-after: avoid; }
-  .source .project-links { margin: 2pt 0 0; }
+  .source :is(.project-links, .entries .fixes) { margin: 2pt 0 0; }
+  .source :is(.project-links, .fixes) a { margin: 0 10pt 0 0; padding: 0; }
   :is(.papers, .source) .entries li > div > :is(a, b), .hung b { font-size: 12pt; }
   .cert-wall, .badges, .more-certs, .hung { display: block; margin: 0; }
   :root .hung li, :root .hung:not(.hung-away) li { display: block; padding: 5pt 0; break-inside: avoid; }
